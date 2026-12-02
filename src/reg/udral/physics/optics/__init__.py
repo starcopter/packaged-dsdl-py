@@ -6,3 +6,11 @@ from reg.udral.physics.optics.HighColor_0_1 import HighColor_0_1 as HighColor_0_
 
 # Convenience aliases of the newest minor versions known at the time of code generation.
 HighColor_0 = HighColor_0_1
+
+# The manifest records this package's namespace and types. Nunavut reads it when generating into this directory
+# again, to add to this file instead of replacing it. It's written last, so a file cut short has no complete manifest.
+# nunavut-namespace-manifest-begin
+#   namespace:reg.udral.physics.optics
+#   naming-digest sha256:49fb302cd183d31d1d050ef5c14f2d27cd4036e7d0b7e6da84f5465269e32325
+#   reg.udral.physics.optics.HighColor.0.1
+# nunavut-namespace-manifest-end

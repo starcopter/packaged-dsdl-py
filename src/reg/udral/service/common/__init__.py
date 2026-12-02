@@ -8,3 +8,12 @@ from reg.udral.service.common.Readiness_0_1 import Readiness_0_1 as Readiness_0_
 # Convenience aliases of the newest minor versions known at the time of code generation.
 Heartbeat_0 = Heartbeat_0_1
 Readiness_0 = Readiness_0_1
+
+# The manifest records this package's namespace and types. Nunavut reads it when generating into this directory
+# again, to add to this file instead of replacing it. It's written last, so a file cut short has no complete manifest.
+# nunavut-namespace-manifest-begin
+#   namespace:reg.udral.service.common
+#   naming-digest sha256:203177b3cccd0c89aeed9d9d241c8d68a67f5f0be194a45f69fdbced2fb4f384
+#   reg.udral.service.common.Heartbeat.0.1
+#   reg.udral.service.common.Readiness.0.1
+# nunavut-namespace-manifest-end

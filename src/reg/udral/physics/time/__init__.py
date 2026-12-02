@@ -10,3 +10,13 @@ from reg.udral.physics.time.TAI64VarTs_0_1 import TAI64VarTs_0_1 as TAI64VarTs_0
 TAI64_0 = TAI64_0_1
 TAI64Var_0 = TAI64Var_0_1
 TAI64VarTs_0 = TAI64VarTs_0_1
+
+# The manifest records this package's namespace and types. Nunavut reads it when generating into this directory
+# again, to add to this file instead of replacing it. It's written last, so a file cut short has no complete manifest.
+# nunavut-namespace-manifest-begin
+#   namespace:reg.udral.physics.time
+#   naming-digest sha256:b156156dddf0efffb451e3683bd5a529eaa1bcf8d61ff96859c02f60080f28dc
+#   reg.udral.physics.time.TAI64.0.1
+#   reg.udral.physics.time.TAI64Var.0.1
+#   reg.udral.physics.time.TAI64VarTs.0.1
+# nunavut-namespace-manifest-end

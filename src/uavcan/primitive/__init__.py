@@ -10,3 +10,13 @@ from uavcan.primitive.Unstructured_1_0 import Unstructured_1_0 as Unstructured_1
 Empty_1 = Empty_1_0
 String_1 = String_1_0
 Unstructured_1 = Unstructured_1_0
+
+# The manifest records this package's namespace and types. Nunavut reads it when generating into this directory
+# again, to add to this file instead of replacing it. It's written last, so a file cut short has no complete manifest.
+# nunavut-namespace-manifest-begin
+#   namespace:uavcan.primitive
+#   naming-digest sha256:22d76739edeec2b648f9ac8610e77133ff0edef7ed3472e109f2ceaf8244a2b5
+#   uavcan.primitive.Empty.1.0
+#   uavcan.primitive.String.1.0
+#   uavcan.primitive.Unstructured.1.0
+# nunavut-namespace-manifest-end

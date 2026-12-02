@@ -14,3 +14,15 @@ PSSKY1Status_0 = PSSKY1Status_0_1
 SystemState_0 = SystemState_0_1
 SystemStatus_0 = SystemStatus_0_1
 Temperatures_0 = Temperatures_0_1
+
+# The manifest records this package's namespace and types. Nunavut reads it when generating into this directory
+# again, to add to this file instead of replacing it. It's written last, so a file cut short has no complete manifest.
+# nunavut-namespace-manifest-begin
+#   namespace:starcopter.aeric.motherboard
+#   naming-digest sha256:ab000a3d67b42b5e6e6309d646c4a164ca2708111a79f21e6a79c544e261762d
+#   starcopter.aeric.motherboard.INAEmulatorMetrics.0.1
+#   starcopter.aeric.motherboard.PSSKY1Status.0.1
+#   starcopter.aeric.motherboard.SystemState.0.1
+#   starcopter.aeric.motherboard.SystemStatus.0.1
+#   starcopter.aeric.motherboard.Temperatures.0.1
+# nunavut-namespace-manifest-end

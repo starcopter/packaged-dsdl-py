@@ -12,3 +12,14 @@ Access_1 = Access_1_0
 List_1 = List_1_0
 Name_1 = Name_1_0
 Value_1 = Value_1_0
+
+# The manifest records this package's namespace and types. Nunavut reads it when generating into this directory
+# again, to add to this file instead of replacing it. It's written last, so a file cut short has no complete manifest.
+# nunavut-namespace-manifest-begin
+#   namespace:uavcan.register
+#   naming-digest sha256:d1f4b177eeca79e822bd02b45a2db998ae465f9e24cdf2d20f09bc20633bf7a5
+#   uavcan.register.Access.1.0
+#   uavcan.register.List.1.0
+#   uavcan.register.Name.1.0
+#   uavcan.register.Value.1.0
+# nunavut-namespace-manifest-end

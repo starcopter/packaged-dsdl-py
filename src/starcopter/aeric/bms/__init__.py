@@ -2,13 +2,26 @@
 #
 # Namespace:     starcopter.aeric.bms
 
-from starcopter.aeric.bms.SystemStatus_0_5 import SystemStatus_0_5 as SystemStatus_0_5
-from starcopter.aeric.bms.SystemStatus_0_4 import SystemStatus_0_4 as SystemStatus_0_4
-from starcopter.aeric.bms.SystemStatus_0_3 import SystemStatus_0_3 as SystemStatus_0_3
-from starcopter.aeric.bms.SystemStatus_0_2 import SystemStatus_0_2 as SystemStatus_0_2
 from starcopter.aeric.bms.SystemStatus_0_1 import SystemStatus_0_1 as SystemStatus_0_1
+from starcopter.aeric.bms.SystemStatus_0_2 import SystemStatus_0_2 as SystemStatus_0_2
+from starcopter.aeric.bms.SystemStatus_0_3 import SystemStatus_0_3 as SystemStatus_0_3
+from starcopter.aeric.bms.SystemStatus_0_4 import SystemStatus_0_4 as SystemStatus_0_4
+from starcopter.aeric.bms.SystemStatus_0_5 import SystemStatus_0_5 as SystemStatus_0_5
 from starcopter.aeric.bms.Temperatures_0_1 import Temperatures_0_1 as Temperatures_0_1
 
 # Convenience aliases of the newest minor versions known at the time of code generation.
 SystemStatus_0 = SystemStatus_0_5
 Temperatures_0 = Temperatures_0_1
+
+# The manifest records this package's namespace and types. Nunavut reads it when generating into this directory
+# again, to add to this file instead of replacing it. It's written last, so a file cut short has no complete manifest.
+# nunavut-namespace-manifest-begin
+#   namespace:starcopter.aeric.bms
+#   naming-digest sha256:28c466e9b58f624fa2bdd14d9a10f3f9b20cccd9b2e30f941b1a84d56f7294e4
+#   starcopter.aeric.bms.SystemStatus.0.1
+#   starcopter.aeric.bms.SystemStatus.0.2
+#   starcopter.aeric.bms.SystemStatus.0.3
+#   starcopter.aeric.bms.SystemStatus.0.4
+#   starcopter.aeric.bms.SystemStatus.0.5
+#   starcopter.aeric.bms.Temperatures.0.1
+# nunavut-namespace-manifest-end

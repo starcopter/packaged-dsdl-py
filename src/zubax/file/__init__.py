@@ -8,3 +8,12 @@ from zubax.file.Read_0_1 import Read_0_1 as Read_0_1
 # Convenience aliases of the newest minor versions known at the time of code generation.
 Error_0 = Error_0_1
 Read_0 = Read_0_1
+
+# The manifest records this package's namespace and types. Nunavut reads it when generating into this directory
+# again, to add to this file instead of replacing it. It's written last, so a file cut short has no complete manifest.
+# nunavut-namespace-manifest-begin
+#   namespace:zubax.file
+#   naming-digest sha256:017709147e59aa7e33ab3f2eb15c1d893130a9ddae7f45520bfdd7e6fbd33c28
+#   zubax.file.Error.0.1
+#   zubax.file.Read.0.1
+# nunavut-namespace-manifest-end

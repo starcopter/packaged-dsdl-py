@@ -8,3 +8,12 @@ from uavcan.si.sample.force.Vector3_1_0 import Vector3_1_0 as Vector3_1_0
 # Convenience aliases of the newest minor versions known at the time of code generation.
 Scalar_1 = Scalar_1_0
 Vector3_1 = Vector3_1_0
+
+# The manifest records this package's namespace and types. Nunavut reads it when generating into this directory
+# again, to add to this file instead of replacing it. It's written last, so a file cut short has no complete manifest.
+# nunavut-namespace-manifest-begin
+#   namespace:uavcan.si.sample.force
+#   naming-digest sha256:9243d6a444d5333e73a616ed723c730f429967d5e64a12d3d2f7b2d4fc61c59e
+#   uavcan.si.sample.force.Scalar.1.0
+#   uavcan.si.sample.force.Vector3.1.0
+# nunavut-namespace-manifest-end

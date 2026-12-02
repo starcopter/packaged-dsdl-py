@@ -28,3 +28,22 @@ Natural8_1 = Natural8_1_0
 Real16_1 = Real16_1_0
 Real32_1 = Real32_1_0
 Real64_1 = Real64_1_0
+
+# The manifest records this package's namespace and types. Nunavut reads it when generating into this directory
+# again, to add to this file instead of replacing it. It's written last, so a file cut short has no complete manifest.
+# nunavut-namespace-manifest-begin
+#   namespace:uavcan.primitive.scalar
+#   naming-digest sha256:246b042eda1860cd4dedc3341f4fdda6fc74c189c8e5e78e82dc86fdb83ecbce
+#   uavcan.primitive.scalar.Bit.1.0
+#   uavcan.primitive.scalar.Integer16.1.0
+#   uavcan.primitive.scalar.Integer32.1.0
+#   uavcan.primitive.scalar.Integer64.1.0
+#   uavcan.primitive.scalar.Integer8.1.0
+#   uavcan.primitive.scalar.Natural16.1.0
+#   uavcan.primitive.scalar.Natural32.1.0
+#   uavcan.primitive.scalar.Natural64.1.0
+#   uavcan.primitive.scalar.Natural8.1.0
+#   uavcan.primitive.scalar.Real16.1.0
+#   uavcan.primitive.scalar.Real32.1.0
+#   uavcan.primitive.scalar.Real64.1.0
+# nunavut-namespace-manifest-end

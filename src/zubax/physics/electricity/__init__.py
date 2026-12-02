@@ -12,3 +12,14 @@ Power_1 = Power_1_0
 PowerTs_1 = PowerTs_1_0
 Source_1 = Source_1_0
 SourceTs_1 = SourceTs_1_0
+
+# The manifest records this package's namespace and types. Nunavut reads it when generating into this directory
+# again, to add to this file instead of replacing it. It's written last, so a file cut short has no complete manifest.
+# nunavut-namespace-manifest-begin
+#   namespace:zubax.physics.electricity
+#   naming-digest sha256:2e831a7597eadca2f188a18c4ac89d1d74587c126adee88488615ffae513fdd6
+#   zubax.physics.electricity.Power.1.0
+#   zubax.physics.electricity.PowerTs.1.0
+#   zubax.physics.electricity.Source.1.0
+#   zubax.physics.electricity.SourceTs.1.0
+# nunavut-namespace-manifest-end

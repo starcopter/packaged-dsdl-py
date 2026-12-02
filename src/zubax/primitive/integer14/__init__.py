@@ -10,3 +10,13 @@ from zubax.primitive.integer14.Vector4_1_0 import Vector4_1_0 as Vector4_1_0
 Scalar_1 = Scalar_1_0
 Vector36_1 = Vector36_1_0
 Vector4_1 = Vector4_1_0
+
+# The manifest records this package's namespace and types. Nunavut reads it when generating into this directory
+# again, to add to this file instead of replacing it. It's written last, so a file cut short has no complete manifest.
+# nunavut-namespace-manifest-begin
+#   namespace:zubax.primitive.integer14
+#   naming-digest sha256:1f875ee3512a1b695c0e04931c647d2b4da1867bcf4fe5e736d24d2008e578ca
+#   zubax.primitive.integer14.Scalar.1.0
+#   zubax.primitive.integer14.Vector36.1.0
+#   zubax.primitive.integer14.Vector4.1.0
+# nunavut-namespace-manifest-end

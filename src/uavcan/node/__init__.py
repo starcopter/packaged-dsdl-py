@@ -2,10 +2,10 @@
 #
 # Namespace:     uavcan.node
 
-from uavcan.node.ExecuteCommand_1_3 import ExecuteCommand_1_3 as ExecuteCommand_1_3
-from uavcan.node.ExecuteCommand_1_2 import ExecuteCommand_1_2 as ExecuteCommand_1_2
-from uavcan.node.ExecuteCommand_1_1 import ExecuteCommand_1_1 as ExecuteCommand_1_1
 from uavcan.node.ExecuteCommand_1_0 import ExecuteCommand_1_0 as ExecuteCommand_1_0
+from uavcan.node.ExecuteCommand_1_1 import ExecuteCommand_1_1 as ExecuteCommand_1_1
+from uavcan.node.ExecuteCommand_1_2 import ExecuteCommand_1_2 as ExecuteCommand_1_2
+from uavcan.node.ExecuteCommand_1_3 import ExecuteCommand_1_3 as ExecuteCommand_1_3
 from uavcan.node.GetInfo_1_0 import GetInfo_1_0 as GetInfo_1_0
 from uavcan.node.GetTransportStatistics_0_1 import GetTransportStatistics_0_1 as GetTransportStatistics_0_1
 from uavcan.node.Health_1_0 import Health_1_0 as Health_1_0
@@ -25,3 +25,22 @@ ID_1 = ID_1_0
 IOStatistics_0 = IOStatistics_0_1
 Mode_1 = Mode_1_0
 Version_1 = Version_1_0
+
+# The manifest records this package's namespace and types. Nunavut reads it when generating into this directory
+# again, to add to this file instead of replacing it. It's written last, so a file cut short has no complete manifest.
+# nunavut-namespace-manifest-begin
+#   namespace:uavcan.node
+#   naming-digest sha256:48d675d74579dd66e4f3a86059be05b3ab6a97a22b257cedde63c4ed3e782dd2
+#   uavcan.node.ExecuteCommand.1.0
+#   uavcan.node.ExecuteCommand.1.1
+#   uavcan.node.ExecuteCommand.1.2
+#   uavcan.node.ExecuteCommand.1.3
+#   uavcan.node.GetInfo.1.0
+#   uavcan.node.GetTransportStatistics.0.1
+#   uavcan.node.Health.1.0
+#   uavcan.node.Heartbeat.1.0
+#   uavcan.node.ID.1.0
+#   uavcan.node.IOStatistics.0.1
+#   uavcan.node.Mode.1.0
+#   uavcan.node.Version.1.0
+# nunavut-namespace-manifest-end

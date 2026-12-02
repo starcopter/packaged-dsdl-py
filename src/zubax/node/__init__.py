@@ -8,3 +8,12 @@ from zubax.node.Manage_0_1 import Manage_0_1 as Manage_0_1
 # Convenience aliases of the newest minor versions known at the time of code generation.
 Info_0 = Info_0_1
 Manage_0 = Manage_0_1
+
+# The manifest records this package's namespace and types. Nunavut reads it when generating into this directory
+# again, to add to this file instead of replacing it. It's written last, so a file cut short has no complete manifest.
+# nunavut-namespace-manifest-begin
+#   namespace:zubax.node
+#   naming-digest sha256:d4a6e6f4b17f05fb66bdd2e4b8a1ce99a3c2708aeabac7e5fd474ec5a74e1444
+#   zubax.node.Info.0.1
+#   zubax.node.Manage.0.1
+# nunavut-namespace-manifest-end

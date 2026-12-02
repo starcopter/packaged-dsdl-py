@@ -60,3 +60,38 @@ Vector8VarTs_1 = Vector8VarTs_1_0
 Vector9_1 = Vector9_1_0
 Vector9Ts_1 = Vector9Ts_1_0
 Vector9VarTs_1 = Vector9VarTs_1_0
+
+# The manifest records this package's namespace and types. Nunavut reads it when generating into this directory
+# again, to add to this file instead of replacing it. It's written last, so a file cut short has no complete manifest.
+# nunavut-namespace-manifest-begin
+#   namespace:zubax.primitive.real32
+#   naming-digest sha256:a647010c34429098565e7e6139ca6c7f06d44a677c2085e6e25001808e80df27
+#   zubax.primitive.real32.Scalar.1.0
+#   zubax.primitive.real32.ScalarTs.1.0
+#   zubax.primitive.real32.ScalarVarTs.1.0
+#   zubax.primitive.real32.Vector16.1.0
+#   zubax.primitive.real32.Vector2.1.0
+#   zubax.primitive.real32.Vector24.1.0
+#   zubax.primitive.real32.Vector2Ts.1.0
+#   zubax.primitive.real32.Vector2VarTs.1.0
+#   zubax.primitive.real32.Vector3.1.0
+#   zubax.primitive.real32.Vector31.1.0
+#   zubax.primitive.real32.Vector32.1.0
+#   zubax.primitive.real32.Vector3Ts.1.0
+#   zubax.primitive.real32.Vector3VarTs.1.0
+#   zubax.primitive.real32.Vector4.1.0
+#   zubax.primitive.real32.Vector4Ts.1.0
+#   zubax.primitive.real32.Vector4VarTs.1.0
+#   zubax.primitive.real32.Vector5.1.0
+#   zubax.primitive.real32.Vector5Ts.1.0
+#   zubax.primitive.real32.Vector5VarTs.1.0
+#   zubax.primitive.real32.Vector6.1.0
+#   zubax.primitive.real32.Vector6Ts.1.0
+#   zubax.primitive.real32.Vector6VarTs.1.0
+#   zubax.primitive.real32.Vector8.1.0
+#   zubax.primitive.real32.Vector8Ts.1.0
+#   zubax.primitive.real32.Vector8VarTs.1.0
+#   zubax.primitive.real32.Vector9.1.0
+#   zubax.primitive.real32.Vector9Ts.1.0
+#   zubax.primitive.real32.Vector9VarTs.1.0
+# nunavut-namespace-manifest-end

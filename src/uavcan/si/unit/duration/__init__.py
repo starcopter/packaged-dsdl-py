@@ -8,3 +8,12 @@ from uavcan.si.unit.duration.WideScalar_1_0 import WideScalar_1_0 as WideScalar_
 # Convenience aliases of the newest minor versions known at the time of code generation.
 Scalar_1 = Scalar_1_0
 WideScalar_1 = WideScalar_1_0
+
+# The manifest records this package's namespace and types. Nunavut reads it when generating into this directory
+# again, to add to this file instead of replacing it. It's written last, so a file cut short has no complete manifest.
+# nunavut-namespace-manifest-begin
+#   namespace:uavcan.si.unit.duration
+#   naming-digest sha256:73351f87cedc1a0da8d630bdc4e063d808367fbff292c9bb078b3810e6790a58
+#   uavcan.si.unit.duration.Scalar.1.0
+#   uavcan.si.unit.duration.WideScalar.1.0
+# nunavut-namespace-manifest-end

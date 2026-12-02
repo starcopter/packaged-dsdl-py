@@ -2,32 +2,32 @@
 #
 # Namespace:     starcopter.highdra.bms
 
-from starcopter.highdra.bms.BMSData_1_3 import BMSData_1_3 as BMSData_1_3
-from starcopter.highdra.bms.BMSData_1_2 import BMSData_1_2 as BMSData_1_2
-from starcopter.highdra.bms.BMSData_1_1 import BMSData_1_1 as BMSData_1_1
 from starcopter.highdra.bms.BMSData_0_1 import BMSData_0_1 as BMSData_0_1
-from starcopter.highdra.bms.BMSDataDetailExtend_1_0 import BMSDataDetailExtend_1_0 as BMSDataDetailExtend_1_0
+from starcopter.highdra.bms.BMSData_1_1 import BMSData_1_1 as BMSData_1_1
+from starcopter.highdra.bms.BMSData_1_2 import BMSData_1_2 as BMSData_1_2
+from starcopter.highdra.bms.BMSData_1_3 import BMSData_1_3 as BMSData_1_3
 from starcopter.highdra.bms.BMSDataDetailExtend_0_1 import BMSDataDetailExtend_0_1 as BMSDataDetailExtend_0_1
+from starcopter.highdra.bms.BMSDataDetailExtend_1_0 import BMSDataDetailExtend_1_0 as BMSDataDetailExtend_1_0
 from starcopter.highdra.bms.BMSSynchronizeHotSwapActivationPulse_0_1 import BMSSynchronizeHotSwapActivationPulse_0_1 as BMSSynchronizeHotSwapActivationPulse_0_1
 from starcopter.highdra.bms.ButtonState_0_1 import ButtonState_0_1 as ButtonState_0_1
 from starcopter.highdra.bms.CanState_0_1 import CanState_0_1 as CanState_0_1
-from starcopter.highdra.bms.CapMonDiag_0_3 import CapMonDiag_0_3 as CapMonDiag_0_3
-from starcopter.highdra.bms.CapMonDiag_0_2 import CapMonDiag_0_2 as CapMonDiag_0_2
 from starcopter.highdra.bms.CapMonDiag_0_1 import CapMonDiag_0_1 as CapMonDiag_0_1
+from starcopter.highdra.bms.CapMonDiag_0_2 import CapMonDiag_0_2 as CapMonDiag_0_2
+from starcopter.highdra.bms.CapMonDiag_0_3 import CapMonDiag_0_3 as CapMonDiag_0_3
 from starcopter.highdra.bms.CellVoltages_0_1 import CellVoltages_0_1 as CellVoltages_0_1
-from starcopter.highdra.bms.Error_1_1 import Error_1_1 as Error_1_1
-from starcopter.highdra.bms.Error_0_2 import Error_0_2 as Error_0_2
 from starcopter.highdra.bms.Error_0_1 import Error_0_1 as Error_0_1
-from starcopter.highdra.bms.Location_0_2 import Location_0_2 as Location_0_2
+from starcopter.highdra.bms.Error_0_2 import Error_0_2 as Error_0_2
+from starcopter.highdra.bms.Error_1_1 import Error_1_1 as Error_1_1
 from starcopter.highdra.bms.Location_0_1 import Location_0_1 as Location_0_1
-from starcopter.highdra.bms.PowerData_0_2 import PowerData_0_2 as PowerData_0_2
+from starcopter.highdra.bms.Location_0_2 import Location_0_2 as Location_0_2
 from starcopter.highdra.bms.PowerData_0_1 import PowerData_0_1 as PowerData_0_1
-from starcopter.highdra.bms.State_0_2 import State_0_2 as State_0_2
+from starcopter.highdra.bms.PowerData_0_2 import PowerData_0_2 as PowerData_0_2
 from starcopter.highdra.bms.State_0_1 import State_0_1 as State_0_1
-from starcopter.highdra.bms.StateFSM_0_4 import StateFSM_0_4 as StateFSM_0_4
-from starcopter.highdra.bms.StateFSM_0_3 import StateFSM_0_3 as StateFSM_0_3
-from starcopter.highdra.bms.StateFSM_0_2 import StateFSM_0_2 as StateFSM_0_2
+from starcopter.highdra.bms.State_0_2 import State_0_2 as State_0_2
 from starcopter.highdra.bms.StateFSM_0_1 import StateFSM_0_1 as StateFSM_0_1
+from starcopter.highdra.bms.StateFSM_0_2 import StateFSM_0_2 as StateFSM_0_2
+from starcopter.highdra.bms.StateFSM_0_3 import StateFSM_0_3 as StateFSM_0_3
+from starcopter.highdra.bms.StateFSM_0_4 import StateFSM_0_4 as StateFSM_0_4
 from starcopter.highdra.bms.TempData_0_1 import TempData_0_1 as TempData_0_1
 
 # Convenience aliases of the newest minor versions known at the time of code generation.
@@ -47,3 +47,37 @@ PowerData_0 = PowerData_0_2
 State_0 = State_0_2
 StateFSM_0 = StateFSM_0_4
 TempData_0 = TempData_0_1
+
+# The manifest records this package's namespace and types. Nunavut reads it when generating into this directory
+# again, to add to this file instead of replacing it. It's written last, so a file cut short has no complete manifest.
+# nunavut-namespace-manifest-begin
+#   namespace:starcopter.highdra.bms
+#   naming-digest sha256:198a59b8340eeef9fd31246e9662ba7782c635bc0ae06535d836106c83513a21
+#   starcopter.highdra.bms.BMSData.0.1
+#   starcopter.highdra.bms.BMSData.1.1
+#   starcopter.highdra.bms.BMSData.1.2
+#   starcopter.highdra.bms.BMSData.1.3
+#   starcopter.highdra.bms.BMSDataDetailExtend.0.1
+#   starcopter.highdra.bms.BMSDataDetailExtend.1.0
+#   starcopter.highdra.bms.BMSSynchronizeHotSwapActivationPulse.0.1
+#   starcopter.highdra.bms.ButtonState.0.1
+#   starcopter.highdra.bms.CanState.0.1
+#   starcopter.highdra.bms.CapMonDiag.0.1
+#   starcopter.highdra.bms.CapMonDiag.0.2
+#   starcopter.highdra.bms.CapMonDiag.0.3
+#   starcopter.highdra.bms.CellVoltages.0.1
+#   starcopter.highdra.bms.Error.0.1
+#   starcopter.highdra.bms.Error.0.2
+#   starcopter.highdra.bms.Error.1.1
+#   starcopter.highdra.bms.Location.0.1
+#   starcopter.highdra.bms.Location.0.2
+#   starcopter.highdra.bms.PowerData.0.1
+#   starcopter.highdra.bms.PowerData.0.2
+#   starcopter.highdra.bms.State.0.1
+#   starcopter.highdra.bms.State.0.2
+#   starcopter.highdra.bms.StateFSM.0.1
+#   starcopter.highdra.bms.StateFSM.0.2
+#   starcopter.highdra.bms.StateFSM.0.3
+#   starcopter.highdra.bms.StateFSM.0.4
+#   starcopter.highdra.bms.TempData.0.1
+# nunavut-namespace-manifest-end

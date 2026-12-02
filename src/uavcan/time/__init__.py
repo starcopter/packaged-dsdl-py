@@ -14,3 +14,15 @@ Synchronization_1 = Synchronization_1_0
 SynchronizedTimestamp_1 = SynchronizedTimestamp_1_0
 TAIInfo_0 = TAIInfo_0_1
 TimeSystem_0 = TimeSystem_0_1
+
+# The manifest records this package's namespace and types. Nunavut reads it when generating into this directory
+# again, to add to this file instead of replacing it. It's written last, so a file cut short has no complete manifest.
+# nunavut-namespace-manifest-begin
+#   namespace:uavcan.time
+#   naming-digest sha256:7d1a09024b8408c469c31f74f5064e9273c833c47dc518f825521088b5b33415
+#   uavcan.time.GetSynchronizationMasterInfo.0.1
+#   uavcan.time.Synchronization.1.0
+#   uavcan.time.SynchronizedTimestamp.1.0
+#   uavcan.time.TAIInfo.0.1
+#   uavcan.time.TimeSystem.0.1
+# nunavut-namespace-manifest-end

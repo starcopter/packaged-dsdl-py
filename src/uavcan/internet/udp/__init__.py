@@ -2,11 +2,22 @@
 #
 # Namespace:     uavcan.internet.udp
 
-from uavcan.internet.udp.HandleIncomingPacket_0_2 import HandleIncomingPacket_0_2 as HandleIncomingPacket_0_2
 from uavcan.internet.udp.HandleIncomingPacket_0_1 import HandleIncomingPacket_0_1 as HandleIncomingPacket_0_1
-from uavcan.internet.udp.OutgoingPacket_0_2 import OutgoingPacket_0_2 as OutgoingPacket_0_2
+from uavcan.internet.udp.HandleIncomingPacket_0_2 import HandleIncomingPacket_0_2 as HandleIncomingPacket_0_2
 from uavcan.internet.udp.OutgoingPacket_0_1 import OutgoingPacket_0_1 as OutgoingPacket_0_1
+from uavcan.internet.udp.OutgoingPacket_0_2 import OutgoingPacket_0_2 as OutgoingPacket_0_2
 
 # Convenience aliases of the newest minor versions known at the time of code generation.
 HandleIncomingPacket_0 = HandleIncomingPacket_0_2
 OutgoingPacket_0 = OutgoingPacket_0_2
+
+# The manifest records this package's namespace and types. Nunavut reads it when generating into this directory
+# again, to add to this file instead of replacing it. It's written last, so a file cut short has no complete manifest.
+# nunavut-namespace-manifest-begin
+#   namespace:uavcan.internet.udp
+#   naming-digest sha256:175d27f00670378f532f6850be08fdec4852d67ee7f8b320f3f5a89c929b1c6a
+#   uavcan.internet.udp.HandleIncomingPacket.0.1
+#   uavcan.internet.udp.HandleIncomingPacket.0.2
+#   uavcan.internet.udp.OutgoingPacket.0.1
+#   uavcan.internet.udp.OutgoingPacket.0.2
+# nunavut-namespace-manifest-end

@@ -7,8 +7,8 @@ from starcopter.GearState_0_1 import GearState_0_1 as GearState_0_1
 from starcopter.Servo_0_1 import Servo_0_1 as Servo_0_1
 from starcopter.ServoMultiTs_0_1 import ServoMultiTs_0_1 as ServoMultiTs_0_1
 from starcopter.ServoTs_0_1 import ServoTs_0_1 as ServoTs_0_1
-from starcopter.TimekeeperStatus_0_2 import TimekeeperStatus_0_2 as TimekeeperStatus_0_2
 from starcopter.TimekeeperStatus_0_1 import TimekeeperStatus_0_1 as TimekeeperStatus_0_1
+from starcopter.TimekeeperStatus_0_2 import TimekeeperStatus_0_2 as TimekeeperStatus_0_2
 from starcopter.XYZ12_0_1 import XYZ12_0_1 as XYZ12_0_1
 
 # Convenience aliases of the newest minor versions known at the time of code generation.
@@ -19,3 +19,18 @@ ServoMultiTs_0 = ServoMultiTs_0_1
 ServoTs_0 = ServoTs_0_1
 TimekeeperStatus_0 = TimekeeperStatus_0_2
 XYZ12_0 = XYZ12_0_1
+
+# The manifest records this package's namespace and types. Nunavut reads it when generating into this directory
+# again, to add to this file instead of replacing it. It's written last, so a file cut short has no complete manifest.
+# nunavut-namespace-manifest-begin
+#   namespace:starcopter
+#   naming-digest sha256:faf5addfa8e2fb4c702091cc7a094393e23faf46e5ee5219bc89ee64233b3389
+#   starcopter.AccelerationFIFO.0.1
+#   starcopter.GearState.0.1
+#   starcopter.Servo.0.1
+#   starcopter.ServoMultiTs.0.1
+#   starcopter.ServoTs.0.1
+#   starcopter.TimekeeperStatus.0.1
+#   starcopter.TimekeeperStatus.0.2
+#   starcopter.XYZ12.0.1
+# nunavut-namespace-manifest-end

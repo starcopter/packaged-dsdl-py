@@ -12,3 +12,14 @@ AppendEntries_1 = AppendEntries_1_0
 Discovery_1 = Discovery_1_0
 Entry_1 = Entry_1_0
 RequestVote_1 = RequestVote_1_0
+
+# The manifest records this package's namespace and types. Nunavut reads it when generating into this directory
+# again, to add to this file instead of replacing it. It's written last, so a file cut short has no complete manifest.
+# nunavut-namespace-manifest-begin
+#   namespace:uavcan.pnp.cluster
+#   naming-digest sha256:7d4c8a8ef513d0452da2c4ffa06e4f8c997366df8e86224f814a79f730ea6034
+#   uavcan.pnp.cluster.AppendEntries.1.0
+#   uavcan.pnp.cluster.Discovery.1.0
+#   uavcan.pnp.cluster.Entry.1.0
+#   uavcan.pnp.cluster.RequestVote.1.0
+# nunavut-namespace-manifest-end

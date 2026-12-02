@@ -8,3 +8,12 @@ from uavcan.metatransport.ethernet.Frame_0_1 import Frame_0_1 as Frame_0_1
 # Convenience aliases of the newest minor versions known at the time of code generation.
 EtherType_0 = EtherType_0_1
 Frame_0 = Frame_0_1
+
+# The manifest records this package's namespace and types. Nunavut reads it when generating into this directory
+# again, to add to this file instead of replacing it. It's written last, so a file cut short has no complete manifest.
+# nunavut-namespace-manifest-begin
+#   namespace:uavcan.metatransport.ethernet
+#   naming-digest sha256:d30e12f67d0f1ad5645da9f686df6a375ec1ad69559f029cf00e5465310d6441
+#   uavcan.metatransport.ethernet.EtherType.0.1
+#   uavcan.metatransport.ethernet.Frame.0.1
+# nunavut-namespace-manifest-end

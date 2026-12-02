@@ -2,10 +2,20 @@
 #
 # Namespace:     uavcan.diagnostic
 
-from uavcan.diagnostic.Record_1_1 import Record_1_1 as Record_1_1
 from uavcan.diagnostic.Record_1_0 import Record_1_0 as Record_1_0
+from uavcan.diagnostic.Record_1_1 import Record_1_1 as Record_1_1
 from uavcan.diagnostic.Severity_1_0 import Severity_1_0 as Severity_1_0
 
 # Convenience aliases of the newest minor versions known at the time of code generation.
 Record_1 = Record_1_1
 Severity_1 = Severity_1_0
+
+# The manifest records this package's namespace and types. Nunavut reads it when generating into this directory
+# again, to add to this file instead of replacing it. It's written last, so a file cut short has no complete manifest.
+# nunavut-namespace-manifest-begin
+#   namespace:uavcan.diagnostic
+#   naming-digest sha256:7332d6ece373d3e1d4595a2ad46dfcf4cca25a36d4f797d028c4c99045f6ec94
+#   uavcan.diagnostic.Record.1.0
+#   uavcan.diagnostic.Record.1.1
+#   uavcan.diagnostic.Severity.1.0
+# nunavut-namespace-manifest-end

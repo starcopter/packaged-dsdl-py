@@ -12,3 +12,14 @@ FaultFlags_0 = FaultFlags_0_1
 Feedback_0 = Feedback_0_1
 Status_0 = Status_0_1
 __0 = __0_1
+
+# The manifest records this package's namespace and types. Nunavut reads it when generating into this directory
+# again, to add to this file instead of replacing it. It's written last, so a file cut short has no complete manifest.
+# nunavut-namespace-manifest-begin
+#   namespace:reg.udral.service.actuator.common
+#   naming-digest sha256:0c62014668f27dbf043e420428c3f9b641cf6117041d75caa4ef73165656d4ab
+#   reg.udral.service.actuator.common.FaultFlags.0.1
+#   reg.udral.service.actuator.common.Feedback.0.1
+#   reg.udral.service.actuator.common.Status.0.1
+#   reg.udral.service.actuator.common._.0.1
+# nunavut-namespace-manifest-end

@@ -8,3 +8,12 @@ from uavcan.si.sample.torque.Vector3_1_0 import Vector3_1_0 as Vector3_1_0
 # Convenience aliases of the newest minor versions known at the time of code generation.
 Scalar_1 = Scalar_1_0
 Vector3_1 = Vector3_1_0
+
+# The manifest records this package's namespace and types. Nunavut reads it when generating into this directory
+# again, to add to this file instead of replacing it. It's written last, so a file cut short has no complete manifest.
+# nunavut-namespace-manifest-begin
+#   namespace:uavcan.si.sample.torque
+#   naming-digest sha256:b2d36277d0f4bcf99b58adcd40ea79c8a6260299c73c2dc908a9860d35fb8b31
+#   uavcan.si.sample.torque.Scalar.1.0
+#   uavcan.si.sample.torque.Vector3.1.0
+# nunavut-namespace-manifest-end

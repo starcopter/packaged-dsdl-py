@@ -6,3 +6,11 @@ from reg.udral.physics.thermodynamics.PressureTempVarTs_0_1 import PressureTempV
 
 # Convenience aliases of the newest minor versions known at the time of code generation.
 PressureTempVarTs_0 = PressureTempVarTs_0_1
+
+# The manifest records this package's namespace and types. Nunavut reads it when generating into this directory
+# again, to add to this file instead of replacing it. It's written last, so a file cut short has no complete manifest.
+# nunavut-namespace-manifest-begin
+#   namespace:reg.udral.physics.thermodynamics
+#   naming-digest sha256:4e2ce558307b654f5278aa47b93b6e0f0cc508eacdc333df0148dc5f535c5a6e
+#   reg.udral.physics.thermodynamics.PressureTempVarTs.0.1
+# nunavut-namespace-manifest-end

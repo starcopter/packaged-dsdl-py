@@ -18,3 +18,17 @@ Vector31_1 = Vector31_1_0
 Vector4_1 = Vector4_1_0
 Vector6_1 = Vector6_1_0
 Vector8_1 = Vector8_1_0
+
+# The manifest records this package's namespace and types. Nunavut reads it when generating into this directory
+# again, to add to this file instead of replacing it. It's written last, so a file cut short has no complete manifest.
+# nunavut-namespace-manifest-begin
+#   namespace:zubax.primitive.real16
+#   naming-digest sha256:135cf86102ff21bce5ea69ffc898daa8ab227bbf41142f6aefa510da5a4b1292
+#   zubax.primitive.real16.Scalar.1.0
+#   zubax.primitive.real16.Vector2.1.0
+#   zubax.primitive.real16.Vector3.1.0
+#   zubax.primitive.real16.Vector31.1.0
+#   zubax.primitive.real16.Vector4.1.0
+#   zubax.primitive.real16.Vector6.1.0
+#   zubax.primitive.real16.Vector8.1.0
+# nunavut-namespace-manifest-end

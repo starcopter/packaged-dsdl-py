@@ -10,3 +10,13 @@ from zubax.service.Readiness_1_0 import Readiness_1_0 as Readiness_1_0
 Health_1 = Health_1_0
 Heartbeat_1 = Heartbeat_1_0
 Readiness_1 = Readiness_1_0
+
+# The manifest records this package's namespace and types. Nunavut reads it when generating into this directory
+# again, to add to this file instead of replacing it. It's written last, so a file cut short has no complete manifest.
+# nunavut-namespace-manifest-begin
+#   namespace:zubax.service
+#   naming-digest sha256:36f72c6034a5377e99786905cebc7a936cd6828111fff1186af061946a88eac6
+#   zubax.service.Health.1.0
+#   zubax.service.Heartbeat.1.0
+#   zubax.service.Readiness.1.0
+# nunavut-namespace-manifest-end

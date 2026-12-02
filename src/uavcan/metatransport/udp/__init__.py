@@ -8,3 +8,12 @@ from uavcan.metatransport.udp.Frame_0_1 import Frame_0_1 as Frame_0_1
 # Convenience aliases of the newest minor versions known at the time of code generation.
 Endpoint_0 = Endpoint_0_1
 Frame_0 = Frame_0_1
+
+# The manifest records this package's namespace and types. Nunavut reads it when generating into this directory
+# again, to add to this file instead of replacing it. It's written last, so a file cut short has no complete manifest.
+# nunavut-namespace-manifest-begin
+#   namespace:uavcan.metatransport.udp
+#   naming-digest sha256:c5ce779b826b248f4e2995598e4f6c96147859db1851635926ecb1da0059692e
+#   uavcan.metatransport.udp.Endpoint.0.1
+#   uavcan.metatransport.udp.Frame.0.1
+# nunavut-namespace-manifest-end

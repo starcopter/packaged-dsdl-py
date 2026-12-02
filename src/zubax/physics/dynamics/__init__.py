@@ -12,3 +12,14 @@ DoF2nd_1 = DoF2nd_1_0
 DoF2ndTs_1 = DoF2ndTs_1_0
 DoF3rd_1 = DoF3rd_1_0
 DoF3rdTs_1 = DoF3rdTs_1_0
+
+# The manifest records this package's namespace and types. Nunavut reads it when generating into this directory
+# again, to add to this file instead of replacing it. It's written last, so a file cut short has no complete manifest.
+# nunavut-namespace-manifest-begin
+#   namespace:zubax.physics.dynamics
+#   naming-digest sha256:a8de418af3c139337b3846118f1d817482105eebd1b77d89522cd72ce600abd1
+#   zubax.physics.dynamics.DoF2nd.1.0
+#   zubax.physics.dynamics.DoF2ndTs.1.0
+#   zubax.physics.dynamics.DoF3rd.1.0
+#   zubax.physics.dynamics.DoF3rdTs.1.0
+# nunavut-namespace-manifest-end

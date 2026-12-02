@@ -2,12 +2,24 @@
 #
 # Namespace:     starcopter.temp.bms
 
-from starcopter.temp.bms.AnalogDebug_0_3 import AnalogDebug_0_3 as AnalogDebug_0_3
-from starcopter.temp.bms.AnalogDebug_0_2 import AnalogDebug_0_2 as AnalogDebug_0_2
 from starcopter.temp.bms.AnalogDebug_0_1 import AnalogDebug_0_1 as AnalogDebug_0_1
-from starcopter.temp.bms.Temperatures_0_3 import Temperatures_0_3 as Temperatures_0_3
+from starcopter.temp.bms.AnalogDebug_0_2 import AnalogDebug_0_2 as AnalogDebug_0_2
+from starcopter.temp.bms.AnalogDebug_0_3 import AnalogDebug_0_3 as AnalogDebug_0_3
 from starcopter.temp.bms.Temperatures_0_2 import Temperatures_0_2 as Temperatures_0_2
+from starcopter.temp.bms.Temperatures_0_3 import Temperatures_0_3 as Temperatures_0_3
 
 # Convenience aliases of the newest minor versions known at the time of code generation.
 AnalogDebug_0 = AnalogDebug_0_3
 Temperatures_0 = Temperatures_0_3
+
+# The manifest records this package's namespace and types. Nunavut reads it when generating into this directory
+# again, to add to this file instead of replacing it. It's written last, so a file cut short has no complete manifest.
+# nunavut-namespace-manifest-begin
+#   namespace:starcopter.temp.bms
+#   naming-digest sha256:9fbc8264d7d08c22c888fa4d5fa37841c4b9d672cc5441921100980cc2d8733c
+#   starcopter.temp.bms.AnalogDebug.0.1
+#   starcopter.temp.bms.AnalogDebug.0.2
+#   starcopter.temp.bms.AnalogDebug.0.3
+#   starcopter.temp.bms.Temperatures.0.2
+#   starcopter.temp.bms.Temperatures.0.3
+# nunavut-namespace-manifest-end

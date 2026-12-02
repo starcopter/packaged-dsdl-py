@@ -2,9 +2,18 @@
 #
 # Namespace:     uavcan.pnp
 
-from uavcan.pnp.NodeIDAllocationData_2_0 import NodeIDAllocationData_2_0 as NodeIDAllocationData_2_0
 from uavcan.pnp.NodeIDAllocationData_1_0 import NodeIDAllocationData_1_0 as NodeIDAllocationData_1_0
+from uavcan.pnp.NodeIDAllocationData_2_0 import NodeIDAllocationData_2_0 as NodeIDAllocationData_2_0
 
 # Convenience aliases of the newest minor versions known at the time of code generation.
 NodeIDAllocationData_1 = NodeIDAllocationData_1_0
 NodeIDAllocationData_2 = NodeIDAllocationData_2_0
+
+# The manifest records this package's namespace and types. Nunavut reads it when generating into this directory
+# again, to add to this file instead of replacing it. It's written last, so a file cut short has no complete manifest.
+# nunavut-namespace-manifest-begin
+#   namespace:uavcan.pnp
+#   naming-digest sha256:e12bfde2f0227424d54a593b6911244b8ab101aa0ab2972f395d7fe97f9b6ac7
+#   uavcan.pnp.NodeIDAllocationData.1.0
+#   uavcan.pnp.NodeIDAllocationData.2.0
+# nunavut-namespace-manifest-end

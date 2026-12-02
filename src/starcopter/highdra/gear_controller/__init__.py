@@ -10,3 +10,13 @@ from starcopter.highdra.gear_controller.Servo_0_1 import Servo_0_1 as Servo_0_1
 GearCommand_0 = GearCommand_0_1
 GearState_0 = GearState_0_1
 Servo_0 = Servo_0_1
+
+# The manifest records this package's namespace and types. Nunavut reads it when generating into this directory
+# again, to add to this file instead of replacing it. It's written last, so a file cut short has no complete manifest.
+# nunavut-namespace-manifest-begin
+#   namespace:starcopter.highdra.gear_controller
+#   naming-digest sha256:63464f8389889a48252a94e72b7d2a2e2b8578f3ef70157b7efec545b97f0dda
+#   starcopter.highdra.gear_controller.GearCommand.0.1
+#   starcopter.highdra.gear_controller.GearState.0.1
+#   starcopter.highdra.gear_controller.Servo.0.1
+# nunavut-namespace-manifest-end
