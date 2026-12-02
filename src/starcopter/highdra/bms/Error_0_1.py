@@ -3,7 +3,6 @@
 # Source file:
 # /home/runner/work/packaged-dsdl-py/packaged-dsdl-py/submodules/starcopter-dsdl/starcopter/highdra/bms/Error.0.1.dsdl
 #
-# Generated at:  2025-09-12 07:48:15.925073 UTC
 # Is deprecated: no
 # Fixed port ID: None
 # Full name:     starcopter.highdra.bms.Error
@@ -24,8 +23,16 @@ if _NSAPIV_[0] != 1:
     )
 
 def _restore_constant_(encoded_string: str) -> object:
-    import pickle, gzip, base64
-    return pickle.loads(gzip.decompress(base64.b85decode(encoded_string)))
+    import pickle, gzip, base64, pathlib, io
+    class _PathNeutralUnpickler(pickle.Unpickler):
+        def find_class(self, module, name):
+            if module == "pathlib" and name == "PosixPath":
+                return pathlib.PurePosixPath
+            if module == "pathlib" and name == "WindowsPath":
+                return pathlib.PureWindowsPath
+            return super().find_class(module, name)
+    data = gzip.decompress(base64.b85decode(encoded_string))
+    return _PathNeutralUnpickler(io.BytesIO(data)).load()
 
 # noinspection PyUnresolvedReferences, PyPep8, PyPep8Naming, SpellCheckingInspection, DuplicatedCode
 class Error_0_1:
@@ -49,10 +56,10 @@ class Error_0_1:
         """
         starcopter.highdra.bms.Error.0.1
         Raises ValueError if any of the primitive values are outside the permitted range, regardless of the cast mode.
-        :param is_scp_error:             saturated bool is_scp_error
-        :param is_overtemperature_error: saturated bool is_overtemperature_error
-        :param is_overvoltage_error:     saturated bool is_overvoltage_error
-        :param is_overcurrent_error:     saturated bool is_overcurrent_error
+        :param is_scp_error:             bool is_scp_error
+        :param is_overtemperature_error: bool is_overtemperature_error
+        :param is_overvoltage_error:     bool is_overvoltage_error
+        :param is_overcurrent_error:     bool is_overcurrent_error
         """
         self._is_scp_error:             bool
         self._is_overtemperature_error: bool
@@ -70,7 +77,7 @@ class Error_0_1:
     @property
     def is_scp_error(self) -> bool:
         """
-        saturated bool is_scp_error
+        bool is_scp_error
         The setter raises ValueError if the supplied value exceeds the valid range or otherwise inapplicable.
         """
         return self._is_scp_error
@@ -82,7 +89,7 @@ class Error_0_1:
     @property
     def is_overtemperature_error(self) -> bool:
         """
-        saturated bool is_overtemperature_error
+        bool is_overtemperature_error
         The setter raises ValueError if the supplied value exceeds the valid range or otherwise inapplicable.
         """
         return self._is_overtemperature_error
@@ -94,7 +101,7 @@ class Error_0_1:
     @property
     def is_overvoltage_error(self) -> bool:
         """
-        saturated bool is_overvoltage_error
+        bool is_overvoltage_error
         The setter raises ValueError if the supplied value exceeds the valid range or otherwise inapplicable.
         """
         return self._is_overvoltage_error
@@ -106,7 +113,7 @@ class Error_0_1:
     @property
     def is_overcurrent_error(self) -> bool:
         """
-        saturated bool is_overcurrent_error
+        bool is_overcurrent_error
         The setter raises ValueError if the supplied value exceeds the valid range or otherwise inapplicable.
         """
         return self._is_overcurrent_error
@@ -167,15 +174,15 @@ class Error_0_1:
     # Eventually we should replace this with ad-hoc constants such that no blob is needed and the generated code
     # is not dependent on PyDSDL.
     _MODEL_: _pydsdl_.StructureType = _restore_constant_(
-        'ABzY8KhVQy0{^8{ZEF)j5N>RezS<X3>kDG5f>yAn{ixNdE&3(478NN%S@!PM%+kBtV|On$f?z?b#RY|~|JT{OG)>!7L=!@0cjkF^'
-        'cIKJ=RQ|PC?aM!ACT)c(j69;4<TT<Rs2?$p1R_p_;+k1=_LY`dpfkx{w^C;J?X4aA(axC)Nob7z%Suxjh*UG_0dGJksprSadn%=n'
-        ')(ny+lZuPPLZ2CU)3*0*y{}%{wL8{~5URE0ex{kSn@D_0N}VWcD$h8J!oyUCNk}y%+U0i|Je54=nl~|GWLb!a(d6iTMu^WfiCEIm'
-        'VCy9$4XDy279q1RWv15;2pr5?LEox#xtn~kFRhs(ScoK~GVCVW%Y3MqQLcyzQo@Rwlu0N8Yx*oYCyL{t2GecpV!Z^H;0nwX*b9gi'
-        'SVPU?lu7Cu(dL1xaP4mxrrHcm5oy}^S9Fj`$r618%}lMUd&F-Qns6+$FbOx|I^2diSb+Hq>l?CEvVdw9+C4Ky-tlb~l2k}dcxczm'
-        'BvB%h0YgW`NJ_DKX2AVL+_z?E9rd`q?soUFTctZ#Mi5SbRhcCTb7g%m<d!uPDGj#pp5eUH!F<}Xuw;f+=3^_f2t{Vb4<(z&Saf%G'
-        '@X)r5t?5T0TQinR*}Lm4czLvT?XD4^3bV{>f>LYpfZ07)7Bi7op_rir-G!|GctoX`7G}=p7bjW}DTL066y66VcyA8w!y-I@hp>d-'
-        'NAMV)<e8L-A0fq!1Kl605A)K;*Vc?KbNxJDzrtl(|E8aa)SB7TNK`BKMZ{6HwN(}ioGOiT{32H*Cf=E%DhYt&Y{G^aU#DTnlg5c4'
-        '*o3zoYr~vd5s6bp(v#8*6^vMCSH><R>A}Ww3*i4FG5@tJil}Uz$f!!1G|HI$Vdv_lpUTHKE-kK#??&chLt>t|Cj<?;?Ti7EYmYkg'
-        'Fk#y%P4Z`O4JT};NaXVY8&f`ft)GE!_}fFrcNetlh)-_!#`a@S|4Hnz?cUfj29>+9gE@8(w+B1h%Flf7H)IdQb4CUL00'
+        'ABzY8000000{^vCTWb?R6i!UqrWds(wO$bG1+;?QwU55G=u2!HZ7B%KFuOBmhVJexGqW*Ks;!_<7*Oc=e?7CCCTWv`C<a2#%sJne'
+        'bNS93R(~B#mhz8TPP;^r$U}-sjwAjN2NCs9DB@HouBkPbceKnxok_aeO{qPxkB{tuT`?0V!7=!6D~)9+Qcb1Dc#9E<y&zWJb18+i'
+        'riR*7DlQVsN@i-WXP?+csZsuJkF1$RSZm3HOjBjw0r3SX^`oqrc)@8z2C2*-f;C3k<#!Q0l|1H}w;^J7U5JR{<ZL~&DBv1JG-+vO'
+        '8)YC3vC=3Ogj%*}mYSyo4(4ruZ_~M4CEx68YZehSA|Y6kVWQ(KU=wDJE2P2{(V{0+L_}y!$%1pf_<L4oOFipmqs(rxJ8ZeY-T<tC'
+        '9%>q=RAM)X9uK?6?*9qHVvnIMB8^*riw-j>X`;`dsi_Z54+Y&q6OQFBTVRja1NMZiur;=tL4OHNB@MBr#2%X~=soXHf>I$h;>2#5'
+        '1*AkKLkf<Fq7*~-%#{0ycwo(R6ZF_=y4w?Lw9iCLeVHW*mHr1I_x%)y`%oQOb<<x>yQ3E>3t*aAM3q0#Z0;R8`#lZ&pkY7Pu=mtk'
+        '^IVk8=Uhh&D@ZSI2579!Lu!v*Kg@hyez80WxC=ec49KCN9=$ac_ydq~u_n}9&nre+ASr~-i4;@-+Iwc+{I_b0lBy_(AeV=yn={Za'
+        '6sXUit(jZr`elCJfn#rjOa+P5n!6W~sBRpHh=cCyn=}@%ml|Gz?OfB)f&Ly&qL6XeZnkZ%HZdVQX^jN2UG}PPZJTQwB5}G(#!{N;'
+        'f)NJh<}rla8^iWCw;1~ONXUOHiy|z$BN<JiHjXlCf7q2q`KJotl}w9L;pNE!7)Z<$_XvT3JI<Iw`7p6V&mh`KagslzTd<>@B9Tw0'
+        'Y*Yp8bK?^G0^dV$e04zwj(GHXJhlQsl~L@u>+#qs1XYKzwH#Z6>stR>1zF(z2IP}{4~PZ;00'
     )
     assert isinstance(_MODEL_, _pydsdl_.StructureType)

@@ -3,7 +3,6 @@
 # Source file:
 # /home/runner/work/packaged-dsdl-py/packaged-dsdl-py/submodules/public_regulated_data_types/uavcan/node/port/ServiceIDList.1.0.dsdl
 #
-# Generated at:  2025-09-12 07:48:14.475015 UTC
 # Is deprecated: no
 # Fixed port ID: None
 # Full name:     uavcan.node.port.ServiceIDList
@@ -24,8 +23,16 @@ if _NSAPIV_[0] != 1:
     )
 
 def _restore_constant_(encoded_string: str) -> object:
-    import pickle, gzip, base64
-    return pickle.loads(gzip.decompress(base64.b85decode(encoded_string)))
+    import pickle, gzip, base64, pathlib, io
+    class _PathNeutralUnpickler(pickle.Unpickler):
+        def find_class(self, module, name):
+            if module == "pathlib" and name == "PosixPath":
+                return pathlib.PurePosixPath
+            if module == "pathlib" and name == "WindowsPath":
+                return pathlib.PureWindowsPath
+            return super().find_class(module, name)
+    data = gzip.decompress(base64.b85decode(encoded_string))
+    return _PathNeutralUnpickler(io.BytesIO(data)).load()
 
 # noinspection PyUnresolvedReferences, PyPep8, PyPep8Naming, SpellCheckingInspection, DuplicatedCode
 class ServiceIDList_1_0:
@@ -48,7 +55,7 @@ class ServiceIDList_1_0:
         """
         uavcan.node.port.ServiceIDList.1.0
         Raises ValueError if any of the primitive values are outside the permitted range, regardless of the cast mode.
-        :param mask: saturated bool[512] mask
+        :param mask: bool[512] mask
         """
         self._mask: _NDArray_[_np_.bool_]
 
@@ -72,7 +79,7 @@ class ServiceIDList_1_0:
     @property
     def mask(self) -> _NDArray_[_np_.bool_]:
         """
-        saturated bool[512] mask
+        bool[512] mask
         The setter raises ValueError if the supplied value exceeds the valid range or otherwise inapplicable.
         """
         return self._mask
@@ -97,7 +104,7 @@ class ServiceIDList_1_0:
     def _serialize_(self, _ser_: _Serializer_) -> None:
         assert _ser_.current_bit_length % 8 == 0, 'Serializer is not aligned'
         _base_offset_ = _ser_.current_bit_length
-        assert len(self.mask) == 512, 'self.mask: saturated bool[512]'
+        assert len(self.mask) == 512, 'self.mask: bool[512]'
         _ser_.add_aligned_array_of_bits(self.mask)
         _ser_.pad_to_alignment(8)
         assert 512 <= (_ser_.current_bit_length - _base_offset_) <= 512, \
@@ -110,7 +117,7 @@ class ServiceIDList_1_0:
         _base_offset_ = _des_.consumed_bit_length
         # Temporary _f0_ holds the value of "mask"
         _f0_ = _des_.fetch_aligned_array_of_bits(512)
-        assert len(_f0_) == 512, 'saturated bool[512]'
+        assert len(_f0_) == 512, 'bool[512]'
         self = ServiceIDList_1_0(
             mask=_f0_)
         _des_.pad_to_alignment(8)
@@ -132,23 +139,23 @@ class ServiceIDList_1_0:
     # Eventually we should replace this with ad-hoc constants such that no blob is needed and the generated code
     # is not dependent on PyDSDL.
     _MODEL_: _pydsdl_.DelimitedType = _restore_constant_(
-        'ABzY8KG4Hx0{@j(>u(%25Wl3C<nn5hrcFy9WTCILG@CwXDbJE7M2g&oC=CccAj@~_#8&opS6=TmR|%>8K-GYyuBiJ5AVA_(9z_B^'
-        '@wYLv=d`(!Ln4Xt+x3jcGvk^0?Va+YI|HTS$4n&6APqvFrd&xD%G<0Oa-Y`XdJ?Bnb8Cj@cqr@e7_2lCZXepyckQQk()3apMO;}?'
-        'GQ&5u%4#}Oyj`V-Myw7dUd&jd#v(t81MVlW(*8}Z8nVV0=B~?BTT`J8u2LCCXsz!<_x#Y3E>gN@?^-iRnbt~HGtE=`37GES_fsuv'
-        'dgdh$gJ;eR(12-1HF{_cci65JYg)5!UT*N<I*-=0n8Bs?u!boQd7Vev8SCInqA+c;0UCqX;yC0iYPT~;t5VajI0ixm4{I#dv<_La'
-        'V#16sZ5hCA{w&CDpa{}Z`phnan>5ud3YZGE8`{jOrXMUNtR{8S-Y9jOGOdQGH7B?He5MU9>*wFC8M-EQEBc%8>ijjkXq;H%buyAR'
-        '>(w}vHEYIh@Olhc&~S<GCtNWdtL=4D6A~^)Tr_)^dBU~aS+AR}qx0elDDGLz!jP%v^IBl6!NQE&2X>Nl<!KdSFVnh=T-bHCQ9Siw'
-        'QnQeuVbX=lrJQs-+=bYkld^m7aqqnj`&!0H#mV~-D>)f(@<GJjoD8}3VZ@%C>~`;aoZg7rKkDB1I{6sl-kj`19LmXlw?6Ld9&mWj'
-        't-s*(4!M1Y5fA0$h?5^h9Lvdz?wkq4k(_w${Fe|%bMms2A443^$#J*;1mZ+aPCEOiTs)JAUQSLU?#sy;r~eA#shpfeJd%?sXWw^z'
-        'Pa~em$vL<GygToLi{qm6<5k47Ik|**EGL&;T(3EMSKN88BVNhL8;Iv}@+RVBPTq3%-$p!`lXqO)SKYpMTk&VmXM7`JQ88m+4GJXB'
-        's#rT>z?ADOUAIs=K@64r(Td=ni~_#lDV`{vLer<7#>D_0<*MY$D=N_UR#e8lsVUE?O=l?&d~cqGX|c?zt<|Vlw{X~)sm#U^w(!#)'
-        'n-mA3@y9*@-_{}?EJT{Gan&|8#BnkrPKeXu%>BaQ%IwV2%<RI-$5wn{N>*GmN4Gi@q6A+s%(h`vSuQ%0g<CdZPyec7HC%-;QJHto'
-        'Acx$Lu6r<SFg@IiZ5zY1+H8$?bn0_4E*^;o8O*c*6IElt7k1O^rmHwgDGq%q1G{KOX&Ps$#z7ErnlPAHrVk;MRcrc}fOR&OaP=X~'
-        'fUaq{3K1iR^s20&8&kd&E4ZN%m~ZQBjR#X0>{QaU;;|V>vue@lz!EUyvntFZs`whTKKS#D06^N?;v}$#tOS5AS~K3pO#XTQoR9Xc'
-        '#(_IV1xvwag|k0xDcViQ`;!?j1a&W7_1yBd0!jUW6(Lg({+I{ZYXC=hHFxt<sl3fSn59^E-YuzxmqNTA7LjW3z)K-ctU(XBffuEx'
-        'ShU8s9W}Kuhqh%@Qyg@H0Z?Y%YKD9ab{Y~Z0QGTmqGBD_;?Rc-7T4FJ`UnfVAl43f8E$86ZVnW8M|Dh99P7eV;i?tiO^WZu58_Ah'
-        'lXwijKZ{?)ub4h@R!q0*?Si=Ein$o>ODqUvwDvCw0O@7;G)P)vODa(Cb4UsA;lFt>bboQHamAn*5+h<1LV!|yz{OYF%Tj#3DZW`0'
-        '-|py}_)R<!zZV|<0hcNM6o37XM2NpT1`M>rH#B4x+Nf;Cp)*<^Qi=-B0)XQ4L45hNu{~()Q=|*Yz17|wGPWP)26kAqBgG>7Bf~<K'
-        ';*E-{uE|^DF|D?lI<Sn@^j|#OOV<k?C3j%Mc3YK#Z^axb;f0j(Lbf<EEpCRVDD^<<?I6X?{y#RXr=g1q000'
+        'ABzY8000000{^{M|8EpU6u*{hd;JD2g@Syst9&cS?eRqrzhY@^(hSt5RHHwb$=vPqX41Xg&CKr6BQXIJ3Drs1$nXakHNiyv!T1OI'
+        '-rf{?Ku!EXn@c~t@4b2RzQ4U!eo`JS6@O+X=>$3meX6;VER=UyJ>))Z#H}ROGUe8cFYr*d;4xV1B-}o>XYbpu?W`H3GK#peqGZNz'
+        'rz&ftnc}@712keSQ1N=k+6@-@Q5<kTiB;;~=Bh0ld}-mP)TuQU+U82jI6`ehpS$PBmh_R*1AE_^QOeR($$FM@ZNCE5yV(6q%9?>i'
+        '$;05eF(Wi!DWfS`XpZi3Tq)ME=D?!d<iSlIHB&K%q+YkiDGzyzN2yb`i!F)5u*o(^jNXXjkh7>)&nT_Sl!nDM;3`<yU^=BOh>{gE'
+        'W_o2?0Uq<`fp-g85SG%nb`{K|I%QG7RIpRgR#rE|pebPunRe{0QokwFdZ?{Ay=~`nX)rl`@!guS8#3*Be;Zz%y=D)M6KlNPl;}>Y'
+        '9*44F&D1U4iXjRqB=OUPE0)G;XWcY}gv5x;X8$Trcq(5l*H1UlcySE`_bq2($W-S=DNxpCVaDwvJ4^a<T?gOGv?U|wc8hHmPeT~g'
+        'EM%yd^r3JmC;blhAok~^?A{05`=G<2u5waw{9(jOPDUJm6mc*oV~#$KIFOUQ?tPz=n{ekR-TQvWpF-T9lLLrjIXUR)(@yUphld^g'
+        'H79q(ojZznBqzrl|2X1QPF{ES%pgwW#B=w*fjF6yHy!^3;&e_<y7Q+HXL54d=|AKAnML$+au)GGPR=>`w-C?d<UHcBoK&5D-`QP5'
+        'JeQLT?)*h}-zDeAWoO6Ri05;11@S~qt~$Toar&;g``$&omXr4oFXZHX#MzvD;PiipcsM5?Ilr&Fb02s8&!ErvX2POk#sCcpB+u$t'
+        'J7UC?TTE|QD4igNO8#O^a8E`7-}Dqu6xY!7+Dnlbz@uE3TzN$W`rew#xL2)uPOO$`9{AoO3w1$e^)59k=oT)UGL`u_!WMqkW3%Eg'
+        'H2&0QU|Tcd!BUj+CRaUEL!2ZN;*>Zm&OIy)uFTJ^%*`*YeQCw_rewtpb9}o)!Ar0O-Rv1gmDQp%S-7ne&J3?B)<7zZiOQmT20p}w'
+        '^gV!KgW=(3YR4F+^-g!Zqfy_9Y4Jon%3!7i7^nt=ePOrEUb>E>l;Y5*GO){LlIl294GxTu(}cmqGD8TVtXng@0$XQu1*wm%`KBh~'
+        '7O$xc7ftO>tTt*e)izj@2UT>jnsi<!=&W8eJJ+=&tHVH|iZ`M6!Jy|GK-an}sfH`5hSt@3R+4|wzu==rTTI$1Dwqai6%Kvf6|`Fr'
+        '@IU9g5X8NB-E-s}m7)ESH6gVJKjuN$+OQnFhD&)>%e&lzA&Ld(-I1yAG&t*F^{6%vJPn><@p-Tmcu{kTMNPirs_N1L>XuPMagYf{'
+        'K$v;!87^Yb)0UWel*hw~iqp6ehrTrvMc%qQKEjGFHtJwEB2fDn699|~tpDCs&CQ`AX*7+gisQ6URhVkUQ^WrAgcbP^=S8hsxtGKh'
+        '*A~T^SYbgRqvlJ?1h`k>BO~duEvZ23EZ}na1ph69qKC`dBS4IbF)<+~Atq4NkGS}8XMu~Kw#3iN;urB${92gu8<c_gUHtJcLMZ<F'
+        '|3U?;k8h@sWN78GnTGD{e#|K<I12!ZPZ;sTv*F^wa5+Qz3g3zmvrDWG!tBB>k6yXv@e2gEJTwdzm$>c*O?O1=dXK6@t613o^er$*'
+        'H;P?O?!kebx+=xa7Yn3>sVrkExA(Lza>_MwJ>Yt;;NoHbZ$A+6WDg4f00'
     )
     assert isinstance(_MODEL_, _pydsdl_.DelimitedType)

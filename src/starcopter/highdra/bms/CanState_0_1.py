@@ -3,7 +3,6 @@
 # Source file:
 # /home/runner/work/packaged-dsdl-py/packaged-dsdl-py/submodules/starcopter-dsdl/starcopter/highdra/bms/CanState.0.1.dsdl
 #
-# Generated at:  2025-09-12 07:48:15.916957 UTC
 # Is deprecated: no
 # Fixed port ID: None
 # Full name:     starcopter.highdra.bms.CanState
@@ -24,8 +23,16 @@ if _NSAPIV_[0] != 1:
     )
 
 def _restore_constant_(encoded_string: str) -> object:
-    import pickle, gzip, base64
-    return pickle.loads(gzip.decompress(base64.b85decode(encoded_string)))
+    import pickle, gzip, base64, pathlib, io
+    class _PathNeutralUnpickler(pickle.Unpickler):
+        def find_class(self, module, name):
+            if module == "pathlib" and name == "PosixPath":
+                return pathlib.PurePosixPath
+            if module == "pathlib" and name == "WindowsPath":
+                return pathlib.PureWindowsPath
+            return super().find_class(module, name)
+    data = gzip.decompress(base64.b85decode(encoded_string))
+    return _PathNeutralUnpickler(io.BytesIO(data)).load()
 
 # noinspection PyUnresolvedReferences, PyPep8, PyPep8Naming, SpellCheckingInspection, DuplicatedCode
 class CanState_0_1:
@@ -112,16 +119,19 @@ class CanState_0_1:
     # Eventually we should replace this with ad-hoc constants such that no blob is needed and the generated code
     # is not dependent on PyDSDL.
     _MODEL_: _pydsdl_.StructureType = _restore_constant_(
-        'ABzY8KhVQy0{^8{T~8D-6a`se!B4UTqKSe=4U#Z^#Rp$Z76e09md);}Po{RJWpCr`bkcT^H8Dz}CL~QXq5fZQXTJnRqwYLx+uNR='
-        'dwb9MQ22I#VkH0Bg|x#oivyy$5;PWXX&Cc>M6#VqEev<|Y{RH5GMVDdPRiY(yS4A$xg|SJ657W2f;Ln|GBsQUAX>l_4Z^k#)@af&'
-        ')FTwhE>~K}#KDN2eBK)$y2?mp^t0P{_B5f!C=q6cYxfedPhd6J<?Q%|;4vGrnI?=HN{pv?((zP@wlHEBca)wbTC@_*HWR~JTpdmA'
-        'Gzo<vF;7|sT%~~E5!HsYCF2fe?Od%7<d0#Z+HCod&*+n@J3C9TCJCd8{RniBg)nZ%b+;%5!er#^h{M%$wzwt}f5r?*Kndo0ql=XS'
-        'T!JgG&_$SAD_2RQS#GYA^?H4~PReV|&FAY5uEI4tL3U}JA^zol4ftNFxb`JKQh{Qf8eF4s|3+B0Q#*=AepO?9qc<KrRNd(i30(gZ'
-        'zxm_*UX<(A&FYh!AS}a5?>e|w8T~KZTDj5aCw>(7)ZgIF3~^VVHOThH#xD@Z{t>a!+^*HuAO8ZeFhu0G^n(IO*y&2kBQL@X+=3hM'
-        '5FWrPJc0^5fhN>4>`}(?VIyoN<__#RvLp65BdJt|2<EDGhG?0oh+`n;B&FDacGCaFB6N1DhVtI4`PD=0_|e<gks!UECsdXsT;cqU'
-        'RIi=AkkaTiZE?2Z`)MWZIN)|#XCcZVi&3!l{LlgNJr2Wz6}+_P3eJw9FF34D&l!R{!QCJ~V7zKd1gJ)$iYLY^cUMH*9pqhoAumYR'
-        'l@bhhUE;U56bJsp?R=g-F_I`LO^&58D-`pqC7=*O1PnNSJJ15i$rMN!Bg)ObiiSEyYUcRd*)yxcJk93~J`k}TBQkY%@gxx4X@@cv'
-        'Xal7!-j?W7UU1tfSJX%~^rHz9fk3x|_x5~^GA5GNPn+PQk5;odrmAy13d>*IQl;=!hiJxW7r|AES%`VIMS?>=pnHBWN%DuKp8vFW'
-        '51QnDUClz@tHF0|r|nWc1^@s'
+        'ABzY8000000{^v^-EI>{6vy-7Bu)Z>)M)~=knq_gZET>Wg?`W`A%SR{#Ig;g7u9rjckql@@2+NMgWal9xoAbCk!mSZiAUfOcmy7S'
+        'N8k~-?9BRXoCKn(t?HZKf9LG}_nh&ZWB;1_GZ^kkKWaK|`N9v1ND$6&z<$DRK#ItV8gV3;Bw8J<N}hN!;iT4ziQdt3kM%ElRt=yK'
+        'H%xq5NX)$`mV_56t5cujqT3L~WgJ!|whno;MYv#5sA-QHx(9kkJ3UVC@A|P;qX<jMnVU!=^bf}SkgRs^(rRFpk-+a}GlG09F_JdL'
+        '!yb=0YcR>S%pHZhp<wlp_-mmgb;9?THi}#(Q9#1Fq}s_Da}NuN8j(*lolukI%*Z}w3KeqQhHOQ@>55hp$m~hzWA5)Y+D=?Lpaw)|'
+        'Q*y|UJgs`PSshdP<tVhz$lWApflh)t>E!4sdWKGS9440+H&C^<SX)6WmC9xXEiTvA?yYEgmY!3CXbT64@jspI0cpmZ2)pI`b|7ED'
+        '(yZYidn27!!w)$2?5Z&FRnWU%R7DHdByi#H@|!xC-*=0ZjkS&2X@Yc~F2L*PRj2nq`IZ-})vWOSzJ341cf9MnbhnB&S6AQS*#9pb'
+        'tF_H?dF9qy9CKYqq6&LD0J*JBYgy+RI!@>4MS6o?qf7KAb?9wcqvgb$QJ<JE)-#96*V}3gJz!1Zqd4LcF<)<}aU`OId&C3+f?{k='
+        'pc=9Wn5)%r*|c}FY*%-*dQ_rOgOqp@hJ=?MMf_nY#@<6*C;oyxMGJB3%>|LTrX!Moh*Eb1q|rUsB^U`MGZISKNGM(|UMboeb=ock'
+        'M6oa#auQ10vRlj}dOJPN$J3qYjHA$mJL6%b>u+j;H)z#w-eC^z?%*M6Dy<vI2=OSAsh2Qym@fWNegD7J+^H&u+`y!BDeJ@TBrr9~'
+        'gV$OeSz_|r^twuR$AIcbQLNR>VJ4#0aHD{kK~h*JjmS(o+p?Q6;aEnzJJAM_N12(IbW0s8W8Y_C{f(RG&o;V|1Oeu)gHbyFhn{tE'
+        'ZQ+`69(NqHlTTbzXM=@CT7jEZ454(7ur+mh?Q=bCrw`a~+1GY*a6Mqz-*yIJeaN!6?c^aoY?*I6BfwGM5#Uka81NYIIB*>J4zK{6'
+        '0KN;H1Wo}@08au>0pA0@4?GP#1DpoV0M7!?0nY<3051YB0Y3oF0_TA9zz=~R0T+NpU<r5`cm;SB_%ZMk;5Fc<z|Vl!fj5Ak1HS-%'
+        '3H%Cp6Zkdo8{i$_eINxkflq)>fzN=?fiHkBfv<qCJ6zBAf;f?h*-Tu|#GOps&jigxGZRlT@iY_9GVweUFEa5m6R$Gy8bo6LESO(h'
+        '9H#$qV9m8dzW5iF{N3tz2><{'
     )
     assert isinstance(_MODEL_, _pydsdl_.StructureType)

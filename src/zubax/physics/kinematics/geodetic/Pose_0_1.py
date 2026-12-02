@@ -3,7 +3,6 @@
 # Source file:
 # /home/runner/work/packaged-dsdl-py/packaged-dsdl-py/submodules/zubax_dsdl/zubax/physics/kinematics/geodetic/Pose.0.1.dsdl
 #
-# Generated at:  2025-09-12 07:48:17.176407 UTC
 # Is deprecated: no
 # Fixed port ID: None
 # Full name:     zubax.physics.kinematics.geodetic.Pose
@@ -17,7 +16,6 @@ from nunavut_support import Serializer as _Serializer_, Deserializer as _Deseria
 import numpy as _np_
 from numpy.typing import NDArray as _NDArray_
 import pydsdl as _pydsdl_
-import uavcan.si.unit.angle
 import zubax.physics.kinematics.geodetic
 
 if _NSAPIV_[0] != 1:
@@ -26,8 +24,16 @@ if _NSAPIV_[0] != 1:
     )
 
 def _restore_constant_(encoded_string: str) -> object:
-    import pickle, gzip, base64
-    return pickle.loads(gzip.decompress(base64.b85decode(encoded_string)))
+    import pickle, gzip, base64, pathlib, io
+    class _PathNeutralUnpickler(pickle.Unpickler):
+        def find_class(self, module, name):
+            if module == "pathlib" and name == "PosixPath":
+                return pathlib.PurePosixPath
+            if module == "pathlib" and name == "WindowsPath":
+                return pathlib.PureWindowsPath
+            return super().find_class(module, name)
+    data = gzip.decompress(base64.b85decode(encoded_string))
+    return _PathNeutralUnpickler(io.BytesIO(data)).load()
 
 # noinspection PyUnresolvedReferences, PyPep8, PyPep8Naming, SpellCheckingInspection, DuplicatedCode
 class Pose_0_1:
@@ -45,15 +51,15 @@ class Pose_0_1:
     """
     def __init__(self,
                  position:    None | zubax.physics.kinematics.geodetic.Point_0_1 = None,
-                 orientation: None | uavcan.si.unit.angle.Quaternion_1_0 = None) -> None:
+                 orientation: None | _NDArray_[_np_.float32] | list[float] = None) -> None:
         """
         zubax.physics.kinematics.geodetic.Pose.0.1
         Raises ValueError if any of the primitive values are outside the permitted range, regardless of the cast mode.
         :param position:    zubax.physics.kinematics.geodetic.Point.0.1 position
-        :param orientation: uavcan.si.unit.angle.Quaternion.1.0 orientation
+        :param orientation: saturated float32[4] orientation
         """
         self._position:    zubax.physics.kinematics.geodetic.Point_0_1
-        self._orientation: uavcan.si.unit.angle.Quaternion_1_0
+        self._orientation: _NDArray_[_np_.float32]
 
         if position is None:
             self.position = zubax.physics.kinematics.geodetic.Point_0_1()
@@ -64,12 +70,21 @@ class Pose_0_1:
                              f'got {type(position).__name__}')
 
         if orientation is None:
-            self.orientation = uavcan.si.unit.angle.Quaternion_1_0()
-        elif isinstance(orientation, uavcan.si.unit.angle.Quaternion_1_0):
-            self.orientation = orientation
+            self.orientation = _np_.zeros(4, _np_.float32)
         else:
-            raise ValueError(f'orientation: expected uavcan.si.unit.angle.Quaternion_1_0 '
-                             f'got {type(orientation).__name__}')
+            if isinstance(orientation, _np_.ndarray) and orientation.dtype == _np_.float32 and orientation.ndim == 1 and orientation.size == 4:  # type: ignore
+                # Fast binding if the source array has the same type and dimensionality. Beware of the shared reference.
+                self._orientation = orientation
+            else:
+                # Last resort, slow construction of a new array. New memory may be allocated.
+                orientation = _np_.array(orientation, _np_.float32).flatten()
+                if not orientation.size == 4:  # Length cannot be checked before casting and flattening
+                    raise ValueError(f'orientation: invalid array length: not {orientation.size} == 4')
+                self._orientation = orientation
+            assert isinstance(self._orientation, _np_.ndarray)
+            assert self._orientation.dtype == _np_.float32  # type: ignore
+            assert self._orientation.ndim == 1
+            assert len(self._orientation) == 4
 
     @property
     def position(self) -> zubax.physics.kinematics.geodetic.Point_0_1:
@@ -87,19 +102,28 @@ class Pose_0_1:
             raise ValueError(f'position: expected zubax.physics.kinematics.geodetic.Point_0_1 got {type(x).__name__}')
 
     @property
-    def orientation(self) -> uavcan.si.unit.angle.Quaternion_1_0:
+    def orientation(self) -> _NDArray_[_np_.float32]:
         """
-        uavcan.si.unit.angle.Quaternion.1.0 orientation
+        saturated float32[4] orientation
         The setter raises ValueError if the supplied value exceeds the valid range or otherwise inapplicable.
         """
         return self._orientation
 
     @orientation.setter
-    def orientation(self, x: uavcan.si.unit.angle.Quaternion_1_0) -> None:
-        if isinstance(x, uavcan.si.unit.angle.Quaternion_1_0):
+    def orientation(self, x: _NDArray_[_np_.float32] | list[float]) -> None:
+        if isinstance(x, _np_.ndarray) and x.dtype == _np_.float32 and x.ndim == 1 and x.size == 4:  # type: ignore
+            # Fast binding if the source array has the same type and dimensionality. Beware of the shared reference.
             self._orientation = x
         else:
-            raise ValueError(f'orientation: expected uavcan.si.unit.angle.Quaternion_1_0 got {type(x).__name__}')
+            # Last resort, slow construction of a new array. New memory may be allocated.
+            x = _np_.array(x, _np_.float32).flatten()
+            if not x.size == 4:  # Length cannot be checked before casting and flattening
+                raise ValueError(f'orientation: invalid array length: not {x.size} == 4')
+            self._orientation = x
+        assert isinstance(self._orientation, _np_.ndarray)
+        assert self._orientation.dtype == _np_.float32  # type: ignore
+        assert self._orientation.ndim == 1
+        assert len(self._orientation) == 4
 
     # noinspection PyProtectedMember
     def _serialize_(self, _ser_: _Serializer_) -> None:
@@ -108,9 +132,8 @@ class Pose_0_1:
         _ser_.pad_to_alignment(8)
         self.position._serialize_(_ser_)
         assert _ser_.current_bit_length % 8 == 0, 'Nested object alignment error'
-        _ser_.pad_to_alignment(8)
-        self.orientation._serialize_(_ser_)
-        assert _ser_.current_bit_length % 8 == 0, 'Nested object alignment error'
+        assert len(self.orientation) == 4, 'self.orientation: saturated float32[4]'
+        _ser_.add_aligned_array_of_standard_bit_length_primitives(self.orientation)
         _ser_.pad_to_alignment(8)
         assert 320 <= (_ser_.current_bit_length - _base_offset_) <= 320, \
             'Bad serialization of zubax.physics.kinematics.geodetic.Pose.0.1'
@@ -125,9 +148,8 @@ class Pose_0_1:
         _f0_ = zubax.physics.kinematics.geodetic.Point_0_1._deserialize_(_des_)
         assert _des_.consumed_bit_length % 8 == 0, 'Nested object alignment error'
         # Temporary _f1_ holds the value of "orientation"
-        _des_.pad_to_alignment(8)
-        _f1_ = uavcan.si.unit.angle.Quaternion_1_0._deserialize_(_des_)
-        assert _des_.consumed_bit_length % 8 == 0, 'Nested object alignment error'
+        _f1_ = _des_.fetch_aligned_array_of_standard_bit_length_primitives(_np_.float32, 4)
+        assert len(_f1_) == 4, 'saturated float32[4]'
         self = Pose_0_1(
             position=_f0_,
             orientation=_f1_)
@@ -140,7 +162,7 @@ class Pose_0_1:
     def __repr__(self) -> str:
         _o_0_ = ', '.join([
             'position=%s' % self.position,
-            'orientation=%s' % self.orientation,
+            'orientation=%s' % _np_.array2string(self.orientation, separator=',', edgeitems=10, threshold=100, max_line_width=1000000),
         ])
         return f'zubax.physics.kinematics.geodetic.Pose.0.1({_o_0_})'
 
@@ -151,36 +173,32 @@ class Pose_0_1:
     # Eventually we should replace this with ad-hoc constants such that no blob is needed and the generated code
     # is not dependent on PyDSDL.
     _MODEL_: _pydsdl_.StructureType = _restore_constant_(
-        'ABzY8LD0i!0{`urTW{RP6~|Y5kyfjfteb7c@`ZL?S$6ET-CG>@=G3X<Vl3CUB#w)Kon4MKl)2=Z7fEY02;HQGT@WY%GeCfRfqaBK'
-        'vTykad2LXjZu`(a8hvSJ$p7fFl3W)k&=y%4_Bq2D4$mC&cjjo0!}3Sh=L*?Rbg0ucJi}_}9&=4<nGa~wVhz3Jv^$Px`Yee?Z~AV~'
-        '@&lLM>ULQ2Bsu;tc`uodD!NVEqJQo|(4?!44)1zq%WK>-ZPuo~R2P|JFrhWBIi46;)t8y;nU0<CLNxRi^d|`^kbz$(50hv_r@rr+'
-        '&A?|~@~(Kq4#usGN}|dolUc^PQ8nG5KGl6`DKF+1c_ljbA~u?~pYS0*tnA@+VFMq>BvU(C({atV>6^>Kn&C^9L;cNe8qu4kuUpJs'
-        '^m#%q2n$=(^YylPY{K_Pd#<V5<!z0NqHjTVNw@qexsgQEy602dpsulTqDNw$HeIw$KQQEj@4B?*3wL_L&6l8yIezo7@Zb7*_K)l*'
-        '^W}{sXo|N`wS>=egUh<%w1llcbE#oc`&~I;&C~oKw8P{AKf>quu}6HKzx=<om|@GY7xUHd(>pC>{R`9ry4<36!!sL!cx#RPJvQDp'
-        '4R*6dE$Zf<-T*16Pw)TCAC)%qnJax!5Ep1PwE<?m+0BE+dkKGozvc-j4Aya3i~7t+9!F#PU2~NgddG2n-87P`(S+_ff!kuD!(w`e'
-        'icdZolEN~Z;&T@P#az86uRalo4V)Gq6nA7W8gv8O7G^}{7011oMB^RWx<?n8aY~|ls?$yQn^DaRnu5Q;5@9Bq?F3EBZ0Rmr3@mBS'
-        'dIS-@gZXPqqM~PtN#&~(7Xe{3wf_1VXB%f4@)?OQsh!d}^@QCnvwayamdzGR9`n=uax|W~B9E}P=*~mk^B+{(@SU(|Z{`r)cXZcr'
-        '{A@Z;tW$i5*XH?keuLlSxA>dl&s+R$emk?LtT!#OoH-T3)<cP~&hKp}QT<1ze<f?*6io!PsH8icB+_=8#Ot=3j_{>e{sL<|B0$P8'
-        '^wSP=sqeV!A#qS|aZ^NXem~lEjT(k&FK!vcmu2tOz!FRD_V$VymZ=r6<hRK@xe$9zvA1;ci4sx`nqs+a)0WXzD0EdSLwfecshpb('
-        '$omR0DMFT{9EeF7?TVD;m<&P=p}&g$VYF-LACYo6CUvw&rL4zfOv-9ZcH#Os?w^oyG$xZ$)?zXx<xotfF>W{J-y`L8O!i7S8Iu_)'
-        '$7Ax6lw&d3hv&><p8a^<0VxM#auD+!lCl^R4bML;<)N4yk@8?nz9!{?m>iXIe@wnE<!nsmq}&&iV^Y2plX)p;Vsc!{y)ii<<(`<l'
-        'EamQ)oP@onq@0RL19qR5av~;YVE<Vucg5rzSjRWvk8fc;-<EPDCf~ujUV(qlVSTT{U+1yT?@C#T$@j3{?@L*V$q%sZAHts(u>Q;W'
-        'cSCMNa>!N4N01*wehT>+<mZrIKt6?hmdl0e0F)V}%q!)bQZ6gywo<rKR+aKdDIY84Q>A>Sl+Ts&g;Jg><r$PfBnxb{L+vc#!nLN?'
-        '%r|9f`D@#l|GFu&jTY0I%wJ*5)_l%1%Mp=BYcpzV9;2GYmYJo^FWkIxToai|Hso$Lq$6`E&AFRhqPEX$n>I8VtYw0usV8Z)>4>Hr'
-        'BqnKy?Sk>2Nah=SAAg0P<$vI>2An+RSFZAfEio;sWyzeL1>2~SHRR@y=XN4iu4i{5!BF{K5{+dUo`}+C*W)zTMNE!<_XY-OS<Wk*'
-        'bY4@b%1Lc)pFf$cRxP4YyCv**T!Xoq>1i!4a$MmqM-z{3@!SKeq9Yq20+Vvf)gQmEiEOQn2|V)w%jUIc*9qV}ahs=-ZaF!-9|-S?'
-        'x#a{GsVlZrk!wh6g%@SonDC#=P2|O$QOVO?#uvBl8GqzYGv6%nb{1`UhkI*5d38<mHU#S37adz}=JvJ`KN`*hzSs=qUibXjmIek2'
-        'g{-ku7TQkZf03K^zS;r!Loy(~=U<8p=>zfi!+x0WhxxBsnCD-r*uDi1=1Dd}!AAHTHi|uLl)y$2Y!rLgD1wbD*cbvERj@GvHi}@Q'
-        '+QY^$*eHUHF|bhu8%3}&2{uN-Mip$7z{U*Nm<Ai;V51H;s$iqs!^Q!yu@7wQ1sl^~V*+f9fsGNcQ3V?nuu%jXC&0!$*q8$wN5RGs'
-        'u%UsCgJ5Gn*w_a)X28ZCurUobCc(xy*cbyFb+Azb8&$9|2sX-Kqu9g7Ij}JgHfF#^6>NlHBLo{E*a*Q!2sT2n5rU0Su@NdZLd8a?'
-        '*a#IHp<*LcY=nx9P_YpzHbTWlsMrV<8=+z&RBVKbjZm=>N;V$KUlIB=^l9kRAUN>ztsxaKq|bq&&;vseFcbhosRxD<U?>8H3ScMz'
-        'h8kd~0fu@H3>Cmo2Mk5PPzMYpz%ULNs(_&Y7$yKi4KS1d!wg`U1Ppb+FxUgbEMV9J7$yKi9WV?5h9Y1%3K%rNupcnY0ETJ6Fb){%'
-        'fT0Q)%7CE&7)}9(6M*3uU^ogG4g-dRfMFIe%m9YnfMF6a>;epRz%UFL1_48<2Zl3%VH_~r1`L-0!#Th(4;W?uLlrQjfFT78DPTwy'
-        '45@-4RWPIqhE&0jDi~4)L#kj%6%46@AyqJ>3Wij{kSZ8b1w*P}NEHm}#;u`GL!XAPJPqoANF9nK^7wj(^2VW_@&>gRE!MamP@lPW'
-        'cJGeWjc9g<Dxd4pZW2vjlBI$CEc!KhX>)mPRA&}z%TxBe=C@ud(KeP!CN`BXHkK~r;RNl_mg#pBQr`a1<9;-GgLRm1ZhxL#)bGh#'
-        'Hy=u9apu2%n%Pe?`)Q_%CFPaX?gPXTD$jhEoKm5%^sHDYcsm~W$|4qjhu?`RSyV})sr9(Bx$Kr5=km+>Vd%CMH8n+TLulIe5EO;8'
-        'e{l%9G$hRL|3cX(y-#`%=_8J7id~s*NF4Ga&(dE7?0jPB_Y(ZS34P~EkE}%SKk+~FzeJ<*zYuL#yZPh}a~;if@+Zk+iL8-$qRF%s'
-        '&Rm8{4D(b0rs){nyaJ<9R~DtrMVlGgis|z$WAn<_TFK^o?RH+{@-*9VeST7VN3|LC{FB-p)ij(H``@q1l(YXR^&ct9ykHsS?^}Q6'
-        ';a^@2noIAC*OQ$LEL<4iAIN`Hm%3w1hkWyme*(BzZ1r3w000'
+        'ABzY8000000{`vV`EK0C9S88$>RL%FS(jx+l4aU;W!aH;?Ot)*BTDVK0>)AVJ1v~F0W(~VG?cmImWQM@P=H2}L=Fg)fLS1DULcQ<'
+        'KN<9&JVKrz$Rqf_c82_pj+IrkMNdEi?BDPj&cV-+`YG!9<Dbr#@}KxZt8MzGUDJK$S=6?kP{U?5z2P=nu5Se_jfWowUf2jikG<1w'
+        'vGjR*^=bOMbTRJL9oiJf7oLO$-L18F+qW8i?Xl&sCJkh9les1nrP{jdixVsQHuHSTby8l6`+tS<^OTfG*GK8oG#=7v5O|gm2Fy?2'
+        '7q>W}ar<Ybaqm5g+2%o`26dALR1aiJdAZohd*dsAPa7>KNO?aWQ0?JW(FQ(>N+wQfP0O>IR$y(5)(qUUT^bx6rXk(10^MfLX24Uj'
+        'ELzy0exNtSZBsrMPpzxV<z=-y;@GM@B!}h0^g$X=>V7~SlX~XiiuOc3O}gn=L1@YwZ+Ns3h~f0bFyBL2)bYvF(tqpc#b5HDd@LWN'
+        'p&@3WVv8{^8r-9sZbP*7*B&)3>bx&c*dJ*=kJ3f5%rEf;er1m@@>l=2Ix}Fq&SudYUjKjYNQK(Lem{b{mVDeAOfy)p!<eH5oN2b('
+        'ptjaz)X{uKHJfcSTU%Uxc>k&<9?krejr^3BM5MVJ`7Y`N%yDQ<TbC<|c)~SxCyg4e*pw%UN@}7VES@-oUpLyt;v&bc#%K6z{3d^c'
+        'za9!rCTn@DK?7!{&*Bk%!`fx0-g3P_x6E`c9@Bj{^cqYYu$kVX!b;pPgKZhYiEPU5y4?Fbji1!H+hlbwbR6c@cU<pry+s?3=_WI;'
+        'OX=5J?c+QA&=7V*oB8#8QPJgrqFBfJQa@N<>S}$d=j%)DM(t)zUXbRtCv;AI(MXRufm~I#tp-b<iD~%q7r0EzS7Cwqwx;kbY5Py!'
+        'Qa=1@RBMCphyisylX;ruYYi?|T`_;ICYsXV#gy!d1Nj-2v#I83?XA0-SU;Mmz_*^Tyk48O-4L@WF7wrEKvvFv8;a=`b;}CwP)|&n'
+        'c=}~)#k9(WER9F=DJ<S3j_6>qr1$0{CFi6Vt27=w7%j0NsPPg@d$A(3_*_1Xdf@7w>jrtPzL*yAyspG=|BI)vn3o>iutj4Q)PjGo'
+        '@QPUqI=9of`g1F|pKm`Dn^^keZryFAv361=e!FS7w(RM|Dr>spbt32a?H2QB;CcrykUqV^E%A=yAH-+YscDLtJ9ZLh+}JOD5TCu{'
+        'I+BR<(kkPDqDJx5$tgK><>pIjYvv{1I_XT&s<qIzsn<SspFVw?+96B-kS>zt#5cqjK&$9LO1eTr40F?R<U3Im#L$aEzn)JFm35OY'
+        'd0i<XWyEe7yAsla?Oqvs64Hm*kK+{_AHen?jt|K=kdP|2hh?lLWJJbFLe60SD6SuqaX2C4G7ctWLdO1tOyaz=sDDbv$%LGfaXcZ@'
+        'GL9zX6&XhoGK2ffqMkY2@4SqC37JQI7i26aM8o|r%6K6mmt>qz$aiEspODKk&L!l#GR`JsLB^ScT#@mWge=N9osg?Co=eCz8K)BR'
+        's*Gn7vV`_tmvJH?HMF}f<5)s&p#3*xJd=>`p&#GJc>DnU`Js$M3HcHF^%}<a7W(%(#_Klv`C}P-6Y>-E_op&;C*)`7_Zt|`W%Pfg'
+        'cy7oeM2@(NxQF;D;^&B8Aby4THR893FN(NY=|W*z6&6+DmMW~M!Xs7Ss<5jHd#doMDtxXAU#P-Ys_?Zce5(pCPzc2*9oubDC;u$Q'
+        'K7&VvzuzlF%s2Q)B;p^7e|sk~DR(gG29q+FlslM|!K4Bv{a{i7lOZrEgGr@>$pDy?!DIwXDqvCulW{N^29pYybc4w>m`sAnD40~i'
+        'qyi>A9Zb%H$qbmB1CvQG83U6MFc|`q3YheQNf}J8fypA6EP%;nFu4RK8ko$3$sCx>fXOtNOo7QHn2dwTD42|ZNfk^6!K4BvePGf9'
+        'Cglz$x4>i(Os2u40wxidL|_tuNdzVlm_%R_fk~v8M2bnIm_&+6q?kmCNu-!Wib<rHM2bnIm_&+6q?kmCNu-!Wib<4&{2LSu{-J!0'
+        'oN74LaH`?NH$^6FWPig(sl!GYHcGJ3-C?5}Hp;Nk3mYZa7=(>M*r;~c=!K0cY?NW63LD+9F$x<M*eJoq7;Fr}MmKCs!^SvlRAHm9'
+        '!^SLZOu@z&Y*b;RA2!OcaTzu=*qDQjY1o*AjZxUB!bSx)dSIgj8`oju8f;vFjmxlc5jN&wV-_~1VdE@pjKjtm*r>wB0BrQZMt6se'
+        '8?Z478;@XP1vYNM#v*J?!$t)*GT6vqBZG}h*~pZQOxehkjZE3dl#NW;$drvt*~pZQOxehkjZE3dl#NW;$drvt*~p4FMI}7daH`={'
+        'gV5j`MdDB8mSp0ubR=;Z&z_KZ_dME8<H>t6>sDku-jutJro4xBX0xWuX%%_+gDj|aI14&<Br|z9D=9M+v_%_M&`wDYf0zHJc(v(A'
+        'vK-?NSc?VL%d;kB{jt219eFEiN#6C-5606EMzsta`hWt9A=k6Svr8dkYqMM`g$Cnqil=33Lu~M|tv`#f#pMBh=NZ4d#^2&Aar-};'
+        'PWIW+Y%;$uGsmC3$2?c_+@k$5RVy>JzSv~i4rd-i9+>$m{cE^pyU71))RQ@SYtvz-wqphS*tx|Y0`?Qew+9~;DSuycTrc2D+Pi9-'
+        'Q9oGH-cy^VyW`YSzV?r$fP3;k95VjPe^;jW<x9&ylLl?<|1!G&iNU{F3yrNE@s#9W;;YMD{A2l_I;1{IjvbH>V(qWtLraUL9RL6'
     )
     assert isinstance(_MODEL_, _pydsdl_.StructureType)

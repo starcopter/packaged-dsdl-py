@@ -3,7 +3,6 @@
 # Source file:
 # /home/runner/work/packaged-dsdl-py/packaged-dsdl-py/submodules/zubax_dsdl/zubax/primitive/real16/Vector6.1.0.dsdl
 #
-# Generated at:  2025-09-12 07:48:16.954685 UTC
 # Is deprecated: no
 # Fixed port ID: None
 # Full name:     zubax.primitive.real16.Vector6
@@ -24,8 +23,16 @@ if _NSAPIV_[0] != 1:
     )
 
 def _restore_constant_(encoded_string: str) -> object:
-    import pickle, gzip, base64
-    return pickle.loads(gzip.decompress(base64.b85decode(encoded_string)))
+    import pickle, gzip, base64, pathlib, io
+    class _PathNeutralUnpickler(pickle.Unpickler):
+        def find_class(self, module, name):
+            if module == "pathlib" and name == "PosixPath":
+                return pathlib.PurePosixPath
+            if module == "pathlib" and name == "WindowsPath":
+                return pathlib.PureWindowsPath
+            return super().find_class(module, name)
+    data = gzip.decompress(base64.b85decode(encoded_string))
+    return _PathNeutralUnpickler(io.BytesIO(data)).load()
 
 # noinspection PyUnresolvedReferences, PyPep8, PyPep8Naming, SpellCheckingInspection, DuplicatedCode
 class Vector6_1_0:
@@ -130,15 +137,15 @@ class Vector6_1_0:
     # Eventually we should replace this with ad-hoc constants such that no blob is needed and the generated code
     # is not dependent on PyDSDL.
     _MODEL_: _pydsdl_.StructureType = _restore_constant_(
-        'ABzY8K+wZz0{?wfZEF)j5Kc5NeX*KaQBY7nN&L{WMXC5v#Ry(gL#tJ*WxIE~%`UyWJ$CnEu28TaEEX0lbp3z+4!`K^C4JSH5VCtS'
-        '^UORm&)k>Fk6)Ei@iBMOoG21`NKwgg#J6z}Q4fV8PKDx{S~InxWftm8(l>cZ?V-KDYj<qZR8fLsu;1R!0^Ijf$z!g0k9v~gXnw(4'
-        'rJ)vb!J0ADqf&8^SXMIi)#3Tj`enbgXLqfcL|ALdgG^Ip*X^j9j-9Njwm6N*Ni7qIV2zP>1)5tU!llHyHP>3aPst)px|%(8kIu51'
-        'LNuZ=P4p0KL@mc`tr>4c0_(FVlPKUCMMV<pH=w={D~)17sAV_J_0Cba3-g|Xt?f+ElhRka3`HWPaYC>pr-8l!PK>(=*BNn%Hzf`='
-        '^in~OTf;M8w158g%X<Km1!f!)r#R#~w|>o3P!NIhy(3O1*g#L8zgu(Z8P|hOt-y82&Rj$ywdU?95S7P)h<IqtOq<36I_Bznol=QG'
-        '4<|jUp^$MHB70=6F4L51{%^kvXbWm*Pr&cWQWiy6=I5ONtB0eE+V8gMHx5()%quA7iS;+!0r%aZ?)sla7y|sV^DG@G=qT-{I4LB#'
-        'lm#x7RZVpO2eCu|krK2Lo0(HGML|B0|Bhuon^rJ!LQ_dYtSPbk<}%uJGDE458gXKm%rsIWlOY8|L{W-io~G{pA|AjjJFsp2j(d6t'
-        'oXZa&Hxq8XYBEa_D&hWF$SrFcFwQO9rDWE%e>Tl6TQd_X3kq_uKxU#?NaW10Da8d6oKkFUu%Uo8+);1doAU~P?bJ7e7*<fCbZY>*'
-        '@9~h@eYVKjrctmSydDxTyM1l`KS}-QML^Asf;Z9vNg;FrrGO6X#M>rYW$)N~_JOUz_apnn)?F=ZmdzC-W)IoIKoA2ZbTA=2>HZ}b'
-        'us()2PC77Ke+=gN!rx#m_`L*}SHmHDe*o#U*2o0~000'
+        'ABzY8000000{^X4TTj(M5I!h}i+BMsnrNav8GN7z)L?v6<1w+^0?M0Nw(W3sL))#pTRew^L>?rPY$6Hc|MQ>dY<sxNn@yTdcV@nw'
+        'Z}yx0Hu&pVvr#?nQPE3Gk_OCxmOPc)JW3&8vC0Z%qy=<0R;?~$TWa{&D*zAi=`QZzlxwn_XXJmlT}Hec6k2A|$}I>q@N{-AScBLq'
+        'J%?_DZGkpY<tQ3%c&%?AVmJ^s_HY;77~|Gz8I=|ce#XmcIu1hDY)eR!lUlB^gj>$6FVH=>BwcIXLwBbwyO7L7-m&7fUpmX`27?qb'
+        '$Za3&l3I@0q8n|eircd&V=R)ErPU@Fj#GUxH<o280TlP$-Q}ZnpBB6&--35hPa5BGg^Fax@;u=>ISurKa5CP>r7aV`@rLHHrCu89'
+        'al3C5#=`GE;lLijl#v^yjSC)2+rx0k4YDYu;3r3%POyodJ^zpH`WtEMPOZ{!pPjqPRDtgCWgw=PMJkmsy2%B|6m`tkwN!xSq=%Cp'
+        '4Y62AIz;ip-CltLto(P}6}CyWi&qqPYq3mIu6yT$2y2U{CE!n-3davjM9c?SCUXqey}`TQ820@yQ%(utfRAh(80si=3!Yb!Tr4A>'
+        'Dw?iY!%=Rch)9E4$=&2BnX;%?%YO$&C?*V@cmjonm|IA2-`!*zUS_ON+A^8oqMKkwl{yA;q`(SJ=jn$1CzTPM<uXlMciFEVqWjVk'
+        'Dub3T^Bi>RtJ0e-I>b%hfn?e@eY)sfTrg!+@dMMUCX#taZMKf(+Ny`M)gR7aHkb)~99FWMWP%&2O?&;5;J0K9xG(0#f*Y^s*7rhA'
+        'Za=7W2UPG>{;7Ews<%Kt>h%o(?p{ThS;e$cwt_N5fQI3dTl&vrD=K1I%v914&&6CVq*_7CJV|8Uxgaz0zNDL~sNEQjkPhC3>!MBX'
+        'dxH7U7f0|H5fZJ`Jp}*&'
     )
     assert isinstance(_MODEL_, _pydsdl_.StructureType)

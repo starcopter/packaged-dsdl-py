@@ -3,7 +3,6 @@
 # Source file:
 # /home/runner/work/packaged-dsdl-py/packaged-dsdl-py/submodules/zubax_dsdl/zubax/physics/kinematics/cartesian/Point.0.1.dsdl
 #
-# Generated at:  2025-09-12 07:48:17.127669 UTC
 # Is deprecated: no
 # Fixed port ID: None
 # Full name:     zubax.physics.kinematics.cartesian.Point
@@ -17,7 +16,6 @@ from nunavut_support import Serializer as _Serializer_, Deserializer as _Deseria
 import numpy as _np_
 from numpy.typing import NDArray as _NDArray_
 import pydsdl as _pydsdl_
-import uavcan.si.unit.length
 
 if _NSAPIV_[0] != 1:
     raise RuntimeError(
@@ -25,8 +23,16 @@ if _NSAPIV_[0] != 1:
     )
 
 def _restore_constant_(encoded_string: str) -> object:
-    import pickle, gzip, base64
-    return pickle.loads(gzip.decompress(base64.b85decode(encoded_string)))
+    import pickle, gzip, base64, pathlib, io
+    class _PathNeutralUnpickler(pickle.Unpickler):
+        def find_class(self, module, name):
+            if module == "pathlib" and name == "PosixPath":
+                return pathlib.PurePosixPath
+            if module == "pathlib" and name == "WindowsPath":
+                return pathlib.PureWindowsPath
+            return super().find_class(module, name)
+    data = gzip.decompress(base64.b85decode(encoded_string))
+    return _PathNeutralUnpickler(io.BytesIO(data)).load()
 
 # noinspection PyUnresolvedReferences, PyPep8, PyPep8Naming, SpellCheckingInspection, DuplicatedCode
 class Point_0_1:
@@ -43,44 +49,61 @@ class Point_0_1:
     be fragile and prone to mismaintenance.
     """
     def __init__(self,
-                 value: None | uavcan.si.unit.length.WideVector3_1_0 = None) -> None:
+                 value: None | _NDArray_[_np_.float64] | list[float] = None) -> None:
         """
         zubax.physics.kinematics.cartesian.Point.0.1
         Raises ValueError if any of the primitive values are outside the permitted range, regardless of the cast mode.
-        :param value: uavcan.si.unit.length.WideVector3.1.0 value
+        :param value: saturated float64[3] value
         """
-        self._value: uavcan.si.unit.length.WideVector3_1_0
+        self._value: _NDArray_[_np_.float64]
 
         if value is None:
-            self.value = uavcan.si.unit.length.WideVector3_1_0()
-        elif isinstance(value, uavcan.si.unit.length.WideVector3_1_0):
-            self.value = value
+            self.value = _np_.zeros(3, _np_.float64)
         else:
-            raise ValueError(f'value: expected uavcan.si.unit.length.WideVector3_1_0 '
-                             f'got {type(value).__name__}')
+            if isinstance(value, _np_.ndarray) and value.dtype == _np_.float64 and value.ndim == 1 and value.size == 3:  # type: ignore
+                # Fast binding if the source array has the same type and dimensionality. Beware of the shared reference.
+                self._value = value
+            else:
+                # Last resort, slow construction of a new array. New memory may be allocated.
+                value = _np_.array(value, _np_.float64).flatten()
+                if not value.size == 3:  # Length cannot be checked before casting and flattening
+                    raise ValueError(f'value: invalid array length: not {value.size} == 3')
+                self._value = value
+            assert isinstance(self._value, _np_.ndarray)
+            assert self._value.dtype == _np_.float64  # type: ignore
+            assert self._value.ndim == 1
+            assert len(self._value) == 3
 
     @property
-    def value(self) -> uavcan.si.unit.length.WideVector3_1_0:
+    def value(self) -> _NDArray_[_np_.float64]:
         """
-        uavcan.si.unit.length.WideVector3.1.0 value
+        saturated float64[3] value
         The setter raises ValueError if the supplied value exceeds the valid range or otherwise inapplicable.
         """
         return self._value
 
     @value.setter
-    def value(self, x: uavcan.si.unit.length.WideVector3_1_0) -> None:
-        if isinstance(x, uavcan.si.unit.length.WideVector3_1_0):
+    def value(self, x: _NDArray_[_np_.float64] | list[float]) -> None:
+        if isinstance(x, _np_.ndarray) and x.dtype == _np_.float64 and x.ndim == 1 and x.size == 3:  # type: ignore
+            # Fast binding if the source array has the same type and dimensionality. Beware of the shared reference.
             self._value = x
         else:
-            raise ValueError(f'value: expected uavcan.si.unit.length.WideVector3_1_0 got {type(x).__name__}')
+            # Last resort, slow construction of a new array. New memory may be allocated.
+            x = _np_.array(x, _np_.float64).flatten()
+            if not x.size == 3:  # Length cannot be checked before casting and flattening
+                raise ValueError(f'value: invalid array length: not {x.size} == 3')
+            self._value = x
+        assert isinstance(self._value, _np_.ndarray)
+        assert self._value.dtype == _np_.float64  # type: ignore
+        assert self._value.ndim == 1
+        assert len(self._value) == 3
 
     # noinspection PyProtectedMember
     def _serialize_(self, _ser_: _Serializer_) -> None:
         assert _ser_.current_bit_length % 8 == 0, 'Serializer is not aligned'
         _base_offset_ = _ser_.current_bit_length
-        _ser_.pad_to_alignment(8)
-        self.value._serialize_(_ser_)
-        assert _ser_.current_bit_length % 8 == 0, 'Nested object alignment error'
+        assert len(self.value) == 3, 'self.value: saturated float64[3]'
+        _ser_.add_aligned_array_of_standard_bit_length_primitives(self.value)
         _ser_.pad_to_alignment(8)
         assert 192 <= (_ser_.current_bit_length - _base_offset_) <= 192, \
             'Bad serialization of zubax.physics.kinematics.cartesian.Point.0.1'
@@ -91,9 +114,8 @@ class Point_0_1:
         assert _des_.consumed_bit_length % 8 == 0, 'Deserializer is not aligned'
         _base_offset_ = _des_.consumed_bit_length
         # Temporary _f0_ holds the value of "value"
-        _des_.pad_to_alignment(8)
-        _f0_ = uavcan.si.unit.length.WideVector3_1_0._deserialize_(_des_)
-        assert _des_.consumed_bit_length % 8 == 0, 'Nested object alignment error'
+        _f0_ = _des_.fetch_aligned_array_of_standard_bit_length_primitives(_np_.float64, 3)
+        assert len(_f0_) == 3, 'saturated float64[3]'
         self = Point_0_1(
             value=_f0_)
         _des_.pad_to_alignment(8)
@@ -104,7 +126,7 @@ class Point_0_1:
 
     def __repr__(self) -> str:
         _o_0_ = ', '.join([
-            'value=%s' % self.value,
+            'value=%s' % _np_.array2string(self.value, separator=',', edgeitems=10, threshold=100, max_line_width=1000000),
         ])
         return f'zubax.physics.kinematics.cartesian.Point.0.1({_o_0_})'
 
@@ -115,22 +137,15 @@ class Point_0_1:
     # Eventually we should replace this with ad-hoc constants such that no blob is needed and the generated code
     # is not dependent on PyDSDL.
     _MODEL_: _pydsdl_.StructureType = _restore_constant_(
-        'ABzY8LD0i!0{`t-+iw*`7(cz7-U}@)7Xjsf2nVzah-l@GBn`>f(ttr;$Y##&&>6aCce6WN&mkd^2Mw4>oP;sqPvC`ki5k3NeZx0j'
-        'Oi26(_!D^3@7tZFrPvsse2{J0-#0toe7D*8ebW!SKifE5$se^XZu_YpIBv=kK?8A>HUj3jUet`ER7hsj@OhbJp3D;VUOQ&ymf3UN'
-        'Tr+i5bwk>O`TEtYL0eAD+o|wUXI_M?NhOLNO(aVN4V~FYgwm)!cY!6Th(g0Fs`rAGZy8b{9Uq(PMh&`D%0x6WSZ6Mo)uMZ%WK?xZ'
-        'u)tr6YQXiWq^`tJd1vvGSJn26E_e_~Dx547(g|2NC%N;!@Yx0C$tXE!crWiK9i)PR@S#hFkJ!~?YRf8NBnfRBH9jR;%zrnxcnV)V'
-        'U8iA}1+2+JSp>COPH`fdLW%{@=${HADxbD8=r)9Oi?9tj33+-nm2NZgA<rFZ!)&=6mpP|lZW^bswjY^u5Tu(*8u~Qxmm9hPcA9h!'
-        'Dw6r=_;Nx$344;lUQJmUY<zOP@?SlV|IDBK13721hU$mJW9kXnHl#~+yNv*X-Bs3fDK{vuTsbys=p7-8ojMOgTV2)VMzK+~)r_R='
-        'W+MuOXVlm<YeukRSeLUgODKFfOMBGgdR)NA$d9UZ=UB|7_<OxhcOGKrr$BG*Ocn$*X|GfQTMIPEnEBMy$w{3yAoFgwDMCXQQJ^gp'
-        'dU5}=fTC5>fvOcvIxTit?6z1%?9`;kj(ZWiH0iVBemfqpdV`2nO@{3JFyeqFYb>rs9MWXO&W~FCb@u(3wKHzV>#h9_h$EV8MC{XK'
-        'lU@G;;;1H@t^F-le=Fi9O<qJ?r^!p!-ZsP@O=@=icEl~3>_FV0$;;N>POJY4Vy`B<Y+Sn$cWP2ctZA|bajPbKt-n_h$2ED)#yer{'
-        'I5zHmh~1j(xBd?xPH6Hv;$BS-BJS4Y4eRF+;&x5mM0`n;w`{zV*5BKR>oqxS^E`sMR+FRF?=i%FO^(~VPuTjLwEoW^?$_j^jh7={'
-        ')TD)YMw1(elbYN{tZQ<|`n_lKd4Ra6$wP~eEIux9y060un@XWx3X`R9rW7ug0xyMDDcmT9+of=)6z-M6gHm`{3Xe+Ru@y3)F4l@^'
-        'nD-F-u7L*y=)T%yk|hRCiXXwTtpIUQHMXp|xQ%wvzOEVmIp3TDzxpgrm`5e^%}uq&y^N&p#!(_&;hPyX>ZVbacnl^2=EfA*Q}rSQ'
-        'q5;e~3*E9ci*Iki3GdhkzIlZ0u_wvGFpuSfD492E1juWi&M|)i$z~#M8-8C6q*)_B%Fy<p+hh%38#iHdaJC_yrIrS>Jw+!osxuW}'
-        '6uTL`w0y3{mvuDffV1C0Cq`li7;`yIA@BrS5%it~;W2ZQf5E?0BY7=~rXRvI_TKtGcp6;ZJDJ*;m&BEkn?#Y!?WK?@G^g+C{CoZb'
-        '|B?U1@59f}e3Acx0r5k8GUqyegdex9HmAf{>iZ&`dxke*_5@rZ;$qs6KG^DMvdCxP_v~{9e9nOXHwNT)SJGZ_XTUQJgvY<SX09CW'
-        's8sl9%D=wJznS6RK64t?Kz@C9bDmJue1ODO+~$oMSh~*x%RRZ#8?`3C(*wgCSmGG|0Qf}hJzZ+myeLZGumXvtwdit<)?!>#6JaeU'
-        '2gmSVk!k*g+iLNz1mnLwlggE&kn5FW@Mm>;dH6*7o&T|tLHOO7qLj{G!zO19A`Jil'
+        'ABzY8000000{_KSTWi!n6kcuDUcA<df<CxUQiUcJMe(gFu3)q-_3|deBsuL2O)_C-Qa2UBJ}4>!7JB?Y{w!Za&m`Nfx4sDuEPFEN'
+        'GT-^m<;~>hZ{1FF+{Lm^O_~MFfR;RyTRhGnV2R30Wuygk$DdeTCAQM=v@QX6@$xpl#s$}91<y&puvNu;7?h$mGBLr1EFkCBiwV~j'
+        'jO0ZyP_nS-rr9QFBUOQ-<EEaE<Xwz9(V=&^jqWJp)@m77<cBZtAawgi=(>FgSvp2F%TjJRvmUCuaDcnkyheAXFNcsmgks%_+y3g;'
+        '{EjooAcw+^f*pXR)H0V=Zj!}JKU3WP8s#X9rDa+32u90<FX6_rT%~~GygNJCbN6n+UD7@BD$mJVTqTgqSYD)Dr#}aJPjPa-UPxP|'
+        '{^2#v6H8ng;<!JODaOa`&i^`Jzc;5T>?&5Vo1w%@o=96`G~p&$oDtYddz_AQBYN%c-{_9rk+!YW6Z#yn>n4~g(e(}rV(L6rnM}~l'
+        'KZ0CQ#XK*MOVHdZJ+9FamIz5rB(A&Dt5AZKf44i#HVC`8MRq4wsx0HW{@sXTZSt%F{Dce9@{Wlq^GTM=0;4Zp;6pD=`TAEGCx_^e'
+        'x9sc~swfOgUNj@IQpMg?bX~U%N4}||L^?zzck@4u35)A?5MQH+#GIjyOQF<|a0@AZa3|QBZ*x{EZJA7Q#mzCJDxCl+GGHaAesWX('
+        'FOxC#(tzfEIPkZ-=w5|F<q+zsC_slVmEH)ch#Pzz(nU}DVp;!rVXC;v4@}tX2Idv57>?FNI9?Os{+bAzH4!WYR|D^X%>c|Z!409*'
+        'eiCW)He~|%K|FL<?(X^Z5~Xx13(DB^)LM`CN*|~vi=H8H5THBNaMZ4~f+G3tLMyDn<g;&4p_?7!A}aQg(Vl5n7`Sr{W6Ub1m9kCP'
+        '<`ERn+~a@DR>Oc;6iZESiEH9U+lg%p4tPpQum91fq`gV2wrtfHO;aP?i@u0H{q9qk2czx^egF&<32+Do000'
     )
     assert isinstance(_MODEL_, _pydsdl_.StructureType)

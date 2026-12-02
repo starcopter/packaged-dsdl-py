@@ -3,7 +3,6 @@
 # Source file:
 # /home/runner/work/packaged-dsdl-py/packaged-dsdl-py/submodules/zubax_dsdl/zubax/service/actuator/Status.1.0.dsdl
 #
-# Generated at:  2025-09-12 07:48:17.277909 UTC
 # Is deprecated: no
 # Fixed port ID: None
 # Full name:     zubax.service.actuator.Status
@@ -17,7 +16,6 @@ from nunavut_support import Serializer as _Serializer_, Deserializer as _Deseria
 import numpy as _np_
 from numpy.typing import NDArray as _NDArray_
 import pydsdl as _pydsdl_
-import uavcan.si.unit.temperature
 import zubax.service.actuator
 
 if _NSAPIV_[0] != 1:
@@ -26,8 +24,16 @@ if _NSAPIV_[0] != 1:
     )
 
 def _restore_constant_(encoded_string: str) -> object:
-    import pickle, gzip, base64
-    return pickle.loads(gzip.decompress(base64.b85decode(encoded_string)))
+    import pickle, gzip, base64, pathlib, io
+    class _PathNeutralUnpickler(pickle.Unpickler):
+        def find_class(self, module, name):
+            if module == "pathlib" and name == "PosixPath":
+                return pathlib.PurePosixPath
+            if module == "pathlib" and name == "WindowsPath":
+                return pathlib.PureWindowsPath
+            return super().find_class(module, name)
+    data = gzip.decompress(base64.b85decode(encoded_string))
+    return _PathNeutralUnpickler(io.BytesIO(data)).load()
 
 # noinspection PyUnresolvedReferences, PyPep8, PyPep8Naming, SpellCheckingInspection, DuplicatedCode
 class Status_1_0:
@@ -44,38 +50,26 @@ class Status_1_0:
     be fragile and prone to mismaintenance.
     """
     def __init__(self,
-                 motor_temperature:      None | uavcan.si.unit.temperature.Scalar_1_0 = None,
-                 controller_temperature: None | uavcan.si.unit.temperature.Scalar_1_0 = None,
+                 motor_temperature:      None | int | float | _np_.float32 = None,
+                 controller_temperature: None | int | float | _np_.float32 = None,
                  error_count:            None | int | _np_.uint32 = None,
                  fault_flags:            None | zubax.service.actuator.FaultFlags_1_0 = None) -> None:
         """
         zubax.service.actuator.Status.1.0
         Raises ValueError if any of the primitive values are outside the permitted range, regardless of the cast mode.
-        :param motor_temperature:      uavcan.si.unit.temperature.Scalar.1.0 motor_temperature
-        :param controller_temperature: uavcan.si.unit.temperature.Scalar.1.0 controller_temperature
+        :param motor_temperature:      saturated float32 motor_temperature
+        :param controller_temperature: saturated float32 controller_temperature
         :param error_count:            saturated uint32 error_count
         :param fault_flags:            zubax.service.actuator.FaultFlags.1.0 fault_flags
         """
-        self._motor_temperature:      uavcan.si.unit.temperature.Scalar_1_0
-        self._controller_temperature: uavcan.si.unit.temperature.Scalar_1_0
+        self._motor_temperature:      float
+        self._controller_temperature: float
         self._error_count:            int
         self._fault_flags:            zubax.service.actuator.FaultFlags_1_0
 
-        if motor_temperature is None:
-            self.motor_temperature = uavcan.si.unit.temperature.Scalar_1_0()
-        elif isinstance(motor_temperature, uavcan.si.unit.temperature.Scalar_1_0):
-            self.motor_temperature = motor_temperature
-        else:
-            raise ValueError(f'motor_temperature: expected uavcan.si.unit.temperature.Scalar_1_0 '
-                             f'got {type(motor_temperature).__name__}')
+        self.motor_temperature = motor_temperature if motor_temperature is not None else 0.0  # type: ignore
 
-        if controller_temperature is None:
-            self.controller_temperature = uavcan.si.unit.temperature.Scalar_1_0()
-        elif isinstance(controller_temperature, uavcan.si.unit.temperature.Scalar_1_0):
-            self.controller_temperature = controller_temperature
-        else:
-            raise ValueError(f'controller_temperature: expected uavcan.si.unit.temperature.Scalar_1_0 '
-                             f'got {type(controller_temperature).__name__}')
+        self.controller_temperature = controller_temperature if controller_temperature is not None else 0.0  # type: ignore
 
         self.error_count = error_count if error_count is not None else 0  # type: ignore
 
@@ -88,34 +82,40 @@ class Status_1_0:
                              f'got {type(fault_flags).__name__}')
 
     @property
-    def motor_temperature(self) -> uavcan.si.unit.temperature.Scalar_1_0:
+    def motor_temperature(self) -> float:
         """
-        uavcan.si.unit.temperature.Scalar.1.0 motor_temperature
+        saturated float32 motor_temperature
         The setter raises ValueError if the supplied value exceeds the valid range or otherwise inapplicable.
         """
         return self._motor_temperature
 
     @motor_temperature.setter
-    def motor_temperature(self, x: uavcan.si.unit.temperature.Scalar_1_0) -> None:
-        if isinstance(x, uavcan.si.unit.temperature.Scalar_1_0):
+    def motor_temperature(self, x: int | float | _np_.float32) -> None:
+        """Raises ValueError if the value is finite and outside of the permitted range, regardless of the cast mode."""
+        x = float(x)
+        in_range = -340282346638528859811704183484516925440.0 <= x <= 340282346638528859811704183484516925440.0
+        if in_range or not _np_.isfinite(x):
             self._motor_temperature = x
         else:
-            raise ValueError(f'motor_temperature: expected uavcan.si.unit.temperature.Scalar_1_0 got {type(x).__name__}')
+            raise ValueError(f'motor_temperature: value {x} is not in [-340282346638528859811704183484516925440, 340282346638528859811704183484516925440]')
 
     @property
-    def controller_temperature(self) -> uavcan.si.unit.temperature.Scalar_1_0:
+    def controller_temperature(self) -> float:
         """
-        uavcan.si.unit.temperature.Scalar.1.0 controller_temperature
+        saturated float32 controller_temperature
         The setter raises ValueError if the supplied value exceeds the valid range or otherwise inapplicable.
         """
         return self._controller_temperature
 
     @controller_temperature.setter
-    def controller_temperature(self, x: uavcan.si.unit.temperature.Scalar_1_0) -> None:
-        if isinstance(x, uavcan.si.unit.temperature.Scalar_1_0):
+    def controller_temperature(self, x: int | float | _np_.float32) -> None:
+        """Raises ValueError if the value is finite and outside of the permitted range, regardless of the cast mode."""
+        x = float(x)
+        in_range = -340282346638528859811704183484516925440.0 <= x <= 340282346638528859811704183484516925440.0
+        if in_range or not _np_.isfinite(x):
             self._controller_temperature = x
         else:
-            raise ValueError(f'controller_temperature: expected uavcan.si.unit.temperature.Scalar_1_0 got {type(x).__name__}')
+            raise ValueError(f'controller_temperature: value {x} is not in [-340282346638528859811704183484516925440, 340282346638528859811704183484516925440]')
 
     @property
     def error_count(self) -> int:
@@ -153,12 +153,24 @@ class Status_1_0:
     def _serialize_(self, _ser_: _Serializer_) -> None:
         assert _ser_.current_bit_length % 8 == 0, 'Serializer is not aligned'
         _base_offset_ = _ser_.current_bit_length
-        _ser_.pad_to_alignment(8)
-        self.motor_temperature._serialize_(_ser_)
-        assert _ser_.current_bit_length % 8 == 0, 'Nested object alignment error'
-        _ser_.pad_to_alignment(8)
-        self.controller_temperature._serialize_(_ser_)
-        assert _ser_.current_bit_length % 8 == 0, 'Nested object alignment error'
+        if _np_.isfinite(self.motor_temperature):
+            if self.motor_temperature > 340282346638528859811704183484516925440.0:
+                _ser_.add_aligned_f32(340282346638528859811704183484516925440.0)
+            elif self.motor_temperature < -340282346638528859811704183484516925440.0:
+                _ser_.add_aligned_f32(-340282346638528859811704183484516925440.0)
+            else:
+                _ser_.add_aligned_f32(self.motor_temperature)
+        else:
+            _ser_.add_aligned_f32(self.motor_temperature)
+        if _np_.isfinite(self.controller_temperature):
+            if self.controller_temperature > 340282346638528859811704183484516925440.0:
+                _ser_.add_aligned_f32(340282346638528859811704183484516925440.0)
+            elif self.controller_temperature < -340282346638528859811704183484516925440.0:
+                _ser_.add_aligned_f32(-340282346638528859811704183484516925440.0)
+            else:
+                _ser_.add_aligned_f32(self.controller_temperature)
+        else:
+            _ser_.add_aligned_f32(self.controller_temperature)
         _ser_.add_aligned_u32(max(min(self.error_count, 4294967295), 0))
         _ser_.pad_to_alignment(8)
         self.fault_flags._serialize_(_ser_)
@@ -173,13 +185,9 @@ class Status_1_0:
         assert _des_.consumed_bit_length % 8 == 0, 'Deserializer is not aligned'
         _base_offset_ = _des_.consumed_bit_length
         # Temporary _f0_ holds the value of "motor_temperature"
-        _des_.pad_to_alignment(8)
-        _f0_ = uavcan.si.unit.temperature.Scalar_1_0._deserialize_(_des_)
-        assert _des_.consumed_bit_length % 8 == 0, 'Nested object alignment error'
+        _f0_ = _des_.fetch_aligned_f32()
         # Temporary _f1_ holds the value of "controller_temperature"
-        _des_.pad_to_alignment(8)
-        _f1_ = uavcan.si.unit.temperature.Scalar_1_0._deserialize_(_des_)
-        assert _des_.consumed_bit_length % 8 == 0, 'Nested object alignment error'
+        _f1_ = _des_.fetch_aligned_f32()
         # Temporary _f2_ holds the value of "error_count"
         _f2_ = _des_.fetch_aligned_u32()
         # Temporary _f3_ holds the value of "fault_flags"
@@ -213,34 +221,32 @@ class Status_1_0:
     # Eventually we should replace this with ad-hoc constants such that no blob is needed and the generated code
     # is not dependent on PyDSDL.
     _MODEL_: _pydsdl_.DelimitedType = _restore_constant_(
-        'ABzY8LD0i!0{`t;%a0sK8K1THF`l(!TPB+TLa9i|tcABXR_qAEBVND4YP@U9>jZ=_?V9eIsq*%8b-Jp@JBy5xNJMdHgoQhZ0~`<s'
-        '!~t<Y91w@xIUw=)3%DWi2XHgLuX<iPGaDQdg$uh{ZTDB-`(6F|?7QzRRoqYhOwtWa7<s-Csp65^<&8*qexTclHp+@3KXOS#s*T6+'
-        'W;YSV!{XE%#l2!VpZ8T9i?ooH{K%F~v%qGl*o!jf$Gi;|pV`eCe8+=`jtYdwfy%8;y)DaaW{SM(cSLHGj)~dAtG(xkMSZ4Td8>G%'
-        '$QONXZK@iX6{ffa&ikl6z$)^&D@sJ+P?wq?a?5>73d)5NC~Nt%8Sex<_KfnfSXs}Cb|O+vws>0sk2nlGET8CWB9GrH<dZ$>r}tAM'
-        'Ny%ZV12qm^i8Qx+-LmL6l=UMKx2!Dc45|g(Sih}9sP=5WbiGebWZp%bZO{??QTbkRqsTwu8_VO6r{O50x51~)TQDLENpLfTpW#RH'
-        '@0H#&c)WAGGWzrA(W6Rz<}I+z8gR$_wum|^F7jDF)IpI~0Ot9L5%>FzZW+~kg?wH<V_;1vl2im78B*NOpYWS%M}&T&Q|qg+*vyan'
-        'MrUata1aSU;m|c-pns8SK+o&Qvz_Y%eF)#otU|Wblr{5d<`OKQy{pshB0rY!V4Jr@xI#W(NxFr+kk?Gsfa9_ViIIOg$r_Og{8Y5E'
-        'i1Zo89H;YTsEho7QD92pMrMr!yvUE1A@|OB&v_)Iu;lL(zT^gqry{m~FNur$@~k|UA9KDa%O%EfnVpXzX}*_SB7e%c#JAc{wYH9*'
-        'fu%@=uPn>2%9rGMxh5~*_oBQcFFS>1{YC_XPWH2Jm<3SJj=vZA;S0)Mb?;kv?d4&9(AP<kv;CNuZo8r3P1wI7+8Vh{8FbB=pwrPl'
-        '5J-heli$vdUgu$`;?@L`4Cr(-i(qnh{1hBIJjz7z!(zG49+(FDK~gd*>eZ|PbK6Ks6bc^r4m~XRF6JE6^(v879vGy**hzToddFtg'
-        'Fb$W{$J-jR{88sq<Zw19WBEzoEd@HZsg5Esj+}pMi?@?Vglq(EJht9s?JTkiN6Z;u7*d4s4p$NNfzvD%Vdm<NDZ>=;Xd_3QA6G)r'
-        'RIv!XVvi=z<|kf(1udMc$5ymNx~Fx>lXWIPCqFMwzwL}$6ln_M0-eQ{H2wa19HdSNwAFDS81!X22(lE(i`L6-2n3f|&2~kq*<C4O'
-        'c6syVwU;kn@@hAwU}6WIf;r`s(_A-!#Vvz-j74v;WM<5q;HhRMA`bC7X4pu_-DenF;c(`ah_}o{$6emzp~VYYM}o)Wo|!2<bKiNU'
-        'sxeZ~dP8!{S+a~?NMYW<5!<@9#$W(Cg@`GnWNJf1`YyB5osQ}MgXv-xIy$oGNhIaeR+c1Dm-RqHS&;KzuzsAx-G}sja{1)V;roZx'
-        'u-XAlplp{IKTkg94WlEZ2<x9v`q&BQe;_Hfwg@DT75XK~d0`Msbl6y1D9*wZ!!l-JCMdHx8&a?)ijijdV~IM{QH?SeNYW}v8eug!'
-        'WRZY<D3w5n(0nj!jvzEm)yjrqK6`N#LQZNcW6=C4Dk?^2QQ_n9KHLj?Z<9Eif0-;u#cOCy)DU{djE+eTdCwqcF{yFd=sHUV^++O5'
-        '<cE7LeeX7f)#p>wSD%i?%+IT@;@@a}Le+T#9p$;l&EYu>ZBpl;O^nulB9#fWjBtlKT``FWR8s|~NLwLaAU+S|JMzc!NAjogC-Ud='
-        'XY!Zw7xLHgSMs;=H}d!Lck(^?2l*%Y$4q|VzWm~*d~ssT<~7%$e76APbM6HjOMmd^)xL``8HY`4@6I5vVn6uCyEB!_8r+UT4EoJ9'
-        '6c#B7e>aJgHHj8s4v}J(f}W%rj%*u31l2GwJ^6&tQK3k^+S&*YiYIk;*U<?*&}jJvTS@4+@)Uc8#W3h+t+F8CO*q!I146>|;%phI'
-        'e2Q_ydIPF2zV!H)YDNeqtxe2}tE(dR?y7B-h){7)r>#|bTipUzf56ozuF%z>Xh{ZofJFgesbv(_5#3MkF;fa2S;>slSroEfp>JN>'
-        'Sl?W`N}~!iwAZ;26eCmUg2I}qZaXeIRV@{xXfJK8Ja^{Y>MNIStX(D7;a0;VuaFzGr@e1%Ya;_m$eWYf*q`NJT&TY;zggz^EqQye'
-        '?ufzD?U5DeNz^(m%JI})DnC@NQW({=M*atG|0sq2^Z%G152h;5BU(3Su%*hlK7&rB(Y6x&y@oT3wQ~Yb7(zM#qys~wKJ6HII_*Iq'
-        '9h{^c15c-&1=8#!?HG7E?HrKiCTYjO(`n~{G(Sl@2A)p40HlRU+A;8S+A5H$leA;t>9mJ{bZC-x3_MCZKcGDdq@$CxW8mp>j{)h}'
-        'C~Y;H1oy5pi>~GS&2mq6v$Qw&GPxvoWJkU(ckgsDc;uV=k2vaG@~`r5xbV79Fw=&YPs1zQQIW!(ZLk(F;|S1mn>uZmD~r2z8;Sml'
-        '*3KF2k?3of)utN<GS#upOw>KiGL!KL3o@|Iu&?cUwRP*(9c?V23YQk#9MHre1p}oO1FizPZG_<2YPmU<rRd<eebv@!%z-);9Yt5Z'
-        '@~uA-a3OC4Myw!`ZDYV1n!bHA%xTuhAibQG&8%F9Eo<{G&6!jr5w752?XJQMLYrP84$Q3^Zr5=iRz8+7G~fG3_R)->|3%~EgN$a#'
-        'Xf{lAUZ($fK+jK>&KP*Kbl9MDZUgD|Wa*57|6U>|fF_g3d%<O$$wk~jkCk`NB^1@JeDgz;*`4nIaZp)zzDr~uP2}?hU+kc6Y_ajL'
-        'nS99)d*5nPANx~C*FX2Y^WL7%2dC;Y^c}JMh%hyEMngL8_&p2FQ#W|r5;t(^w`#x7L)+z7o0rCBX!U_}wXRoW0_7<HgKs%55@pbk'
-        'GaFAIm^>w7@88k_Jw?hE000'
+        'ABzY8000000{`t;?Qa}M89z7i+u3OnOdO}YbSg^a2z##)B@$4Tx=mdy$9AyYstBs>?C#vn*t;{^nc1^12#J0mYRZa6%2tR^d_Y2?'
+        '0wF#j@t5%}JkRXi`Odx<mr~RZ+?U&(d7j@qZ}ZG=_E#4_`Pov%{qkqiR%D{s^9|F2#^OE=V&?gwN>XKnWkr7J4vR$skI{ZBWyRy-'
+        '<_E<ui{*UE7g91^@JfDZ&+06+nP&YWlfI-0Kz!qV7SLl4mS~EQc@#vcRodIL)Mlp0XZ$A9MktA3({Hz*9~YYwo0SK}2Sq;TQ){&d'
+        'GRsWyE+7vvyDL@Xlk0-T(TOcpKcbfU77ZMxo@#VdG(lo^Jyz8AyEEqp!um0j4a<v70+1m!)=yN#3VtJByw_1jHScwp+rlaEqw?!w'
+        'x5&Th8%t$Gb<_*=A>bsmA%)E%T)3_wKHxvbWxf3j7$04&^!}bac~aS&cmS|jz^nPyL_t7(%aW97ikT?#i+-fSBCnvtwbBK?#J|>l'
+        '`sOC#&+>2a=Rf4%=F6ke7eghjR&mVwm*6Y;&-ZAO#w;Q|<HjQ!b&_PU6);7bG|reIR5L=GRKytT6{1;`Ip2sdL?A}OB-8_ptVXOZ'
+        'B#XR$%WvchZ%HE>FtZ^oYcSoHo*s{!(Q`~|2uY|iY0=W(Y{*c%MZj7mLq@<}qQWrKn!&3_c9~(8SVitLt;i8)lDx6~=GvQY-0`aW'
+        'oDp^m*&xn1;Vf5mkfN4Ac#MVoS#(npx9~u>QYIsKJ>}SR`>C2gH)Nx%QwZjIOdF=)^Ze<~zTj73FZ4xd?lq-iM&;?qOq7v%=pr+t'
+        'V7oziM;Mlu&@+5NgJ}R$WN&AUfCCyrEHS0%YQSQ3L@al+r|jPtyv%e{#g;Z)ncUpV(ll<7_Rz^%u+Dz~J)qqA3ST{s>WEr?VgKa)'
+        '^IAC51f5XW76N}4V@w01Vki;PnZfe0XM+EkR;eZ|<W!1~#<<SyZZ1PArLtf+i8M4MNurElWm9sZLF%v>!PWCEHQN+HSqr#Q4Oi-c'
+        '>Q0iFfq$@7LdGKV*}S;~si})bcCyU#ulJ5%kP=~xkPXa=kkDB~bUy6)cG}zBdL@4uJ<#lZXieA<+S3H5aUG1FftpnsXM>jWq`Mz+'
+        '$%TCW9*rU}rvIejOZhW{kC&zr5j6F;;jedpf~ivmY~-uwt>H-p)@T=?Z6#T!kjesDhIB_tubPyFqAtRlXf4YZdX7*(Xq6{3V&CQK'
+        'e3x(YclbVkm;aQ9+~<NbuJ|F(`1|}9{D^<VA7pU+K?Bn)q!5wfVg9sV7so8}F+@H%ww+(~jmmV$U?OIIO5t$Jr|~Zq0UT`ifKVLY'
+        '!_mh@Zfjg6tfn*M5Va$v4{Iq651}_is~Ef0v~_mCWC7$Si<zmpM(N{3`B-cB%vvW$wUeId-SS@aP_%Hz@Pf~&0rQ~iTfePVJmf3y'
+        'd@@m~tU)C}ZwNd6Jz^Gi36ww`;Yc0vpz<Q9dW&_KY6ZDX3<`qQNv*VjQJ^UzroHM~4+fSP9yacfLGe(*DP&S5BZo>gq{qVf)Y(YF'
+        'f&#5Wu3d*hA#i|_W!POe2{ojBW_Fe@i{OV<!x-V#rsfB=8k63UI20+11of0|)bOpg2dI7*)kjpY)j%J?HJ~k7*wese2v%B;?JIq5'
+        'az<mziQy`XBhv0Y+dEqu+iQ36^aLHGUhY(sP`t<|NnNYNp(rgHLP8(8v$y)<t?$*|y0g1>7efaml*V3>Uvc$X(ozX|D_P*AOFa}>'
+        'CyV(^C;dfU?Kw1Ae%;lhZ<Vi=vJTBaeL*XDobUXXYq2b|i+&IThkK#Z3r;8>6rDZ&UgYzy347PQ@4;)kH{=%}HAPN_ftXejs8|5a'
+        'Ti9ZWf=+{lyW_G6LFggtAs5i3_^0{hcGo&1#Q(<s(tY|gzXrV*_qrSina`Gpu!%4gJ(_<XfcB5F(f#xPlK&e?$ntg;$5gk@<Za4#'
+        'e7yL$Sl*m?WCFN+rDZ|Dbt?;?Y!e~j5g(wG;bGc$g-%hs>a*jNN_Rio&VqxlK+ANv2iM@KgUL*Aumta$PaWJS|DJ(A5c)d&q1tsE'
+        'h1Et&jRC(<s$CcjK1^y1_{CD~;%M+;Qe(g;OSQ?-;KQWGfKQcbQ=`F$NsR%YF4d+-gAbD$13pu#&5Q;gCN&0pwp5!P4L(fjEcjF}'
+        '_~laV@@Vj3Qe!N?QmS1U2tJdImNG$k8Ftjeua{RyM>84Eu~~eFFY=eT$6w~R4|YI@zmoCaKI9*7^G9$rre8QsE58BtQ#AfNq+>qP'
+        'vFupH0{U2&dlTanfJM}mPRe^hngy{i92f<V6-w~322BqLv1!SWYb8}?;?@euOh#k4g@V*A^5gqnb;G(lg)$aKg|v7*2U-HF07Ys@'
+        '7#AU4=_9~wG#oR_G;k7TKo^M{XlvFK*bmFM4#@$glE4^3!II<<D5F6>*>S_H5TN3)rsF^Lth{qtlF$}1C(Y6r*hy4962PjUhp!?6'
+        'ah%>=DBKsK&rhuQ@5l0}srFYo#{cj|aV7po{-^Rp`}3FYFdeWx32e_(dz+NokBr~jq<3$>TB^M|x^WDX8Uy}bsrKIJ#xX>S|Fw&g'
+        'mJ;b`oFP(W1LAXho?j`yS1m%fxy@fWPyadi35;|*!ofbye<>;!ND(`Rc43RHe@*0za5FByk!v3=LJ@vi!V5nCe&46b=QbytFYW{7'
+        'z>@DN#UaV<qv+Rnscf)amNF}b@&3b-#{FnuA<sO*^pyFlxcq@T?F4SlphV@7>14874`r=yEj=|%5<$Ix16tBqZ)O+(00'
     )
     assert isinstance(_MODEL_, _pydsdl_.DelimitedType)

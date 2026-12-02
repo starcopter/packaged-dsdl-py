@@ -3,7 +3,6 @@
 # Source file:
 # /home/runner/work/packaged-dsdl-py/packaged-dsdl-py/submodules/zubax_dsdl/zubax/physics/electricity/Power.1.0.dsdl
 #
-# Generated at:  2025-09-12 07:48:17.088769 UTC
 # Is deprecated: no
 # Fixed port ID: None
 # Full name:     zubax.physics.electricity.Power
@@ -17,8 +16,6 @@ from nunavut_support import Serializer as _Serializer_, Deserializer as _Deseria
 import numpy as _np_
 from numpy.typing import NDArray as _NDArray_
 import pydsdl as _pydsdl_
-import uavcan.si.unit.electric_current
-import uavcan.si.unit.voltage
 
 if _NSAPIV_[0] != 1:
     raise RuntimeError(
@@ -26,8 +23,16 @@ if _NSAPIV_[0] != 1:
     )
 
 def _restore_constant_(encoded_string: str) -> object:
-    import pickle, gzip, base64
-    return pickle.loads(gzip.decompress(base64.b85decode(encoded_string)))
+    import pickle, gzip, base64, pathlib, io
+    class _PathNeutralUnpickler(pickle.Unpickler):
+        def find_class(self, module, name):
+            if module == "pathlib" and name == "PosixPath":
+                return pathlib.PurePosixPath
+            if module == "pathlib" and name == "WindowsPath":
+                return pathlib.PureWindowsPath
+            return super().find_class(module, name)
+    data = gzip.decompress(base64.b85decode(encoded_string))
+    return _PathNeutralUnpickler(io.BytesIO(data)).load()
 
 # noinspection PyUnresolvedReferences, PyPep8, PyPep8Naming, SpellCheckingInspection, DuplicatedCode
 class Power_1_0:
@@ -44,73 +49,79 @@ class Power_1_0:
     be fragile and prone to mismaintenance.
     """
     def __init__(self,
-                 current: None | uavcan.si.unit.electric_current.Scalar_1_0 = None,
-                 voltage: None | uavcan.si.unit.voltage.Scalar_1_0 = None) -> None:
+                 current: None | int | float | _np_.float32 = None,
+                 voltage: None | int | float | _np_.float32 = None) -> None:
         """
         zubax.physics.electricity.Power.1.0
         Raises ValueError if any of the primitive values are outside the permitted range, regardless of the cast mode.
-        :param current: uavcan.si.unit.electric_current.Scalar.1.0 current
-        :param voltage: uavcan.si.unit.voltage.Scalar.1.0 voltage
+        :param current: saturated float32 current
+        :param voltage: saturated float32 voltage
         """
-        self._current: uavcan.si.unit.electric_current.Scalar_1_0
-        self._voltage: uavcan.si.unit.voltage.Scalar_1_0
+        self._current: float
+        self._voltage: float
 
-        if current is None:
-            self.current = uavcan.si.unit.electric_current.Scalar_1_0()
-        elif isinstance(current, uavcan.si.unit.electric_current.Scalar_1_0):
-            self.current = current
-        else:
-            raise ValueError(f'current: expected uavcan.si.unit.electric_current.Scalar_1_0 '
-                             f'got {type(current).__name__}')
+        self.current = current if current is not None else 0.0  # type: ignore
 
-        if voltage is None:
-            self.voltage = uavcan.si.unit.voltage.Scalar_1_0()
-        elif isinstance(voltage, uavcan.si.unit.voltage.Scalar_1_0):
-            self.voltage = voltage
-        else:
-            raise ValueError(f'voltage: expected uavcan.si.unit.voltage.Scalar_1_0 '
-                             f'got {type(voltage).__name__}')
+        self.voltage = voltage if voltage is not None else 0.0  # type: ignore
 
     @property
-    def current(self) -> uavcan.si.unit.electric_current.Scalar_1_0:
+    def current(self) -> float:
         """
-        uavcan.si.unit.electric_current.Scalar.1.0 current
+        saturated float32 current
         The setter raises ValueError if the supplied value exceeds the valid range or otherwise inapplicable.
         """
         return self._current
 
     @current.setter
-    def current(self, x: uavcan.si.unit.electric_current.Scalar_1_0) -> None:
-        if isinstance(x, uavcan.si.unit.electric_current.Scalar_1_0):
+    def current(self, x: int | float | _np_.float32) -> None:
+        """Raises ValueError if the value is finite and outside of the permitted range, regardless of the cast mode."""
+        x = float(x)
+        in_range = -340282346638528859811704183484516925440.0 <= x <= 340282346638528859811704183484516925440.0
+        if in_range or not _np_.isfinite(x):
             self._current = x
         else:
-            raise ValueError(f'current: expected uavcan.si.unit.electric_current.Scalar_1_0 got {type(x).__name__}')
+            raise ValueError(f'current: value {x} is not in [-340282346638528859811704183484516925440, 340282346638528859811704183484516925440]')
 
     @property
-    def voltage(self) -> uavcan.si.unit.voltage.Scalar_1_0:
+    def voltage(self) -> float:
         """
-        uavcan.si.unit.voltage.Scalar.1.0 voltage
+        saturated float32 voltage
         The setter raises ValueError if the supplied value exceeds the valid range or otherwise inapplicable.
         """
         return self._voltage
 
     @voltage.setter
-    def voltage(self, x: uavcan.si.unit.voltage.Scalar_1_0) -> None:
-        if isinstance(x, uavcan.si.unit.voltage.Scalar_1_0):
+    def voltage(self, x: int | float | _np_.float32) -> None:
+        """Raises ValueError if the value is finite and outside of the permitted range, regardless of the cast mode."""
+        x = float(x)
+        in_range = -340282346638528859811704183484516925440.0 <= x <= 340282346638528859811704183484516925440.0
+        if in_range or not _np_.isfinite(x):
             self._voltage = x
         else:
-            raise ValueError(f'voltage: expected uavcan.si.unit.voltage.Scalar_1_0 got {type(x).__name__}')
+            raise ValueError(f'voltage: value {x} is not in [-340282346638528859811704183484516925440, 340282346638528859811704183484516925440]')
 
     # noinspection PyProtectedMember
     def _serialize_(self, _ser_: _Serializer_) -> None:
         assert _ser_.current_bit_length % 8 == 0, 'Serializer is not aligned'
         _base_offset_ = _ser_.current_bit_length
-        _ser_.pad_to_alignment(8)
-        self.current._serialize_(_ser_)
-        assert _ser_.current_bit_length % 8 == 0, 'Nested object alignment error'
-        _ser_.pad_to_alignment(8)
-        self.voltage._serialize_(_ser_)
-        assert _ser_.current_bit_length % 8 == 0, 'Nested object alignment error'
+        if _np_.isfinite(self.current):
+            if self.current > 340282346638528859811704183484516925440.0:
+                _ser_.add_aligned_f32(340282346638528859811704183484516925440.0)
+            elif self.current < -340282346638528859811704183484516925440.0:
+                _ser_.add_aligned_f32(-340282346638528859811704183484516925440.0)
+            else:
+                _ser_.add_aligned_f32(self.current)
+        else:
+            _ser_.add_aligned_f32(self.current)
+        if _np_.isfinite(self.voltage):
+            if self.voltage > 340282346638528859811704183484516925440.0:
+                _ser_.add_aligned_f32(340282346638528859811704183484516925440.0)
+            elif self.voltage < -340282346638528859811704183484516925440.0:
+                _ser_.add_aligned_f32(-340282346638528859811704183484516925440.0)
+            else:
+                _ser_.add_aligned_f32(self.voltage)
+        else:
+            _ser_.add_aligned_f32(self.voltage)
         _ser_.pad_to_alignment(8)
         assert 64 <= (_ser_.current_bit_length - _base_offset_) <= 64, \
             'Bad serialization of zubax.physics.electricity.Power.1.0'
@@ -121,13 +132,9 @@ class Power_1_0:
         assert _des_.consumed_bit_length % 8 == 0, 'Deserializer is not aligned'
         _base_offset_ = _des_.consumed_bit_length
         # Temporary _f0_ holds the value of "current"
-        _des_.pad_to_alignment(8)
-        _f0_ = uavcan.si.unit.electric_current.Scalar_1_0._deserialize_(_des_)
-        assert _des_.consumed_bit_length % 8 == 0, 'Nested object alignment error'
+        _f0_ = _des_.fetch_aligned_f32()
         # Temporary _f1_ holds the value of "voltage"
-        _des_.pad_to_alignment(8)
-        _f1_ = uavcan.si.unit.voltage.Scalar_1_0._deserialize_(_des_)
-        assert _des_.consumed_bit_length % 8 == 0, 'Nested object alignment error'
+        _f1_ = _des_.fetch_aligned_f32()
         self = Power_1_0(
             current=_f0_,
             voltage=_f1_)
@@ -151,20 +158,17 @@ class Power_1_0:
     # Eventually we should replace this with ad-hoc constants such that no blob is needed and the generated code
     # is not dependent on PyDSDL.
     _MODEL_: _pydsdl_.StructureType = _restore_constant_(
-        'ABzY8LD0i!0{@LwZEqYk5WbWomt0GmD7;9#)$k!)M6+!LNDwHbO_hR<q)`H>s1)Pf_1&2G*2~&^$yF+%AE+8+1X5hVpGE0-_udk6'
-        'w0An4?eUDCnR#aB*U2aU&Qywzy_j}m9m{}fo(U$!eHKa{&`7mYrG??nzPMwuJTiI4zwV~o9lE85?t!b@DVnf0$}ir}L$)8J(A6T+'
-        '0hc^7nTUkx23u;6XU@*h4$rhuiGzx*e%o6gy2eDK^2j}O_AF%vb;8_m?e3xNF{lQ&oSj-1T*gB*H5xO+sPPctOnC@Xb}?t2h$Vp*'
-        'L7oURKu4oI%Xngforp=6IjF*H9}b+m=U}d9VqqMXG!t!ML<h0Vu1m$t@#vhTp)gePq-DT02;z&FHngo`#P^1MWvj35)q*vYZFms|'
-        'rShBGcJ?Kz4NGE{#iNEEqn$Qup(lClA8uwWG8jyaL0<2z(Z=udmC?`9(NU!_@d(Z4A;x5ywNsv<`Xr52<ZK0xnOzvk0S&ulavwMd'
-        ';5Cij#5~P-#0-z!fjv)~VxPw}Rhgk8cAIvdYL#aZM}g!tWr)>Q{ht&e;@m<m?Qi+hLyXPDWqccyC(m@2CyD3C<etiQot;Zrw98sN'
-        'UiL9xPP-1S*_zHn3|uae9rpD!4<#lr<E>nJJj2AJbh^y9vuCtGqdw<o^kmkZy-?;oxEfpu{7cUGpf6Bh8qxbZKHVJ=ad!Zh;fkFr'
-        '0#epRg5r{=&->hTk7nGyS_Fq0MKh&LVN|2fNQ#f@@G-2wC-5m;!|!MCIjk0_CTS?qwZ%RUhkQVc=H%Ylb2o(fs@U(~w#P{O0#&KA'
-        'WSkM*ZHEfuib2@mZG|lNT)K@!VMb*`UQg2q1Qs5AXD@8AI2K9kKbPPKFWt-~y4*b}MGGA!bMF3h^#=J%hu9v{(vWM+<RQA-7Ktwz'
-        'T(Et=sL~?)%xl*u-%nXmbdb$F)L}vCYCqCGS9mh0-jP=D=80C&QPLpOp4|c9t={VG27z~A5#D_ab$IXpi)_-H@4;bk6$|MX*w^s>'
-        '0er9tAD)_QxDGdLwFk?=O`m+YRnQN<7|XVS!jNQedn}n?8@?&Lfje+_kgXpFtGE=l`pE&|a{@o1=ezimC`(4dJ^)+z$-SR-P%sZq'
-        'AkD`*Yiq^Gphe-?sbb^XML9um9E{8mXU`W?<anhPVY#z1QK{TqBPt`;*U0w94v`|^q_0d;uSb5)Sz@r$avhLc9D5CuvU`ab;H0Uf'
-        'RC`D~(xVU2qLq+HB^}%#!w5@LiJB|58X?QXcQN0x2iKdZu1Paf?ZV!PmvxTXU6OF)dmAyTxP+r3CUqXPf=h(q3piPQc`OCx8(%h$'
-        'o9b%|J=7LPbJ;9k;c@vsBV_~bn+~y?^Q^m6dfEq!RubM~-ig4Kq<U8Pr^+FIDyja4f1Za_cSqX7%WEp}V<b7Xzu4Kby&zcMUr)96'
-        '{TNQdA6)y>RXklCp7t*vKlTI;o&rN8McoJq000'
+        'ABzY8000000{^X4-ESN<5Wk3gv?<U=DXrjvSVC$Oso8@kq&@+ug3yucsR6_bvb?)<XE$DZ@y8`wsZ#qu)gntE#rzTcm0`Slms}en'
+        'URddLW6#Xb^YNQ`vHaKHtG)IMTXj>~QfAbG5lo6_ESHecLRYo6!a)ol96I9*=MDVO)DTbO&dc~bZif}BScUqnXFg{qS<M?O3Y&q1'
+        '!WmHr*JLAo3?_zabPC1_ts?J*wV!74X&fvKdavTk7;aGJ&?ol}Z2SeWuZZg0Du$JP0kXV^W}TMIG3ru?SGm_lRKkfVT3p|knz^?V'
+        'x<PZ{s01}}JPrs#7R)+Y=@KHp9qx?g?#V6NL)}4AVIIBT;*%I|Q|p*2nJE{6UL#J$CQ3M8riaId6%O;aSeN~oj2ORf^cKIfv$Nh{'
+        '=@r8IoUeqn!W#q1#js3EUBu8!_qV#h`6j<JlRh30{t5q-Z@uP(fA$}kQ!O2vU~c#Mw$CAKE_8wBP1oLpdXI1LKHu?Jp%Q8X1#?iw'
+        'H{nA%7AH{BS{p}28HZtmTJ22%sE|NwhWUrJ^e07*xsQ-iC!=(G8iVO`T|wV?rNH!$wK?k7tT@7m%H7nx-MYDaVSSGM@Dgmlr5#O*'
+        'PVCPZ*k52^zhz+dMfQ1?3}f4;P0E?Y;8H;oL#CpD_=eyA`QcKp_h^r3L%!Z4PYw==6bi^3j?@W@{OXx<NCU7L`4%vACS~)0I1Xg2'
+        'rPRklO~|ZW#EOX`g;rBMV4n%AYl)r@*VhTzC8->VPv_=ibhl(|bk*X$^Ro5m-4F#X6^l6C8X=EMvJKfJdq5bzfRoCcHal7O#&_el'
+        'q2}JgUU&;<L5{mupzPjfr0e7yI!A7RX?D6y=K&*%f(c7WWHH=oDbwu^h3amWSK96*9(4V|abM^VPI9*;Alz*UL!G8ZYu92~Bmffh'
+        '%kcPrCQHYJWtvNj=iYo>T#PO9!o7Qr;r(xf`@TIN;&HY(!h2NLF_5c3Y*Xc03LM(a1E@4EqeO+rH8KbLbg_O`X~6}qG(HSBN31N7'
+        'N0*HFAs?Mf!|>6bR%sa3ze0xV9U^urHDbZ@#|4a=LoX#W%_Z+uI%U#B{3C7;$e%XHHC}gN;o|l=7OxU2?MW1{peU@-w%javuTwaw'
+        'nQAxv5cdtVpq$Uqz~=mD@D-Q%t5Bhn(bK^-fBD+xKF|IE!;H2vv<3hG'
     )
     assert isinstance(_MODEL_, _pydsdl_.StructureType)

@@ -3,7 +3,6 @@
 # Source file:
 # /home/runner/work/packaged-dsdl-py/packaged-dsdl-py/submodules/starcopter-dsdl/starcopter/TimekeeperStatus.0.2.dsdl
 #
-# Generated at:  2025-09-12 07:48:15.895549 UTC
 # Is deprecated: no
 # Fixed port ID: None
 # Full name:     starcopter.TimekeeperStatus
@@ -24,8 +23,16 @@ if _NSAPIV_[0] != 1:
     )
 
 def _restore_constant_(encoded_string: str) -> object:
-    import pickle, gzip, base64
-    return pickle.loads(gzip.decompress(base64.b85decode(encoded_string)))
+    import pickle, gzip, base64, pathlib, io
+    class _PathNeutralUnpickler(pickle.Unpickler):
+        def find_class(self, module, name):
+            if module == "pathlib" and name == "PosixPath":
+                return pathlib.PurePosixPath
+            if module == "pathlib" and name == "WindowsPath":
+                return pathlib.PureWindowsPath
+            return super().find_class(module, name)
+    data = gzip.decompress(base64.b85decode(encoded_string))
+    return _PathNeutralUnpickler(io.BytesIO(data)).load()
 
 # noinspection PyUnresolvedReferences, PyPep8, PyPep8Naming, SpellCheckingInspection, DuplicatedCode
 class TimekeeperStatus_0_2:
@@ -207,22 +214,22 @@ class TimekeeperStatus_0_2:
     # Eventually we should replace this with ad-hoc constants such that no blob is needed and the generated code
     # is not dependent on PyDSDL.
     _MODEL_: _pydsdl_.DelimitedType = _restore_constant_(
-        'ABzY8KhVQy0{^8}|8EpU6u)Aj*Mmx%N`V+<42mU|m1tsOVibj5XpWYqErN+S&hF0Ln{;<)-I?w6h#E)~#Y`dz<L~?+82=0Y7XJ!='
-        't8aF%*Za~lCSH5lxp`maz4v+VGkbsXx4&wY;$zOGolu35M-|Tmi^M(VN8F=<j8mzE=GM$y<B^DQ8E$n_ZlBnT5A1h#(Hx^9NqA<V'
-        'VrDjVmIpe|_@K&Bny?sMys9+I0-0)_d0Qgp+nlF7+tf_w%9<+O;h7RLajvF5@2;QNMx}A&p?zS@amuvLgr94!>|OLbCg`4)HAm}$'
-        'N8v#vH5xL_sCMCvGfy*@rr1G^xlPeZc({^i-s0I{Qpc$;G>v%D(qJ1`&~?C+rm+mUg|lX1ecz2U^RA+7)rnj_KiUmzUZGfxBxG6G'
-        '@95{;hnks|&8Fg-y0T2tPzLtS@<gSwxU95@8A5Q8lp4h6y3Kh)R3`}_lZm*;LxOHeBm)+a03X{+gnKP-K!u_oj_1cIxkO@_NR9i!'
-        '!LC=^0-*^0^JbF=E{&)|G;s7Nc%t7{WD%hYI0`TrUrJ4!F%d(d6q})pnMgcx8$`s>3%cE5QO=11nMWbP<7)x1q{T^`2SD0|9_yav'
-        'qR8?j5lL%_2u<1|ib$A=CT3s8#A2DFo@@?ASR_xH8UH5dNzfrY%Vg$RtnjH4LpXy#&EHDYSd`)Q#uYdR=i$u~n3*mxN{0>{xM0rr'
-        'FxiJ>A663b9l^9~;-Mp_>yc!7_#o0f2s<fetwiV?+r>;bGZr`}ZbItaHJbf0SLy%k?d??>6A!Vmia1a9vZh7WF4Ft;!AdNVj7Q8t'
-        'yF?fQ-OI!8N7}1>N(u@<z0wXb4n=^PYOvhBHtH6>iy6^U5*5kzQ03nrNgO_a5C1)_nS-<t0hd(83Fb}pDi#Rqt`7=&2HrUw!}*)_'
-        '`sVT$-Q2oHSJvt)Yb#sJ=n9sR%8ItM=Cyrh;JazYl_R17UZ`#qxUy*fI9SEdt9#|A8?o|ppPTtU(xQH+WI`9!Td)8gEW$@{8Lq*{'
-        'a09OANGc)66J2#f`^daZn_?HIHI<pBBD8B}jw+es+@T=iG-XH`X39Mx;bXI`BT~ETZubdN)Wo|;A0Qp|9&>0QOPk5I%(ktWO<Azb'
-        'T0Feu61|jmEHG13xsUvnN64?{<N;Y1Iu^yf9c#`G6S#NTd(SHrwWGIr3QS>u88(L_*c}mY`=}`MY*B>rZb?vFlKFu5*^%pko6|+Q'
-        'R7;v6-4s3)W`S(`<s#gLuYkhW!0^w90Ky`ON$N+K%7uM64~P~+(!;;4Iq{j$H;Uhzyw^(RB`Q;E$T%me6Z<j}0p`5QV~N*@>y4Wj'
-        'I@36LeHUebyoO!dHYe9v7~*V<D8aYT>8;x46t=bNh2&6|X1er<C3Y3;v;6)LZ$Ffc`qTf{#Q4|pC}LS>I3ig6)h;%!JXSv5=4qLu'
-        'ZA|1oA`y$kU6Z(AyKXT>i&kSUk(wJcmJ}EM8V>2xA#Ysy@T_qkp5ylq6#VIwes_*XxBG2L&-N)QJsq_j+CJR&1uDJhx2@)*+iu#S'
-        '2FKw9%)*>2-2x8xWgP759Bz#pc)0xt?ySKVhqf?q*TewD)PVReLjv*mVVJ@qV=HO9`uBucK%yyM=Q0YMh4?65iuy>?(efLO3HP#6'
-        'QfCUPtk2GvW*IKuKrf%(a2NarMytiR0og8_;}bOK_f>sdRQFk<0?#pcSMx^I2`Z0OQT!4og3>cbMy1Z!`v?2N`@ii9000'
+        'ABzY8000000{^{MZEqDt6uw2U?JX6WO2HUq42mU|Ez!ip#3%}FXf7>HTSO9YoZUV5&ZN6L>&$H1OF~jUNW@Gc3F8Mp2*h8)&+=P6'
+        'vwM4cUs_{g^rp?u&Uu-0&U4N)yL<fC?<Q*H&z{fQv5u2~YEXhD;sFa22xuhJTxwy!*~#mWh!mIcMmq=h%w2lq9=cikIu%(4%JG_='
+        'TsNwSOrfA(<pj-GiZ0&PhN(#A22`*iQrHB@L9H8R3hnF|-2$bB%)G17Z#wH|u2E|od+Z)LJ3*N-N`!?0?e3%BBZBT~IeTJJKoTEB'
+        'Ql~L9j2a)_QRcbwX^Jh>m|7RD4C1BCKnqlVQWG>3h9;1;40nyI=sIHB&{W3Y_*-^nb>EFQ3$CGT*^7KWKe{z%-=tWLEM_Y1b@Wpa'
+        '^12<D&87xJeOZpvSVr#Kg^^lqc0n7FGKAm~sWeCkW*Z<Qx}8N_$xJ+en4nvd$cQB*!pG(ufuI%isZjI-cz&9b%OsVVG`Jrf><0A>'
+        'E;PYEXf`48X(Vl8IG{%XnfXwYS%fYE6ksr+l!ka?A_hV!H)EMHkp<)q7YU#jbi2ip0*L0aNMeG=*CWod7Lc@vIN2`sSm!Jsg(|X4'
+        'WUV<O4A~Y*LSiMFn0*x!OJ#w2ve_SDnLKGK_@RI-Y7<aOs=#4|&r}%la|qP*?MxquGJm&mm7nJq`1=(wlO15Ri9I;{qP@_?WFL}!'
+        'SV;_9f*Ie$14oW8CX$)KgGlEf?4*>nGGPjA7dzfmEb>nLge-Q}X!i3|t@pRLw^wV7JjTW<<2=>PnwDAnNOu?eD=|kDB+NrQM;HR#'
+        '%_HnZI;ej|N(w-|$__D(MTDBVzuet6>J+|%88K24oyhHh%6~GHIRBJ?_V;N`9;Af`_@ruHFm1=KVS%vj=AfYG_(z9hIDKnzaeZNf'
+        'u5VnYODl^@D@z*-=!!2Om6dJj>^u9+06Vz??TM(57sl2~Tv@Vz9AC!J$M&jUCt@8IA=v32(xPFzVnQF)2YiMHe3pOCukh>q3x1Q|'
+        'D3DZQz!QCSWB0_qL7QR+r!|+#P!YQoJ4LlDaPCl$0L>Xvh8^{fM1<HZtBBOjs^5L)te)pGg?WzysQGQFHs^B|ZL$``mwkGd^Y-wD'
+        'E<&WRA^|;rz}BU-=Y4*Vy@M;k$AMRJCAUpe&NN1+uroZnZixuold{IA%L-H%ONQc#$?FHcojpBtH-J4`=1PsE3c05Ap)q!(+I#ly'
+        'f0k#J&2btgIDHrQo8o}3F*h^#?(E60g}GV2uS2&X?Q2x#&XS{?=yn>)L_}D;Wk@AnM!v&tVGWqU`R%!GBV<SH{oI~fWpRuXHl)N0'
+        'uDYw-p26Yp9hDvG(vDXi5i1WxkLC6u-X2!%zWeVrG5(bzNtkL6M#PtYakGu9Pj!gj1bLOCYm5{jB9V&BU$(elJAN@rOB9(;r0&O+'
+        'W#wnX3Xb}31KvP~{CQ)Szrg>ODEPxG{q7wPZ}-}guI)=ydO2)6uzk4gD^z;bYdcm9Z+p(*bw0sQ^3#0Emu?0r;tJBk4dAzrq78oM'
+        '3IBG5-{trCec!SC`*PMe`zNEt;eQyRQG^B?(75G4N9+ueT=glbC<hkfqx>N2A#8soyw?~hlPPIi@T97$Jfg)0i{3W@XV?74#Tuq<'
+        '#8G3lS+&%cXwd6x>}iR~^G1!oz~DVnjWI8%J=G;-6}kka=Z+0ay>ajtI+edkX$t@V'
     )
     assert isinstance(_MODEL_, _pydsdl_.DelimitedType)
