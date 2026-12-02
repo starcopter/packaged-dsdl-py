@@ -12,3 +12,14 @@ Power_0 = Power_0_1
 PowerTs_0 = PowerTs_0_1
 Source_0 = Source_0_1
 SourceTs_0 = SourceTs_0_1
+
+# The manifest records this package's namespace and types. Nunavut reads it when generating into this directory
+# again, to add to this file instead of replacing it. It's written last, so a file cut short has no complete manifest.
+# nunavut-namespace-manifest-begin
+#   namespace:reg.udral.physics.electricity
+#   naming-digest sha256:1cb7c89ae3cae3cb052498ba8f77f75a7139ddaae8b9525b30ae938f9a6c178b
+#   reg.udral.physics.electricity.Power.0.1
+#   reg.udral.physics.electricity.PowerTs.0.1
+#   reg.udral.physics.electricity.Source.0.1
+#   reg.udral.physics.electricity.SourceTs.0.1
+# nunavut-namespace-manifest-end

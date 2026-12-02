@@ -6,3 +6,11 @@ from starcopter.aeric.gear_controller.SystemStatus_0_1 import SystemStatus_0_1 a
 
 # Convenience aliases of the newest minor versions known at the time of code generation.
 SystemStatus_0 = SystemStatus_0_1
+
+# The manifest records this package's namespace and types. Nunavut reads it when generating into this directory
+# again, to add to this file instead of replacing it. It's written last, so a file cut short has no complete manifest.
+# nunavut-namespace-manifest-begin
+#   namespace:starcopter.aeric.gear_controller
+#   naming-digest sha256:01a551bcb137a50a835ed023fb9e1e88f448e6c07e3bc6eb16450c812f8ab0ad
+#   starcopter.aeric.gear_controller.SystemStatus.0.1
+# nunavut-namespace-manifest-end

@@ -8,3 +8,12 @@ from zubax.Timestamp_1_0 import Timestamp_1_0 as Timestamp_1_0
 # Convenience aliases of the newest minor versions known at the time of code generation.
 Empty_1 = Empty_1_0
 Timestamp_1 = Timestamp_1_0
+
+# The manifest records this package's namespace and types. Nunavut reads it when generating into this directory
+# again, to add to this file instead of replacing it. It's written last, so a file cut short has no complete manifest.
+# nunavut-namespace-manifest-begin
+#   namespace:zubax
+#   naming-digest sha256:147d674de845ee265558c50514dc4b14b608315e0379e52d2ee8ca06e25fa150
+#   zubax.Empty.1.0
+#   zubax.Timestamp.1.0
+# nunavut-namespace-manifest-end

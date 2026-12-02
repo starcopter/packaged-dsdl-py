@@ -2,8 +2,17 @@
 #
 # Namespace:     uavcan.metatransport.serial
 
-from uavcan.metatransport.serial.Fragment_0_2 import Fragment_0_2 as Fragment_0_2
 from uavcan.metatransport.serial.Fragment_0_1 import Fragment_0_1 as Fragment_0_1
+from uavcan.metatransport.serial.Fragment_0_2 import Fragment_0_2 as Fragment_0_2
 
 # Convenience aliases of the newest minor versions known at the time of code generation.
 Fragment_0 = Fragment_0_2
+
+# The manifest records this package's namespace and types. Nunavut reads it when generating into this directory
+# again, to add to this file instead of replacing it. It's written last, so a file cut short has no complete manifest.
+# nunavut-namespace-manifest-begin
+#   namespace:uavcan.metatransport.serial
+#   naming-digest sha256:0d3ad5194a4594d20927ab2784721eb2072d89790ed50e0479b7f3a395a04481
+#   uavcan.metatransport.serial.Fragment.0.1
+#   uavcan.metatransport.serial.Fragment.0.2
+# nunavut-namespace-manifest-end

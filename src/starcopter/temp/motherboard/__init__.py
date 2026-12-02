@@ -8,3 +8,12 @@ from starcopter.temp.motherboard.Servo_0_1 import Servo_0_1 as Servo_0_1
 # Convenience aliases of the newest minor versions known at the time of code generation.
 GearStatus_0 = GearStatus_0_1
 Servo_0 = Servo_0_1
+
+# The manifest records this package's namespace and types. Nunavut reads it when generating into this directory
+# again, to add to this file instead of replacing it. It's written last, so a file cut short has no complete manifest.
+# nunavut-namespace-manifest-begin
+#   namespace:starcopter.temp.motherboard
+#   naming-digest sha256:2bd2f149b619c39e14e59eb2c3700c3a6982840592aed070334037ae43f5cce0
+#   starcopter.temp.motherboard.GearStatus.0.1
+#   starcopter.temp.motherboard.Servo.0.1
+# nunavut-namespace-manifest-end

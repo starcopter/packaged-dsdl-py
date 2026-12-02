@@ -3,11 +3,11 @@
 # Namespace:     starcopter.highdra.mb
 
 from starcopter.highdra.mb.FlightState_0_1 import FlightState_0_1 as FlightState_0_1
-from starcopter.highdra.mb.MBData_1_0 import MBData_1_0 as MBData_1_0
-from starcopter.highdra.mb.MBData_0_2 import MBData_0_2 as MBData_0_2
 from starcopter.highdra.mb.MBData_0_1 import MBData_0_1 as MBData_0_1
-from starcopter.highdra.mb.MBDataDetailExtend_1_0 import MBDataDetailExtend_1_0 as MBDataDetailExtend_1_0
+from starcopter.highdra.mb.MBData_0_2 import MBData_0_2 as MBData_0_2
+from starcopter.highdra.mb.MBData_1_0 import MBData_1_0 as MBData_1_0
 from starcopter.highdra.mb.MBDataDetailExtend_0_1 import MBDataDetailExtend_0_1 as MBDataDetailExtend_0_1
+from starcopter.highdra.mb.MBDataDetailExtend_1_0 import MBDataDetailExtend_1_0 as MBDataDetailExtend_1_0
 
 # Convenience aliases of the newest minor versions known at the time of code generation.
 FlightState_0 = FlightState_0_1
@@ -15,3 +15,16 @@ MBData_0 = MBData_0_2
 MBData_1 = MBData_1_0
 MBDataDetailExtend_0 = MBDataDetailExtend_0_1
 MBDataDetailExtend_1 = MBDataDetailExtend_1_0
+
+# The manifest records this package's namespace and types. Nunavut reads it when generating into this directory
+# again, to add to this file instead of replacing it. It's written last, so a file cut short has no complete manifest.
+# nunavut-namespace-manifest-begin
+#   namespace:starcopter.highdra.mb
+#   naming-digest sha256:b5e117440eee88b2fb62faeca209dde665bbe08be7e2dd42b96ce23beee01a19
+#   starcopter.highdra.mb.FlightState.0.1
+#   starcopter.highdra.mb.MBData.0.1
+#   starcopter.highdra.mb.MBData.0.2
+#   starcopter.highdra.mb.MBData.1.0
+#   starcopter.highdra.mb.MBDataDetailExtend.0.1
+#   starcopter.highdra.mb.MBDataDetailExtend.1.0
+# nunavut-namespace-manifest-end

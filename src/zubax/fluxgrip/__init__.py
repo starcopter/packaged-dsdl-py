@@ -3,11 +3,22 @@
 # Namespace:     zubax.fluxgrip
 
 from zubax.fluxgrip.Config_0_1 import Config_0_1 as Config_0_1
-from zubax.fluxgrip.Feedback_1_1 import Feedback_1_1 as Feedback_1_1
 from zubax.fluxgrip.Feedback_1_0 import Feedback_1_0 as Feedback_1_0
+from zubax.fluxgrip.Feedback_1_1 import Feedback_1_1 as Feedback_1_1
 from zubax.fluxgrip.Manage_0_1 import Manage_0_1 as Manage_0_1
 
 # Convenience aliases of the newest minor versions known at the time of code generation.
 Config_0 = Config_0_1
 Feedback_1 = Feedback_1_1
 Manage_0 = Manage_0_1
+
+# The manifest records this package's namespace and types. Nunavut reads it when generating into this directory
+# again, to add to this file instead of replacing it. It's written last, so a file cut short has no complete manifest.
+# nunavut-namespace-manifest-begin
+#   namespace:zubax.fluxgrip
+#   naming-digest sha256:77dceae6814a41c206b86473cd1e8ac6a69074db08c3c7036535c046a2d9deef
+#   zubax.fluxgrip.Config.0.1
+#   zubax.fluxgrip.Feedback.1.0
+#   zubax.fluxgrip.Feedback.1.1
+#   zubax.fluxgrip.Manage.0.1
+# nunavut-namespace-manifest-end

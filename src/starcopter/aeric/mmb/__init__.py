@@ -6,3 +6,11 @@ from starcopter.aeric.mmb.SystemStatus_0_1 import SystemStatus_0_1 as SystemStat
 
 # Convenience aliases of the newest minor versions known at the time of code generation.
 SystemStatus_0 = SystemStatus_0_1
+
+# The manifest records this package's namespace and types. Nunavut reads it when generating into this directory
+# again, to add to this file instead of replacing it. It's written last, so a file cut short has no complete manifest.
+# nunavut-namespace-manifest-begin
+#   namespace:starcopter.aeric.mmb
+#   naming-digest sha256:0b7ecabee825f32d565ab8efa69164e3cd3424c8f351e8627178a307d13f092b
+#   starcopter.aeric.mmb.SystemStatus.0.1
+# nunavut-namespace-manifest-end

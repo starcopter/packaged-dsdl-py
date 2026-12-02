@@ -8,8 +8,8 @@ from uavcan.metatransport.can.DataClassic_0_1 import DataClassic_0_1 as DataClas
 from uavcan.metatransport.can.DataFD_0_1 import DataFD_0_1 as DataFD_0_1
 from uavcan.metatransport.can.Error_0_1 import Error_0_1 as Error_0_1
 from uavcan.metatransport.can.ExtendedArbitrationID_0_1 import ExtendedArbitrationID_0_1 as ExtendedArbitrationID_0_1
-from uavcan.metatransport.can.Frame_0_2 import Frame_0_2 as Frame_0_2
 from uavcan.metatransport.can.Frame_0_1 import Frame_0_1 as Frame_0_1
+from uavcan.metatransport.can.Frame_0_2 import Frame_0_2 as Frame_0_2
 from uavcan.metatransport.can.Manifestation_0_1 import Manifestation_0_1 as Manifestation_0_1
 from uavcan.metatransport.can.RTR_0_1 import RTR_0_1 as RTR_0_1
 
@@ -23,3 +23,20 @@ ExtendedArbitrationID_0 = ExtendedArbitrationID_0_1
 Frame_0 = Frame_0_2
 Manifestation_0 = Manifestation_0_1
 RTR_0 = RTR_0_1
+
+# The manifest records this package's namespace and types. Nunavut reads it when generating into this directory
+# again, to add to this file instead of replacing it. It's written last, so a file cut short has no complete manifest.
+# nunavut-namespace-manifest-begin
+#   namespace:uavcan.metatransport.can
+#   naming-digest sha256:d970aa6c7ec8ffa6ad87c35083d75bba2a1339537e235339b525b1a56649fb15
+#   uavcan.metatransport.can.ArbitrationID.0.1
+#   uavcan.metatransport.can.BaseArbitrationID.0.1
+#   uavcan.metatransport.can.DataClassic.0.1
+#   uavcan.metatransport.can.DataFD.0.1
+#   uavcan.metatransport.can.Error.0.1
+#   uavcan.metatransport.can.ExtendedArbitrationID.0.1
+#   uavcan.metatransport.can.Frame.0.1
+#   uavcan.metatransport.can.Frame.0.2
+#   uavcan.metatransport.can.Manifestation.0.1
+#   uavcan.metatransport.can.RTR.0.1
+# nunavut-namespace-manifest-end

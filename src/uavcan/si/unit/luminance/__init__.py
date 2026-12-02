@@ -6,3 +6,11 @@ from uavcan.si.unit.luminance.Scalar_1_0 import Scalar_1_0 as Scalar_1_0
 
 # Convenience aliases of the newest minor versions known at the time of code generation.
 Scalar_1 = Scalar_1_0
+
+# The manifest records this package's namespace and types. Nunavut reads it when generating into this directory
+# again, to add to this file instead of replacing it. It's written last, so a file cut short has no complete manifest.
+# nunavut-namespace-manifest-begin
+#   namespace:uavcan.si.unit.luminance
+#   naming-digest sha256:1c4fa11719543dbaf71ff32ad2b3fa47d32da2e3b1a6cd139d85c0e5232b7183
+#   uavcan.si.unit.luminance.Scalar.1.0
+# nunavut-namespace-manifest-end

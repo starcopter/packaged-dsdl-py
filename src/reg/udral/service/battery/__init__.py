@@ -14,3 +14,15 @@ Parameters_0 = Parameters_0_3
 Status_0 = Status_0_2
 Technology_0 = Technology_0_1
 __0 = __0_1
+
+# The manifest records this package's namespace and types. Nunavut reads it when generating into this directory
+# again, to add to this file instead of replacing it. It's written last, so a file cut short has no complete manifest.
+# nunavut-namespace-manifest-begin
+#   namespace:reg.udral.service.battery
+#   naming-digest sha256:d7d9334397a3b4aa23b91988657a00e255d1b282cdf0fba018a0855892dd5b8a
+#   reg.udral.service.battery.Error.0.1
+#   reg.udral.service.battery.Parameters.0.3
+#   reg.udral.service.battery.Status.0.2
+#   reg.udral.service.battery.Technology.0.1
+#   reg.udral.service.battery._.0.1
+# nunavut-namespace-manifest-end

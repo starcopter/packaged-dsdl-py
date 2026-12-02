@@ -6,3 +6,11 @@ from reg.udral.physics.acoustics.Note_0_1 import Note_0_1 as Note_0_1
 
 # Convenience aliases of the newest minor versions known at the time of code generation.
 Note_0 = Note_0_1
+
+# The manifest records this package's namespace and types. Nunavut reads it when generating into this directory
+# again, to add to this file instead of replacing it. It's written last, so a file cut short has no complete manifest.
+# nunavut-namespace-manifest-begin
+#   namespace:reg.udral.physics.acoustics
+#   naming-digest sha256:7ffe8c4b87463a7717cd61ddc360ba1c0472b6fe48dbbaa70013b76dc619e9d7
+#   reg.udral.physics.acoustics.Note.0.1
+# nunavut-namespace-manifest-end

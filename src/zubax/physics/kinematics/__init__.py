@@ -18,3 +18,17 @@ DoF3rdTs_1 = DoF3rdTs_1_0
 DoF3rdVarTs_1 = DoF3rdVarTs_1_0
 Velocity1VarTs_1 = Velocity1VarTs_1_0
 Velocity3Var_1 = Velocity3Var_1_0
+
+# The manifest records this package's namespace and types. Nunavut reads it when generating into this directory
+# again, to add to this file instead of replacing it. It's written last, so a file cut short has no complete manifest.
+# nunavut-namespace-manifest-begin
+#   namespace:zubax.physics.kinematics
+#   naming-digest sha256:c0379a2718e7a0e6fb57628d25044b9c402ba4e219002a9725ae5a394c309537
+#   zubax.physics.kinematics.DoF2nd.1.0
+#   zubax.physics.kinematics.DoF2ndTs.1.0
+#   zubax.physics.kinematics.DoF3rd.1.0
+#   zubax.physics.kinematics.DoF3rdTs.1.0
+#   zubax.physics.kinematics.DoF3rdVarTs.1.0
+#   zubax.physics.kinematics.Velocity1VarTs.1.0
+#   zubax.physics.kinematics.Velocity3Var.1.0
+# nunavut-namespace-manifest-end

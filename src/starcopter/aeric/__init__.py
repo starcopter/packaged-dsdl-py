@@ -8,3 +8,12 @@ from starcopter.aeric.NavlightSetpoints_0_1 import NavlightSetpoints_0_1 as Navl
 # Convenience aliases of the newest minor versions known at the time of code generation.
 Navlight_0 = Navlight_0_1
 NavlightSetpoints_0 = NavlightSetpoints_0_1
+
+# The manifest records this package's namespace and types. Nunavut reads it when generating into this directory
+# again, to add to this file instead of replacing it. It's written last, so a file cut short has no complete manifest.
+# nunavut-namespace-manifest-begin
+#   namespace:starcopter.aeric
+#   naming-digest sha256:474c23bf92b7f74050b4ebf825f642cac7ea9bdd1f86c77476f3c18e8c714d5c
+#   starcopter.aeric.Navlight.0.1
+#   starcopter.aeric.NavlightSetpoints.0.1
+# nunavut-namespace-manifest-end

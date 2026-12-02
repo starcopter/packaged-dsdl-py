@@ -6,3 +6,11 @@ from uavcan.si.unit.electric_charge.Scalar_1_0 import Scalar_1_0 as Scalar_1_0
 
 # Convenience aliases of the newest minor versions known at the time of code generation.
 Scalar_1 = Scalar_1_0
+
+# The manifest records this package's namespace and types. Nunavut reads it when generating into this directory
+# again, to add to this file instead of replacing it. It's written last, so a file cut short has no complete manifest.
+# nunavut-namespace-manifest-begin
+#   namespace:uavcan.si.unit.electric_charge
+#   naming-digest sha256:79cbe29c068a31c52d87c08b290d4576c19bcefa647d5ecde4b3ac4c1490b3c2
+#   uavcan.si.unit.electric_charge.Scalar.1.0
+# nunavut-namespace-manifest-end

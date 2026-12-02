@@ -12,3 +12,14 @@ CompactFeedback_1 = CompactFeedback_1_0
 DQ_1 = DQ_1_0
 ServoCommand_1 = ServoCommand_1_0
 Temperatures_1 = Temperatures_1_0
+
+# The manifest records this package's namespace and types. Nunavut reads it when generating into this directory
+# again, to add to this file instead of replacing it. It's written last, so a file cut short has no complete manifest.
+# nunavut-namespace-manifest-begin
+#   namespace:zubax.telega
+#   naming-digest sha256:891492bc14572ff45ca8e47dc5ddbcdee2929ab62beba21a8d246152bac17647
+#   zubax.telega.CompactFeedback.1.0
+#   zubax.telega.DQ.1.0
+#   zubax.telega.ServoCommand.1.0
+#   zubax.telega.Temperatures.1.0
+# nunavut-namespace-manifest-end

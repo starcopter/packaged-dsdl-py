@@ -10,3 +10,13 @@ from starcopter.temp.TimeSyncReception_0_1 import TimeSyncReception_0_1 as TimeS
 PWM16_0 = PWM16_0_1
 PWMInput_0 = PWMInput_0_1
 TimeSyncReception_0 = TimeSyncReception_0_1
+
+# The manifest records this package's namespace and types. Nunavut reads it when generating into this directory
+# again, to add to this file instead of replacing it. It's written last, so a file cut short has no complete manifest.
+# nunavut-namespace-manifest-begin
+#   namespace:starcopter.temp
+#   naming-digest sha256:ce64545d544f7efa61c97f34f5ef761b5dbbbab0bcc02d0a1f52e84a6039b1ae
+#   starcopter.temp.PWM16.0.1
+#   starcopter.temp.PWMInput.0.1
+#   starcopter.temp.TimeSyncReception.0.1
+# nunavut-namespace-manifest-end

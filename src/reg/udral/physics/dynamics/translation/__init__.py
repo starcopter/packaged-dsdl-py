@@ -8,3 +8,12 @@ from reg.udral.physics.dynamics.translation.LinearTs_0_1 import LinearTs_0_1 as 
 # Convenience aliases of the newest minor versions known at the time of code generation.
 Linear_0 = Linear_0_1
 LinearTs_0 = LinearTs_0_1
+
+# The manifest records this package's namespace and types. Nunavut reads it when generating into this directory
+# again, to add to this file instead of replacing it. It's written last, so a file cut short has no complete manifest.
+# nunavut-namespace-manifest-begin
+#   namespace:reg.udral.physics.dynamics.translation
+#   naming-digest sha256:0ed29ad66d74ff87e36c3d88b7862f97facd5483c0d04401155ae74fb79b9703
+#   reg.udral.physics.dynamics.translation.Linear.0.1
+#   reg.udral.physics.dynamics.translation.LinearTs.0.1
+# nunavut-namespace-manifest-end

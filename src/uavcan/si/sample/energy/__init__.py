@@ -6,3 +6,11 @@ from uavcan.si.sample.energy.Scalar_1_0 import Scalar_1_0 as Scalar_1_0
 
 # Convenience aliases of the newest minor versions known at the time of code generation.
 Scalar_1 = Scalar_1_0
+
+# The manifest records this package's namespace and types. Nunavut reads it when generating into this directory
+# again, to add to this file instead of replacing it. It's written last, so a file cut short has no complete manifest.
+# nunavut-namespace-manifest-begin
+#   namespace:uavcan.si.sample.energy
+#   naming-digest sha256:04f9ef7b5d3cd29a24fcd7191e1de5b4137559430986f4276af561c250fbce8d
+#   uavcan.si.sample.energy.Scalar.1.0
+# nunavut-namespace-manifest-end

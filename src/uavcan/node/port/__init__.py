@@ -3,14 +3,14 @@
 # Namespace:     uavcan.node.port
 
 from uavcan.node.port.ID_1_0 import ID_1_0 as ID_1_0
-from uavcan.node.port.List_1_0 import List_1_0 as List_1_0
 from uavcan.node.port.List_0_1 import List_0_1 as List_0_1
+from uavcan.node.port.List_1_0 import List_1_0 as List_1_0
 from uavcan.node.port.ServiceID_1_0 import ServiceID_1_0 as ServiceID_1_0
-from uavcan.node.port.ServiceIDList_1_0 import ServiceIDList_1_0 as ServiceIDList_1_0
 from uavcan.node.port.ServiceIDList_0_1 import ServiceIDList_0_1 as ServiceIDList_0_1
+from uavcan.node.port.ServiceIDList_1_0 import ServiceIDList_1_0 as ServiceIDList_1_0
 from uavcan.node.port.SubjectID_1_0 import SubjectID_1_0 as SubjectID_1_0
-from uavcan.node.port.SubjectIDList_1_0 import SubjectIDList_1_0 as SubjectIDList_1_0
 from uavcan.node.port.SubjectIDList_0_1 import SubjectIDList_0_1 as SubjectIDList_0_1
+from uavcan.node.port.SubjectIDList_1_0 import SubjectIDList_1_0 as SubjectIDList_1_0
 
 # Convenience aliases of the newest minor versions known at the time of code generation.
 ID_1 = ID_1_0
@@ -22,3 +22,19 @@ ServiceIDList_1 = ServiceIDList_1_0
 SubjectID_1 = SubjectID_1_0
 SubjectIDList_0 = SubjectIDList_0_1
 SubjectIDList_1 = SubjectIDList_1_0
+
+# The manifest records this package's namespace and types. Nunavut reads it when generating into this directory
+# again, to add to this file instead of replacing it. It's written last, so a file cut short has no complete manifest.
+# nunavut-namespace-manifest-begin
+#   namespace:uavcan.node.port
+#   naming-digest sha256:9405d4c07f88a75d486230b0f452ec13c3f82ce6b5193aac5b4073e341207c80
+#   uavcan.node.port.ID.1.0
+#   uavcan.node.port.List.0.1
+#   uavcan.node.port.List.1.0
+#   uavcan.node.port.ServiceID.1.0
+#   uavcan.node.port.ServiceIDList.0.1
+#   uavcan.node.port.ServiceIDList.1.0
+#   uavcan.node.port.SubjectID.1.0
+#   uavcan.node.port.SubjectIDList.0.1
+#   uavcan.node.port.SubjectIDList.1.0
+# nunavut-namespace-manifest-end

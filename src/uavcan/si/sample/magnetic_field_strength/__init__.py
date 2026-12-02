@@ -2,11 +2,22 @@
 #
 # Namespace:     uavcan.si.sample.magnetic_field_strength
 
-from uavcan.si.sample.magnetic_field_strength.Scalar_1_1 import Scalar_1_1 as Scalar_1_1
 from uavcan.si.sample.magnetic_field_strength.Scalar_1_0 import Scalar_1_0 as Scalar_1_0
-from uavcan.si.sample.magnetic_field_strength.Vector3_1_1 import Vector3_1_1 as Vector3_1_1
+from uavcan.si.sample.magnetic_field_strength.Scalar_1_1 import Scalar_1_1 as Scalar_1_1
 from uavcan.si.sample.magnetic_field_strength.Vector3_1_0 import Vector3_1_0 as Vector3_1_0
+from uavcan.si.sample.magnetic_field_strength.Vector3_1_1 import Vector3_1_1 as Vector3_1_1
 
 # Convenience aliases of the newest minor versions known at the time of code generation.
 Scalar_1 = Scalar_1_1
 Vector3_1 = Vector3_1_1
+
+# The manifest records this package's namespace and types. Nunavut reads it when generating into this directory
+# again, to add to this file instead of replacing it. It's written last, so a file cut short has no complete manifest.
+# nunavut-namespace-manifest-begin
+#   namespace:uavcan.si.sample.magnetic_field_strength
+#   naming-digest sha256:714d2bca40fa8ffcfea44ce68e91023a41ebb900939537fe816ea87cb927800b
+#   uavcan.si.sample.magnetic_field_strength.Scalar.1.0
+#   uavcan.si.sample.magnetic_field_strength.Scalar.1.1
+#   uavcan.si.sample.magnetic_field_strength.Vector3.1.0
+#   uavcan.si.sample.magnetic_field_strength.Vector3.1.1
+# nunavut-namespace-manifest-end

@@ -10,3 +10,13 @@ from zubax.service.actuator.Status_1_0 import Status_1_0 as Status_1_0
 FaultFlags_1 = FaultFlags_1_0
 Feedback_1 = Feedback_1_0
 Status_1 = Status_1_0
+
+# The manifest records this package's namespace and types. Nunavut reads it when generating into this directory
+# again, to add to this file instead of replacing it. It's written last, so a file cut short has no complete manifest.
+# nunavut-namespace-manifest-begin
+#   namespace:zubax.service.actuator
+#   naming-digest sha256:2fb915b3ca4f609d9420fda87793fed1e4845d03d7b36ba97715c0c7081120a3
+#   zubax.service.actuator.FaultFlags.1.0
+#   zubax.service.actuator.Feedback.1.0
+#   zubax.service.actuator.Status.1.0
+# nunavut-namespace-manifest-end

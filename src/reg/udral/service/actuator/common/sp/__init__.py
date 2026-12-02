@@ -20,3 +20,18 @@ Vector4_0 = Vector4_0_1
 Vector6_0 = Vector6_0_1
 Vector8_0 = Vector8_0_1
 __0 = __0_1
+
+# The manifest records this package's namespace and types. Nunavut reads it when generating into this directory
+# again, to add to this file instead of replacing it. It's written last, so a file cut short has no complete manifest.
+# nunavut-namespace-manifest-begin
+#   namespace:reg.udral.service.actuator.common.sp
+#   naming-digest sha256:d115e32b06e6df62ac269aedf96a9c2c200cad2ce712ebde6c02ba692301994d
+#   reg.udral.service.actuator.common.sp.Scalar.0.1
+#   reg.udral.service.actuator.common.sp.Vector2.0.1
+#   reg.udral.service.actuator.common.sp.Vector3.0.1
+#   reg.udral.service.actuator.common.sp.Vector31.0.1
+#   reg.udral.service.actuator.common.sp.Vector4.0.1
+#   reg.udral.service.actuator.common.sp.Vector6.0.1
+#   reg.udral.service.actuator.common.sp.Vector8.0.1
+#   reg.udral.service.actuator.common.sp._.0.1
+# nunavut-namespace-manifest-end

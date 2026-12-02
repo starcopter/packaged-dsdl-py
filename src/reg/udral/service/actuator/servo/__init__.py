@@ -6,3 +6,11 @@ from reg.udral.service.actuator.servo.__0_1 import __0_1 as __0_1
 
 # Convenience aliases of the newest minor versions known at the time of code generation.
 __0 = __0_1
+
+# The manifest records this package's namespace and types. Nunavut reads it when generating into this directory
+# again, to add to this file instead of replacing it. It's written last, so a file cut short has no complete manifest.
+# nunavut-namespace-manifest-begin
+#   namespace:reg.udral.service.actuator.servo
+#   naming-digest sha256:68d9517b3e8d3d66f545c6434965121455f8e9631a066edca2f0c02b76140fba
+#   reg.udral.service.actuator.servo._.0.1
+# nunavut-namespace-manifest-end

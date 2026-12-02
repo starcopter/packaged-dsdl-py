@@ -8,3 +8,12 @@ from zubax.low_level_io.Data_1_0 import Data_1_0 as Data_1_0
 # Convenience aliases of the newest minor versions known at the time of code generation.
 Access_1 = Access_1_0
 Data_1 = Data_1_0
+
+# The manifest records this package's namespace and types. Nunavut reads it when generating into this directory
+# again, to add to this file instead of replacing it. It's written last, so a file cut short has no complete manifest.
+# nunavut-namespace-manifest-begin
+#   namespace:zubax.low_level_io
+#   naming-digest sha256:959513fdb248c61bc8cb07577cec42e498931b5c4a50304df87d1971bae5228a
+#   zubax.low_level_io.Access.1.0
+#   zubax.low_level_io.Data.1.0
+# nunavut-namespace-manifest-end

@@ -32,3 +32,24 @@ StateVarTs_0 = StateVarTs_0_1
 Twist_0 = Twist_0_1
 TwistVar_0 = TwistVar_0_1
 TwistVarTs_0 = TwistVarTs_0_1
+
+# The manifest records this package's namespace and types. Nunavut reads it when generating into this directory
+# again, to add to this file instead of replacing it. It's written last, so a file cut short has no complete manifest.
+# nunavut-namespace-manifest-begin
+#   namespace:zubax.physics.kinematics.cartesian
+#   naming-digest sha256:0b15555fc54b6c8d1abd6bf978e0e3b9dacd65f88a5a9894bd8384ffee857459
+#   zubax.physics.kinematics.cartesian.Point.0.1
+#   zubax.physics.kinematics.cartesian.PointState.0.1
+#   zubax.physics.kinematics.cartesian.PointStateVar.0.1
+#   zubax.physics.kinematics.cartesian.PointStateVarTs.0.1
+#   zubax.physics.kinematics.cartesian.PointVar.0.1
+#   zubax.physics.kinematics.cartesian.Pose.0.1
+#   zubax.physics.kinematics.cartesian.PoseVar.0.1
+#   zubax.physics.kinematics.cartesian.PoseVarTs.0.1
+#   zubax.physics.kinematics.cartesian.State.0.1
+#   zubax.physics.kinematics.cartesian.StateVar.0.1
+#   zubax.physics.kinematics.cartesian.StateVarTs.0.1
+#   zubax.physics.kinematics.cartesian.Twist.0.1
+#   zubax.physics.kinematics.cartesian.TwistVar.0.1
+#   zubax.physics.kinematics.cartesian.TwistVarTs.0.1
+# nunavut-namespace-manifest-end

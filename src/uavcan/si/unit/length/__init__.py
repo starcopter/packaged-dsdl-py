@@ -16,3 +16,16 @@ Scalar_1 = Scalar_1_0
 Vector3_1 = Vector3_1_0
 WideScalar_1 = WideScalar_1_0
 WideVector3_1 = WideVector3_1_0
+
+# The manifest records this package's namespace and types. Nunavut reads it when generating into this directory
+# again, to add to this file instead of replacing it. It's written last, so a file cut short has no complete manifest.
+# nunavut-namespace-manifest-begin
+#   namespace:uavcan.si.unit.length
+#   naming-digest sha256:164de22264f4a79e7f71f7c350872be079c4fe11edae3d4cfd4268a80fc09075
+#   uavcan.si.unit.length.NarrowScalar.1.0
+#   uavcan.si.unit.length.NarrowVector3.1.0
+#   uavcan.si.unit.length.Scalar.1.0
+#   uavcan.si.unit.length.Vector3.1.0
+#   uavcan.si.unit.length.WideScalar.1.0
+#   uavcan.si.unit.length.WideVector3.1.0
+# nunavut-namespace-manifest-end

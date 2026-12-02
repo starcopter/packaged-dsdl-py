@@ -6,3 +6,11 @@ from reg.udral.service.sensor.Status_0_1 import Status_0_1 as Status_0_1
 
 # Convenience aliases of the newest minor versions known at the time of code generation.
 Status_0 = Status_0_1
+
+# The manifest records this package's namespace and types. Nunavut reads it when generating into this directory
+# again, to add to this file instead of replacing it. It's written last, so a file cut short has no complete manifest.
+# nunavut-namespace-manifest-begin
+#   namespace:reg.udral.service.sensor
+#   naming-digest sha256:edc9bd2b3839088fd8e2cdaf2022b12486377fc34a0dc0ff7bf8ac616cbaf35a
+#   reg.udral.service.sensor.Status.0.1
+# nunavut-namespace-manifest-end

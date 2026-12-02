@@ -32,3 +32,24 @@ StateVarTs_0 = StateVarTs_0_1
 Twist_0 = Twist_0_1
 TwistVar_0 = TwistVar_0_1
 TwistVarTs_0 = TwistVarTs_0_1
+
+# The manifest records this package's namespace and types. Nunavut reads it when generating into this directory
+# again, to add to this file instead of replacing it. It's written last, so a file cut short has no complete manifest.
+# nunavut-namespace-manifest-begin
+#   namespace:reg.udral.physics.kinematics.cartesian
+#   naming-digest sha256:35dc8b04d1a5cb0e8464d0a992abbb7ee29e58c700f6f2ee786911eefb1abe9f
+#   reg.udral.physics.kinematics.cartesian.Point.0.1
+#   reg.udral.physics.kinematics.cartesian.PointState.0.1
+#   reg.udral.physics.kinematics.cartesian.PointStateVar.0.1
+#   reg.udral.physics.kinematics.cartesian.PointStateVarTs.0.1
+#   reg.udral.physics.kinematics.cartesian.PointVar.0.1
+#   reg.udral.physics.kinematics.cartesian.Pose.0.1
+#   reg.udral.physics.kinematics.cartesian.PoseVar.0.1
+#   reg.udral.physics.kinematics.cartesian.PoseVarTs.0.1
+#   reg.udral.physics.kinematics.cartesian.State.0.1
+#   reg.udral.physics.kinematics.cartesian.StateVar.0.1
+#   reg.udral.physics.kinematics.cartesian.StateVarTs.0.1
+#   reg.udral.physics.kinematics.cartesian.Twist.0.1
+#   reg.udral.physics.kinematics.cartesian.TwistVar.0.1
+#   reg.udral.physics.kinematics.cartesian.TwistVarTs.0.1
+# nunavut-namespace-manifest-end

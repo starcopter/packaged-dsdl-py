@@ -24,3 +24,20 @@ PoseVar_0 = PoseVar_0_1
 State_0 = State_0_1
 StateVar_0 = StateVar_0_1
 StateVarTs_0 = StateVarTs_0_1
+
+# The manifest records this package's namespace and types. Nunavut reads it when generating into this directory
+# again, to add to this file instead of replacing it. It's written last, so a file cut short has no complete manifest.
+# nunavut-namespace-manifest-begin
+#   namespace:zubax.physics.kinematics.geodetic
+#   naming-digest sha256:fba8a7cb00a6f678547c3693a4686021ace9e162549cf87f3bfa0920bb63fecb
+#   zubax.physics.kinematics.geodetic.Point.0.1
+#   zubax.physics.kinematics.geodetic.PointState.0.1
+#   zubax.physics.kinematics.geodetic.PointStateVar.0.1
+#   zubax.physics.kinematics.geodetic.PointStateVarTs.0.1
+#   zubax.physics.kinematics.geodetic.PointVar.0.1
+#   zubax.physics.kinematics.geodetic.Pose.0.1
+#   zubax.physics.kinematics.geodetic.PoseVar.0.1
+#   zubax.physics.kinematics.geodetic.State.0.1
+#   zubax.physics.kinematics.geodetic.StateVar.0.1
+#   zubax.physics.kinematics.geodetic.StateVarTs.0.1
+# nunavut-namespace-manifest-end

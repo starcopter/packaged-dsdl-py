@@ -24,3 +24,20 @@ PoseVar_0 = PoseVar_0_1
 State_0 = State_0_1
 StateVar_0 = StateVar_0_1
 StateVarTs_0 = StateVarTs_0_1
+
+# The manifest records this package's namespace and types. Nunavut reads it when generating into this directory
+# again, to add to this file instead of replacing it. It's written last, so a file cut short has no complete manifest.
+# nunavut-namespace-manifest-begin
+#   namespace:reg.udral.physics.kinematics.geodetic
+#   naming-digest sha256:e69189d31586e4659f8519b26acfa5aa683e9c8c2b3c678c81558d2637df811e
+#   reg.udral.physics.kinematics.geodetic.Point.0.1
+#   reg.udral.physics.kinematics.geodetic.PointState.0.1
+#   reg.udral.physics.kinematics.geodetic.PointStateVar.0.1
+#   reg.udral.physics.kinematics.geodetic.PointStateVarTs.0.1
+#   reg.udral.physics.kinematics.geodetic.PointVar.0.1
+#   reg.udral.physics.kinematics.geodetic.Pose.0.1
+#   reg.udral.physics.kinematics.geodetic.PoseVar.0.1
+#   reg.udral.physics.kinematics.geodetic.State.0.1
+#   reg.udral.physics.kinematics.geodetic.StateVar.0.1
+#   reg.udral.physics.kinematics.geodetic.StateVarTs.0.1
+# nunavut-namespace-manifest-end

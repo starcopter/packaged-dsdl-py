@@ -6,3 +6,11 @@ from uavcan.si.unit.volumetric_flow_rate.Scalar_1_0 import Scalar_1_0 as Scalar_
 
 # Convenience aliases of the newest minor versions known at the time of code generation.
 Scalar_1 = Scalar_1_0
+
+# The manifest records this package's namespace and types. Nunavut reads it when generating into this directory
+# again, to add to this file instead of replacing it. It's written last, so a file cut short has no complete manifest.
+# nunavut-namespace-manifest-begin
+#   namespace:uavcan.si.unit.volumetric_flow_rate
+#   naming-digest sha256:d4a6dc05cc2516924b2df20891efa2bc997ba21bf1cd575a25fe866cce00edc1
+#   uavcan.si.unit.volumetric_flow_rate.Scalar.1.0
+# nunavut-namespace-manifest-end

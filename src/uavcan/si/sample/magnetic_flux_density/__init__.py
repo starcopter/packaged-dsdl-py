@@ -8,3 +8,12 @@ from uavcan.si.sample.magnetic_flux_density.Vector3_1_0 import Vector3_1_0 as Ve
 # Convenience aliases of the newest minor versions known at the time of code generation.
 Scalar_1 = Scalar_1_0
 Vector3_1 = Vector3_1_0
+
+# The manifest records this package's namespace and types. Nunavut reads it when generating into this directory
+# again, to add to this file instead of replacing it. It's written last, so a file cut short has no complete manifest.
+# nunavut-namespace-manifest-begin
+#   namespace:uavcan.si.sample.magnetic_flux_density
+#   naming-digest sha256:52d15b33be656ddad912624f6b3cc4382871580f66ab9eb63095802a42ee8e6f
+#   uavcan.si.sample.magnetic_flux_density.Scalar.1.0
+#   uavcan.si.sample.magnetic_flux_density.Vector3.1.0
+# nunavut-namespace-manifest-end

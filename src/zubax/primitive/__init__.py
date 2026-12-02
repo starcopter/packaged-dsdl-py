@@ -8,3 +8,12 @@ from zubax.primitive.String256_1_0 import String256_1_0 as String256_1_0
 # Convenience aliases of the newest minor versions known at the time of code generation.
 String1K_1 = String1K_1_0
 String256_1 = String256_1_0
+
+# The manifest records this package's namespace and types. Nunavut reads it when generating into this directory
+# again, to add to this file instead of replacing it. It's written last, so a file cut short has no complete manifest.
+# nunavut-namespace-manifest-begin
+#   namespace:zubax.primitive
+#   naming-digest sha256:9207eedd1461eab84d20062e1f9060fe68d290e83506238db24c370bb484ce93
+#   zubax.primitive.String1K.1.0
+#   zubax.primitive.String256.1.0
+# nunavut-namespace-manifest-end

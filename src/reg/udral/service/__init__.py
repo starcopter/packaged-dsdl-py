@@ -3,3 +3,10 @@
 # Namespace:     reg.udral.service
 
 # There are no data types in this namespace. There may be data types in nested namespaces.
+
+# The manifest records this package's namespace and types. Nunavut reads it when generating into this directory
+# again, to add to this file instead of replacing it. It's written last, so a file cut short has no complete manifest.
+# nunavut-namespace-manifest-begin
+#   namespace:reg.udral.service
+#   naming-digest sha256:4497947ed0426140f9da0cb1e1d4bc9ee30e371dc89be3619c0e00bc95ad9935
+# nunavut-namespace-manifest-end

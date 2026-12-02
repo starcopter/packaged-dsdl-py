@@ -8,3 +8,12 @@ from reg.udral.physics.kinematics.rotation.PlanarTs_0_1 import PlanarTs_0_1 as P
 # Convenience aliases of the newest minor versions known at the time of code generation.
 Planar_0 = Planar_0_1
 PlanarTs_0 = PlanarTs_0_1
+
+# The manifest records this package's namespace and types. Nunavut reads it when generating into this directory
+# again, to add to this file instead of replacing it. It's written last, so a file cut short has no complete manifest.
+# nunavut-namespace-manifest-begin
+#   namespace:reg.udral.physics.kinematics.rotation
+#   naming-digest sha256:f545a9a26351006e967ca0df2783994a96ae468149dace8282571ce4cf8fcef2
+#   reg.udral.physics.kinematics.rotation.Planar.0.1
+#   reg.udral.physics.kinematics.rotation.PlanarTs.0.1
+# nunavut-namespace-manifest-end

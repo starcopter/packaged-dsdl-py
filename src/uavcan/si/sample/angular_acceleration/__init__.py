@@ -8,3 +8,12 @@ from uavcan.si.sample.angular_acceleration.Vector3_1_0 import Vector3_1_0 as Vec
 # Convenience aliases of the newest minor versions known at the time of code generation.
 Scalar_1 = Scalar_1_0
 Vector3_1 = Vector3_1_0
+
+# The manifest records this package's namespace and types. Nunavut reads it when generating into this directory
+# again, to add to this file instead of replacing it. It's written last, so a file cut short has no complete manifest.
+# nunavut-namespace-manifest-begin
+#   namespace:uavcan.si.sample.angular_acceleration
+#   naming-digest sha256:1d7f6ce7bb9b5e89f70bc6b1dadcdc0e52a947c3cb1ec00c1cf8da7e91491440
+#   uavcan.si.sample.angular_acceleration.Scalar.1.0
+#   uavcan.si.sample.angular_acceleration.Vector3.1.0
+# nunavut-namespace-manifest-end

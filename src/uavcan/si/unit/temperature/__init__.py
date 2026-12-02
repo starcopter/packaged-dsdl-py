@@ -6,3 +6,11 @@ from uavcan.si.unit.temperature.Scalar_1_0 import Scalar_1_0 as Scalar_1_0
 
 # Convenience aliases of the newest minor versions known at the time of code generation.
 Scalar_1 = Scalar_1_0
+
+# The manifest records this package's namespace and types. Nunavut reads it when generating into this directory
+# again, to add to this file instead of replacing it. It's written last, so a file cut short has no complete manifest.
+# nunavut-namespace-manifest-begin
+#   namespace:uavcan.si.unit.temperature
+#   naming-digest sha256:fda6760dfb03e9e9d4fd78f8726a87b67149fd77d4c50eb00d1940d2db297898
+#   uavcan.si.unit.temperature.Scalar.1.0
+# nunavut-namespace-manifest-end

@@ -10,3 +10,13 @@ from zubax.primitive.natural9.Vector6_1_0 import Vector6_1_0 as Vector6_1_0
 Scalar_1 = Scalar_1_0
 Vector56_1 = Vector56_1_0
 Vector6_1 = Vector6_1_0
+
+# The manifest records this package's namespace and types. Nunavut reads it when generating into this directory
+# again, to add to this file instead of replacing it. It's written last, so a file cut short has no complete manifest.
+# nunavut-namespace-manifest-begin
+#   namespace:zubax.primitive.natural9
+#   naming-digest sha256:7609e8fdaaef2a9f43ca67c3e25cf616776bc08e4a6039e64bc5b391b6aa28c0
+#   zubax.primitive.natural9.Scalar.1.0
+#   zubax.primitive.natural9.Vector56.1.0
+#   zubax.primitive.natural9.Vector6.1.0
+# nunavut-namespace-manifest-end
