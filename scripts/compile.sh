@@ -1,4 +1,5 @@
 #!/bin/bash
+set -euo pipefail
 
 # Compile the DSDL files
 nnvg -v --outdir src/ --target-language py                                                dsdl/uavcan
