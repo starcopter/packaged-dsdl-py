@@ -7,6 +7,7 @@ on:
     paths:
       - submodules/*
       - scripts/compile.sh
+      - scripts/restore-constant.diff
       - pyproject.toml
       - .github/workflows/build.yaml
   pull_request:
@@ -15,11 +16,16 @@ on:
       - main
     paths:
       - submodules/*
+      - scripts/compile.sh
+      - scripts/restore-constant.diff
       - pyproject.toml
       - .github/workflows/build.yaml
 
 jobs:
   build:
+    # pull_request path filters match the whole PR, so the src commit this job
+    # pushes would otherwise start the job again.
+    if: github.actor != 'github-actions[bot]'
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -59,6 +65,10 @@ jobs:
       - name: Commit and push changes
         run: |
           git add src
+          if git diff --cached --quiet; then
+            echo "Compiled DSDL matches src; nothing to commit"
+            exit 0
+          fi
           git commit -m "📦️ Update compiled DSDL
 
           Triggered in response to changes in ${{ github.event.after }}.
