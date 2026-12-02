@@ -15,11 +15,16 @@ find src -name '*.py' -exec sed -i '/^# Generated at:/d' {} +
 # the pure classes so one build loads on every platform.
 patched=0
 while IFS= read -r -d '' file; do
+  # nnvg leaves removed types in place, and those copies are already patched.
+  if ! grep -q -F 'return pickle.loads(gzip.decompress(base64.b85decode(encoded_string)))' "$file"; then
+    continue
+  fi
+  chmod u+w "$file"
   patch --forward --batch --no-backup-if-mismatch "$file" scripts/restore-constant.diff
   patched=$((patched + 1))
 done < <(grep -lZ -F 'def _restore_constant_' -r src --include='*.py')
 if ((patched == 0)); then
-  echo "nnvg produced no _restore_constant_ helpers" >&2
+  echo "nnvg produced no unpatched _restore_constant_ helpers" >&2
   exit 1
 fi
 
