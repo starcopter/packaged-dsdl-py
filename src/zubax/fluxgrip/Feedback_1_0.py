@@ -3,7 +3,6 @@
 # Source file:
 # /home/runner/work/packaged-dsdl-py/packaged-dsdl-py/submodules/zubax_dsdl/zubax/fluxgrip/Feedback.1.0.dsdl
 #
-# Generated at:  2025-09-12 07:48:17.218112 UTC
 # Is deprecated: no
 # Fixed port ID: None
 # Full name:     zubax.fluxgrip.Feedback
@@ -24,8 +23,16 @@ if _NSAPIV_[0] != 1:
     )
 
 def _restore_constant_(encoded_string: str) -> object:
-    import pickle, gzip, base64
-    return pickle.loads(gzip.decompress(base64.b85decode(encoded_string)))
+    import pickle, gzip, base64, pathlib, io
+    class _PathNeutralUnpickler(pickle.Unpickler):
+        def find_class(self, module, name):
+            if module == "pathlib" and name == "PosixPath":
+                return pathlib.PurePosixPath
+            if module == "pathlib" and name == "WindowsPath":
+                return pathlib.PureWindowsPath
+            return super().find_class(module, name)
+    data = gzip.decompress(base64.b85decode(encoded_string))
+    return _PathNeutralUnpickler(io.BytesIO(data)).load()
 
 # noinspection PyUnresolvedReferences, PyPep8, PyPep8Naming, SpellCheckingInspection, DuplicatedCode
 class Feedback_1_0:
@@ -48,7 +55,7 @@ class Feedback_1_0:
         """
         zubax.fluxgrip.Feedback.1.0
         Raises ValueError if any of the primitive values are outside the permitted range, regardless of the cast mode.
-        :param magnetized:            saturated bool magnetized
+        :param magnetized:            bool magnetized
         :param remagnetization_state: saturated int3 remagnetization_state
         :param cycles_on_off:         saturated uint24[2] cycles_on_off
         """
@@ -80,7 +87,7 @@ class Feedback_1_0:
     @property
     def magnetized(self) -> bool:
         """
-        saturated bool magnetized
+        bool magnetized
         The setter raises ValueError if the supplied value exceeds the valid range or otherwise inapplicable.
         """
         return self._magnetized
@@ -187,22 +194,22 @@ class Feedback_1_0:
     # Eventually we should replace this with ad-hoc constants such that no blob is needed and the generated code
     # is not dependent on PyDSDL.
     _MODEL_: _pydsdl_.DelimitedType = _restore_constant_(
-        'ABzY8LD0i!0{^8}U2hvj6m?p+b)5zpLel^e45C!2XqJ|z(icPvMPL#_Q~FS;n$GS_JVVyI+nL$KE>xnGKm?6Mr3`<AcYY0jgGbKn'
-        'I*IK#<$+j{*E9EC-;Z<7^-s+|{%$v_Kle^C;D)CWH9{+vswXT?MMRUlSL8-n;oaP4B2_&+@_U0q_&tB+nSbh+-D#?_OlU6~Zf?Ws'
-        'GO?u=<0hwQ#(D^G@ktr8ezcjE{jOF;bVmptvt-M=7Tp%ws5}c{&fFh9@A=M5r}2w_=G`o1)@l`(Rv7;fF^@_3z{<N*ca%u^VHR!5'
-        'nPt?5)Q)p6bSP16!(#SUo~MFk<E6~fSXr8itZOB*L(qg7OM5vNUcTWL*Y^Vix9B$RR>Ku4Y5eT(diOdtmSvo2J{oAZjAh%kd#sxY'
-        'tDXq%U6b-W@$T_GT?(Q$iIsxX_e2?zlv<0-rUQa*XM&SFi`w^Kvdz+9ZwMo?FqU*nVNCGXVm~^w=<RqAm61Z{T@BmFBbN(xwQ>n1'
-        '&2K39@h>wgx<Ze2L%!WPDc_Or$xC$s7bd<W)QU;S%kKHgb+WQDQA8|M)+JmVmQ9vJIpH+l+`JOC$+e?iiepgi4~~sDHClG1s%ycW'
-        'TW6f(XdD}I$-Oxp5Zk%JFk1KVHd;C=Z<<hY1J%ioM_cCJItH0qvjG5bNA(5&x|;i^;b<IRb5x|FhpE&!MgJGR%goCruyim1cNSnQ'
-        'SfcE}cTNC7acaD~yr0e?-jJD{{OsMiTgujXZQ$eZ8{A2n7v7QMf|x-s&Qk@XF06`PJ{<fvh0x6AdQ>G6snBt`=3cui3Jhqv-3hvd'
-        '+~o%BUR^8Gl<C2w5n@#+_rLq)&e97Lqw*&0smyn-g$LFT4`%`=%ap;PGZQQuFAUf!`UT4>aak+l;EEZ}C4(dth61pFU4ZLffl67~'
-        'i-iUf$vAUB-x1K(XLSSuxy0-e!LNdErVvR`f^=||7=_acu3T&@Jnk?<ihM`tN$!HV8U)S~UBLj?3Ng6?kw8>tt04Q|6D&f4)mca('
-        'pj^0x5wWE4pjO|2miOhNjO4Nu@@5Gs<D$?aL1gZC-79o6Ad?okwiKXWbMw^XrA`DcQb7v_p>k)!TdHF3&aPuI^w-1b9tJn_Av8<o'
-        'LFP~Evf2o)xsz*%`*~n;i**HG2^d-_23}$mri`lzLC;;gS`0K?L$|9BAl?3+@NRy8Q$*LJYf)upgPJZ-$qX_JG8X6-TI+W)K>i@a'
-        'AfK<VlAuAQA)CVpqz92hGNI+rjKH#5F3oUvv6LXS>KvUd*>=LR=wL5ICSd?&1g=D=tZHq&B{Squucj#lv<_CCa2KmqQkzqq=eCMq'
-        '&>@gLTb8*j<YTF&!OO~0ZihPM7xJrGc2?#3koXlthGKSvMz|fdyKp<t!kDwE<P5SAxQQl)^hZ2@n-c9soygw*w|r3FKMdrY0gdq^'
-        'ps4EsV?j*XnURn1&tSyC)-i{Za1bUKHDS~|H2QPsJ8?Yf+dS}X!KiiAcjEZl+V}=eZ;TqZ%A?1%q{vx$PM(+Zq4Y)Y?IU?p$nGQq'
-        'rP`I>ugR^cbC)}^U(Nmp;934CpZ+(p<nv<@1UVFa0Kodye`eewm|y>v(^Lw^@m6n}+Xq{PV5_{_nF+sH<fUIx(^LqKj(D`g1RWkj'
-        ';KjQv>x!2N|7p5aOZO)e&}dZ(k487-BP1U>-DwR4y=r+q9fI4X6Gv}@bM!BveUd=x3IG5'
+        'ABzY8000000{^vE-)|d55Vjkqb@KySLel^e-9o7n(VSbJN?#BS6oE+^n$m|#)pqZ8;@#%FckJ$^b|fTP3Dk&{sMO_O;D6vh<B{1r'
+        'JF%UlJOGxgTkp=y&A0P?GybXZdwsT6e%z(J&kau_YCubt$~_jR5YZ&-=9!Teyqo_5QrX2Nzu(Wnzw#^3{EvRwou*PL&|cKs{Fc>4'
+        'Vhau9Ceu{0E{3?cSH!FrZKp-Aqh%i50pKx9cD!rSUC>5mDug-nV6cAW+x2$s7yrz=S<0-{GA=9_{|IBAknn+(chh$yr2H_88OoVu'
+        ')P~efa?f>uD0k6f_I8$~z|=UDSsF`AQ&1f%FgpyIFk@*q<KV?RZgF!MAh<<qc(xvn5J~N4f6u$Osj*CPruk@~{UR1KZl=pR3as1%'
+        '?p=fOEb;D#`?>%kw}}-%s&gU@NeZn&*|bmawiR%asc7atn(VSP*c-w~491d90mcM>4a4Zn;@yr1k&5Ix>u9u%JmzwtLMxUK()lfk'
+        'e*9}?p#ysCHpKhwDRD`BD6UihE=;^6V8u#^tM2*g4YImA0U`#eI)uX^Y_c5Sgxzd=dnKA7*N=Khj)j`}_{4a}MpG*#t_3%@$vDTY'
+        'ac+nu_wMn8*v%vsqxk?IqtFp~!vx4RL?=ESy)yUS3Cz@*^^pK~WDoeaW!*myTjTtir;tJyt5We4?|<QYWnNc-rGpB%vq;9ACDQhN'
+        '`xG)LPK|e0hv^*h4KuTozrCBgEp3(87XBQ(!A;RD_l}$t#PqvymP%ym!a8)bLE-P_pqb6|XqQNY#2XhI?yY-}V}XvhJ4JUecd><b'
+        'Z*CN6%5;Cy2xFBj_rLk&_R>oeBk~6AO6A+v!-Dm~;!MzFkur2>*Mnv4r9rhqFK4Q3E*nK0T(O4pNk2)!P$VqUF3|PQASG3FW6;P%'
+        'GOiqy?+9tDy($91c8Rr1fL}wsnH-YP3DW*GVkGXCbmg!saru-Pl4nmrPihyHt5Luz(IpM=SYk{rQAj9MX3HSM_XLZOV7V7k2rLJ;'
+        'Fw!h(+^@QCV9Q5hQAA={fVfp)E8~!BNH8+@`|b_89hgb;Ok0Yi-*D%t$qJnS9;85XhK<Ud36E69-ksgV!O+_byRW=^(h^x0TDl0c'
+        'p!GD<J1u154(kA44a`~1`$soS5tl^*(<&ze4F}b-H5?MH;gE=KMAxHW;LAq3Km{|HROnzqY2jA=KGyDohryqGxw%e4`zZ|B9z-Br'
+        '>~EMr<lVXQPO9;yFhVs`rps5O+=nm6<-v>scd@(!YBQ>{%$5-hVnUTFclSTWUxE~0iEpZQvo1CVf-jXZXktg?gQuf*7uGTr%BzkQ'
+        'WoQ>clX!yx{fOuDW1_vN68ZJtTRyDL9|cj?QNB3*^9m0t6$MG#b@3R#42?Ldbj)E29l!*m1{yUEjs6(;PHd0*HV%B7Xw*FFJF)#;'
+        'WqcENZ;l!_i=*3BD-p9|PMj0x1N24I*(c%_h|Z+)gxnWTHpGrlA}h<Rk+;GK`_CK{{r`(=*f61oRIz^juew{r-cbG9(^LTC_^9U5'
+        '+QHl*ICn0$>m`6IFA)8)WE~~LXe|iVVvMU7?=jVZ*NukLbf;?WpG}acS<V0~NliS)<U>u`%|XjAi&NE+;OWw-qo=_+`WtUt{$&gc'
+        '000'
     )
     assert isinstance(_MODEL_, _pydsdl_.DelimitedType)

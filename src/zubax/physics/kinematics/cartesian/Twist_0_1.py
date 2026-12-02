@@ -3,7 +3,6 @@
 # Source file:
 # /home/runner/work/packaged-dsdl-py/packaged-dsdl-py/submodules/zubax_dsdl/zubax/physics/kinematics/cartesian/Twist.0.1.dsdl
 #
-# Generated at:  2025-09-12 07:48:17.155474 UTC
 # Is deprecated: no
 # Fixed port ID: None
 # Full name:     zubax.physics.kinematics.cartesian.Twist
@@ -17,8 +16,6 @@ from nunavut_support import Serializer as _Serializer_, Deserializer as _Deseria
 import numpy as _np_
 from numpy.typing import NDArray as _NDArray_
 import pydsdl as _pydsdl_
-import uavcan.si.unit.angular_velocity
-import uavcan.si.unit.velocity
 
 if _NSAPIV_[0] != 1:
     raise RuntimeError(
@@ -26,8 +23,16 @@ if _NSAPIV_[0] != 1:
     )
 
 def _restore_constant_(encoded_string: str) -> object:
-    import pickle, gzip, base64
-    return pickle.loads(gzip.decompress(base64.b85decode(encoded_string)))
+    import pickle, gzip, base64, pathlib, io
+    class _PathNeutralUnpickler(pickle.Unpickler):
+        def find_class(self, module, name):
+            if module == "pathlib" and name == "PosixPath":
+                return pathlib.PurePosixPath
+            if module == "pathlib" and name == "WindowsPath":
+                return pathlib.PureWindowsPath
+            return super().find_class(module, name)
+    data = gzip.decompress(base64.b85decode(encoded_string))
+    return _PathNeutralUnpickler(io.BytesIO(data)).load()
 
 # noinspection PyUnresolvedReferences, PyPep8, PyPep8Naming, SpellCheckingInspection, DuplicatedCode
 class Twist_0_1:
@@ -44,73 +49,107 @@ class Twist_0_1:
     be fragile and prone to mismaintenance.
     """
     def __init__(self,
-                 linear:  None | uavcan.si.unit.velocity.Vector3_1_0 = None,
-                 angular: None | uavcan.si.unit.angular_velocity.Vector3_1_0 = None) -> None:
+                 linear:  None | _NDArray_[_np_.float32] | list[float] = None,
+                 angular: None | _NDArray_[_np_.float32] | list[float] = None) -> None:
         """
         zubax.physics.kinematics.cartesian.Twist.0.1
         Raises ValueError if any of the primitive values are outside the permitted range, regardless of the cast mode.
-        :param linear:  uavcan.si.unit.velocity.Vector3.1.0 linear
-        :param angular: uavcan.si.unit.angular_velocity.Vector3.1.0 angular
+        :param linear:  saturated float32[3] linear
+        :param angular: saturated float32[3] angular
         """
-        self._linear:  uavcan.si.unit.velocity.Vector3_1_0
-        self._angular: uavcan.si.unit.angular_velocity.Vector3_1_0
+        self._linear:  _NDArray_[_np_.float32]
+        self._angular: _NDArray_[_np_.float32]
 
         if linear is None:
-            self.linear = uavcan.si.unit.velocity.Vector3_1_0()
-        elif isinstance(linear, uavcan.si.unit.velocity.Vector3_1_0):
-            self.linear = linear
+            self.linear = _np_.zeros(3, _np_.float32)
         else:
-            raise ValueError(f'linear: expected uavcan.si.unit.velocity.Vector3_1_0 '
-                             f'got {type(linear).__name__}')
+            if isinstance(linear, _np_.ndarray) and linear.dtype == _np_.float32 and linear.ndim == 1 and linear.size == 3:  # type: ignore
+                # Fast binding if the source array has the same type and dimensionality. Beware of the shared reference.
+                self._linear = linear
+            else:
+                # Last resort, slow construction of a new array. New memory may be allocated.
+                linear = _np_.array(linear, _np_.float32).flatten()
+                if not linear.size == 3:  # Length cannot be checked before casting and flattening
+                    raise ValueError(f'linear: invalid array length: not {linear.size} == 3')
+                self._linear = linear
+            assert isinstance(self._linear, _np_.ndarray)
+            assert self._linear.dtype == _np_.float32  # type: ignore
+            assert self._linear.ndim == 1
+            assert len(self._linear) == 3
 
         if angular is None:
-            self.angular = uavcan.si.unit.angular_velocity.Vector3_1_0()
-        elif isinstance(angular, uavcan.si.unit.angular_velocity.Vector3_1_0):
-            self.angular = angular
+            self.angular = _np_.zeros(3, _np_.float32)
         else:
-            raise ValueError(f'angular: expected uavcan.si.unit.angular_velocity.Vector3_1_0 '
-                             f'got {type(angular).__name__}')
+            if isinstance(angular, _np_.ndarray) and angular.dtype == _np_.float32 and angular.ndim == 1 and angular.size == 3:  # type: ignore
+                # Fast binding if the source array has the same type and dimensionality. Beware of the shared reference.
+                self._angular = angular
+            else:
+                # Last resort, slow construction of a new array. New memory may be allocated.
+                angular = _np_.array(angular, _np_.float32).flatten()
+                if not angular.size == 3:  # Length cannot be checked before casting and flattening
+                    raise ValueError(f'angular: invalid array length: not {angular.size} == 3')
+                self._angular = angular
+            assert isinstance(self._angular, _np_.ndarray)
+            assert self._angular.dtype == _np_.float32  # type: ignore
+            assert self._angular.ndim == 1
+            assert len(self._angular) == 3
 
     @property
-    def linear(self) -> uavcan.si.unit.velocity.Vector3_1_0:
+    def linear(self) -> _NDArray_[_np_.float32]:
         """
-        uavcan.si.unit.velocity.Vector3.1.0 linear
+        saturated float32[3] linear
         The setter raises ValueError if the supplied value exceeds the valid range or otherwise inapplicable.
         """
         return self._linear
 
     @linear.setter
-    def linear(self, x: uavcan.si.unit.velocity.Vector3_1_0) -> None:
-        if isinstance(x, uavcan.si.unit.velocity.Vector3_1_0):
+    def linear(self, x: _NDArray_[_np_.float32] | list[float]) -> None:
+        if isinstance(x, _np_.ndarray) and x.dtype == _np_.float32 and x.ndim == 1 and x.size == 3:  # type: ignore
+            # Fast binding if the source array has the same type and dimensionality. Beware of the shared reference.
             self._linear = x
         else:
-            raise ValueError(f'linear: expected uavcan.si.unit.velocity.Vector3_1_0 got {type(x).__name__}')
+            # Last resort, slow construction of a new array. New memory may be allocated.
+            x = _np_.array(x, _np_.float32).flatten()
+            if not x.size == 3:  # Length cannot be checked before casting and flattening
+                raise ValueError(f'linear: invalid array length: not {x.size} == 3')
+            self._linear = x
+        assert isinstance(self._linear, _np_.ndarray)
+        assert self._linear.dtype == _np_.float32  # type: ignore
+        assert self._linear.ndim == 1
+        assert len(self._linear) == 3
 
     @property
-    def angular(self) -> uavcan.si.unit.angular_velocity.Vector3_1_0:
+    def angular(self) -> _NDArray_[_np_.float32]:
         """
-        uavcan.si.unit.angular_velocity.Vector3.1.0 angular
+        saturated float32[3] angular
         The setter raises ValueError if the supplied value exceeds the valid range or otherwise inapplicable.
         """
         return self._angular
 
     @angular.setter
-    def angular(self, x: uavcan.si.unit.angular_velocity.Vector3_1_0) -> None:
-        if isinstance(x, uavcan.si.unit.angular_velocity.Vector3_1_0):
+    def angular(self, x: _NDArray_[_np_.float32] | list[float]) -> None:
+        if isinstance(x, _np_.ndarray) and x.dtype == _np_.float32 and x.ndim == 1 and x.size == 3:  # type: ignore
+            # Fast binding if the source array has the same type and dimensionality. Beware of the shared reference.
             self._angular = x
         else:
-            raise ValueError(f'angular: expected uavcan.si.unit.angular_velocity.Vector3_1_0 got {type(x).__name__}')
+            # Last resort, slow construction of a new array. New memory may be allocated.
+            x = _np_.array(x, _np_.float32).flatten()
+            if not x.size == 3:  # Length cannot be checked before casting and flattening
+                raise ValueError(f'angular: invalid array length: not {x.size} == 3')
+            self._angular = x
+        assert isinstance(self._angular, _np_.ndarray)
+        assert self._angular.dtype == _np_.float32  # type: ignore
+        assert self._angular.ndim == 1
+        assert len(self._angular) == 3
 
     # noinspection PyProtectedMember
     def _serialize_(self, _ser_: _Serializer_) -> None:
         assert _ser_.current_bit_length % 8 == 0, 'Serializer is not aligned'
         _base_offset_ = _ser_.current_bit_length
-        _ser_.pad_to_alignment(8)
-        self.linear._serialize_(_ser_)
-        assert _ser_.current_bit_length % 8 == 0, 'Nested object alignment error'
-        _ser_.pad_to_alignment(8)
-        self.angular._serialize_(_ser_)
-        assert _ser_.current_bit_length % 8 == 0, 'Nested object alignment error'
+        assert len(self.linear) == 3, 'self.linear: saturated float32[3]'
+        _ser_.add_aligned_array_of_standard_bit_length_primitives(self.linear)
+        assert len(self.angular) == 3, 'self.angular: saturated float32[3]'
+        _ser_.add_aligned_array_of_standard_bit_length_primitives(self.angular)
         _ser_.pad_to_alignment(8)
         assert 192 <= (_ser_.current_bit_length - _base_offset_) <= 192, \
             'Bad serialization of zubax.physics.kinematics.cartesian.Twist.0.1'
@@ -121,13 +160,11 @@ class Twist_0_1:
         assert _des_.consumed_bit_length % 8 == 0, 'Deserializer is not aligned'
         _base_offset_ = _des_.consumed_bit_length
         # Temporary _f0_ holds the value of "linear"
-        _des_.pad_to_alignment(8)
-        _f0_ = uavcan.si.unit.velocity.Vector3_1_0._deserialize_(_des_)
-        assert _des_.consumed_bit_length % 8 == 0, 'Nested object alignment error'
+        _f0_ = _des_.fetch_aligned_array_of_standard_bit_length_primitives(_np_.float32, 3)
+        assert len(_f0_) == 3, 'saturated float32[3]'
         # Temporary _f1_ holds the value of "angular"
-        _des_.pad_to_alignment(8)
-        _f1_ = uavcan.si.unit.angular_velocity.Vector3_1_0._deserialize_(_des_)
-        assert _des_.consumed_bit_length % 8 == 0, 'Nested object alignment error'
+        _f1_ = _des_.fetch_aligned_array_of_standard_bit_length_primitives(_np_.float32, 3)
+        assert len(_f1_) == 3, 'saturated float32[3]'
         self = Twist_0_1(
             linear=_f0_,
             angular=_f1_)
@@ -139,8 +176,8 @@ class Twist_0_1:
 
     def __repr__(self) -> str:
         _o_0_ = ', '.join([
-            'linear=%s' % self.linear,
-            'angular=%s' % self.angular,
+            'linear=%s' % _np_.array2string(self.linear, separator=',', edgeitems=10, threshold=100, max_line_width=1000000),
+            'angular=%s' % _np_.array2string(self.angular, separator=',', edgeitems=10, threshold=100, max_line_width=1000000),
         ])
         return f'zubax.physics.kinematics.cartesian.Twist.0.1({_o_0_})'
 
@@ -151,29 +188,25 @@ class Twist_0_1:
     # Eventually we should replace this with ad-hoc constants such that no blob is needed and the generated code
     # is not dependent on PyDSDL.
     _MODEL_: _pydsdl_.StructureType = _restore_constant_(
-        'ABzY8LD0i!0{`up-)|Jx701`RUjJAYSld8cpk^TsUI-o_BrQ!yQVOz=ZtNfuMZ84A-JOf?nAw@t{BU+7AvF)Jpc<)H;#SI^ke4dy'
-        'PvuwBX{t)}tuK|3`VZt!$QwOp_FUF%>?AyAjqvx(uY1qT`13vI&M(J**IOv$Kk1Q9&xst*vLg|?+;iXMO;1>MD`<Cu$c=?gcfS#b'
-        'Nh?l5@n)|h^gVszJ$+j@(z5OIHXLufn>2aX>d0Q?wj%46>x(vzF>LWL7Lm(+>&<uEDAwtey(z-T4SX#N>Ev4!-_xwX#(u5e)9Ego'
-        '$8qR36Sz*l4U_DU-lMa0T3&I5=M2)S*ba}m9b>Mt*xxD3>5+tQwjh(pwG!Wrtxe$tEjR92Z;4hMgy*!Jl+$dC6)+E3eOt>KT|1W^'
-        '+98QB<UO74TXDO>c}@81vAl@89)C=`ZQ+Tw@Z)|;JKa$yblYz1Zo(PUD_+3k$4A*^H{ICw@<}wS!(Fy`6x;2<fxA4G9=K{Q$IGls'
-        'aBLM1;iLVPz6MF!QOtdZhtAf4?!Y*0z7EeLad6_BA#cU-N+NhwD-^>RznLj){dxHCVgA0Z>7<!XLn0lHPg1i|I&L>TxcIoa$H821'
-        'yYcY0POHCg<NlL-12*Yy(~=!@bXwnOkf_&g2A<o}>D;Pl2k-<j&(}L5<nSg3&uqeONf-V!<b`zhn&^nw-Tu6yeG77z7va3UYl-La'
-        'us3`XjJ3(VMCjk@2CJ*633onjw_RVe8yN5|29x+c5|87kYz$8=C{`pbk&cs=QO6XUpzTT2vSL%TJ&ih{ScP;K>Xc$tI=-9E--B9J'
-        'Y%iTxqvJEEyA+$H{c|+mKGd3G`{}v^H11QV<BHAG^*=)0uh>D<S;Y>a?p5qCUH4<uX~h<3{3EC(#p-nZQPc&+j-eh_>}k}4iY=nf'
-        'EA|ZP0mY7^?o(`u=4nuVCs6k&c9Q0M7PX?-Dav=5=CvsA)2Kzo&d~g4QBN!O9IB<*In-svo<}{U*bAu7D)tl9lZyQm^@L*QQ5%Z='
-        '40TDd7g3KZ_7dtdid{fmRP1Hcrxkkz^_XI>q8?T3=lwqsc7^WqI^`=-Zz$F!y+isw=?A1AlinwNK>8Kw*L_``8lzy|1Pv3MH^CJX'
-        'TsMI<LDvL#Oz^%5J}|+@Cb(~c2PXK+1Yc8-fR%`Dhx@su)4nEx0_Iz5i&%s<Km`Q10^iX9jS~RD1@I7_&TX-MyV>g(mfKo>C=W(p'
-        'eU9jaqQzt3=)372`zHFW-3h|jb{)Nz&e&0qge?IFJYjb@7+X4t;<-&QwX0Cax>s@UJ%D}eG|VjnEL;;|;`<_m?RSFkmQHKnW4HLa'
-        'aF)?`mODKyzep=l(#)xbf&_&iX@c?Cp;!mZA)i65fuj@s5~I^%<iem>X23^Hp@H$K)L3V&GZs#vW3=WuTk;6f4zWf+QP^}_Lf@4i'
-        '$v>pE{7LkSu@8s)HSxRVnKUI$q)+9K!;S+x41zcxErPp*n(;|PekwncpUc0=FW}$bWhVcD>Btx4`P}m4OY#+}fVneX<&NX}>))_X'
-        'IQl9S_D=t>W>fISSJ@4@2LE3l8R5tXe`rQ1e?R1Y6CSk0Jk;`|^w?{8SU0fNUB4bnQEvuLuMXW;TUcO-gVu9P1G_ZTz;YiwD72rT'
-        'k(CP+9hHj|EwQ?6$WwCpj<n?2Z)x=8^Uxw~>kXGETFHB;EBzDLpivsR!N?6pZt%zrW<u`3l6Y$~gtZ>pAo<7JdgD)Hg~G;V_!Y@N'
-        '-<5w^lYiZ|RLd{rKhxT<2Wa`PyoTS;+XwmY9lM2ZUb&@fkpFqY?%;umHr60<`M*&QFrt1${bSTm5^&fAT)x<k2VDSf21%SZ0{Pme'
-        '&buP22RDaWgL*@BVU+|ctkwx^69gJYW8+0+Zf0Y#2*z;%;$%nTNGtiLIy+x`q~&}AmrDIFcRH;MzTLsP>Cx9ao$krM-@&To>|ouJ'
-        'n@sxhYJeYAFj-y?-F4ULCk%bfxy$u@tx<QxO&HhNuGi^X)DvV<?te+#&Z9P#@Ch{F*Y|L$$JRFcF9kj>Fa2#lB;hA6{Eh_cGhBXc'
-        'JKBForZ+OZk?9%J+xQZENJPj(20Ua>z(a9}htd!aCE}q-Jd}rcs1Oeo;-NakLz#G}5)Vb<p-McIh=&^SFg3)(4DnDQ9!kW+Jn=9~'
-        'JXDE?i6I^i5f2B5hZ*9bN<2&w4@Kf(k$9*R4~L0|dE#Lo@lYcks>H(-@i0Eb!!q%3l6Y7m9u|p*qr}4k@o<QEm?s|g6A!b*!(QT{'
-        'N<2&x4->>giFhaw4`+yn8u4(Qc(_75oF^U{#KS!CFhx9M#6w0rWW+;ec*qP7nc*QbJY<H4%<zyI9x}s2W_ZX951HX1GdyI5hs^Mh'
-        '86GmjLuPn@p!ujejA$6q@PnrTTVm_~$6lZ)gdP9@'
+        'ABzY8000000{`uo-EI>{6vv%7&Zi;YA&?Z75P}254uwJ}rG-KR(h!IMRoqm|*gMH=vfj0J*TJT$R4!UUwNgi7D)9nUQLlT!<zDg#'
+        'JOYov9i6j269<!2s?@tWQuIH&^L6IfznQ;(?E0;HB9;6_M=EtIu$;UZFyE$*{g@UVmN!dYx#9(O$YiwdUg%d#Vby2%>lG%S%lRkr'
+        '2bqg9rc2AJJ@>d;q_up7*8{s0<Tq`Xm1ziJiTWW6Z0hFkKeB^RM!n`1^8?#+B~L{?-(vh+k`(FqSw4}`fJwv9w~JLZPJX8r*(1H}'
+        'UNXuo+sv_=Y4w{H4XGJIuF=#U!+oFDWi+;I*O+ySx$7an3a>ug;69T%tjydHC)*>Jif@<g(B4u#`j#D!h9Ax{U>5Drbdp6RF;spf'
+        '8iZ!qvzX+EqKQ>K9ERnuskRkpf};E+@2VutAf&EEeQW1LPt`nSy6)Ox)q;iBd|C=sF#}cPWsKDvzYM2#{=I+yKB@FwSuI9=Dv=5;'
+        '*<oFhbkt=Q9W{7P@3Fa-+HTnTETin#cG#%gJ@tsYjnbx9k&&_2BtgAg^c=e+qtO*s_EZHS&pQ?7)6nyqHS0D@+*ThdKNpSMWfd0M'
+        'yZ7rfH&yQZqUtwzyXrX9ueWwmb8S(l%H*#yM+^}Z)y})jvh7Op5CU3*pa(vWszYH`(g9slf^?#$QM*txpdEsA<8u#aMvz{7?gQ->'
+        'q#tzvv{#TUw(rCK`$4mU3}U|_Y##<45M%`3kK%e`phJR;<G2Z&_W)>@Ad@)$An3Rthd@UJnF1XYWE#hP0@^3YVVwU6Xj%{h#~%ef'
+        'EXWM#v>?Yo4+%00Iw{C;&<R22K*t0*f$QWjzj@I8f}F(lPJ#9davJkpz;*MOcLB6hkVRbo3}``+PeJp7oCRGF<Q(W}K|TXLCCGWu'
+        'lY(3Tofl*YG$+VK&=Z1u4mu~uCD7x7d;vNu$Ys!Df_w=&Bgj{vM+Ldk_==F5xX%ZeF9&@nNDcKV>I>ADsIO38qrO3Xi~6piE4>{U'
+        'OzI$~gC!l@)WHKCa2?ci@KgscbnsFKuXONQ2XA!nRtN7esH&rc)hg6Y4r6>*1W<S;>UPv|PJO9Ru{_1?%&p|v*kX<cM~7j%M#z~_'
+        '^sKs}4xuv3tFwg<H2~$Kd;+6`d>W%8#NY;><;S1$IX?dnClo)e*k0g^$vA$NpT`L<@=F+fnZSRg(cxN?aQ+Q>$d}dsjW*A1p8sz='
+        '^WR$_?xF6wy4-xpUq;ujHsU71wCGjC1mZQYLk6v}!0^^uur_k6raYHABuevuIEzMicr~+FZ@59A@((_|aj+wm;(u0^`>|NXXC)dk'
+        'OFoPCo5>nx#q&ecw&d+-*bKa?Ut+4kVP=IYZxi)^ICfF_npI^&Ypd|~xs1LqaIee?e${oEUwGvCn+0WHHt9OE7Qk>URO%nU2&%>8'
+        'Zf8LuF{&msG{ORU)<V;>7PdWWA@QvF#r&B(jF5>L8#Or%RF*!tLS+ND>=KjDR9P>tcwkYWZq)GYb=zvxP92YDuN#5NiWwGLQ|nl}'
+        '9huQkQoe@mcGct!_nS%5gn~2@l~I2)RaKqsWR(qWSZo#@NQ!8Np6PpDm`s~2FE?h?XA<4{k87CJW%pBBnX*-CS+=|Wk#ke6JNu1a'
+        '^IZ6fxV!p6aH?PjRneg;&5;{RYDe4CTu?tRDvk9d>1ba9?MtA23BV=5|6&2a5Gxqse*r^h3k>NN7}5wsC&G|vfuSE^=tmf`Eihyd'
+        'hAhI+i7;dlhBU%3gfR5Bz%Yz3^dk&ugkch47(p1a2t#)Z3{wch1i~<kFk}&i9)zJ2VVFf241{4CVVFc1#t?=fgdvMC^dbyhEifz~'
+        '3?~tW69~gB!f+H}IE*k%Aq<lU!#Kh)f-nps3|WMs4`Jv=7}5ws3Sn487={pr2MEJWgkcF`$RP}q2tzNz5F-pR!Vn`2v4$bmFvJ>$'
+        'Si=x&7-9`WtYL^X46%kG)-c2xhFHT8YZzh;L#$zlH4L$aK?TK)8|um+z121lZ6Mk};7^47-*=OU5D^vt00'
     )
     assert isinstance(_MODEL_, _pydsdl_.StructureType)

@@ -3,7 +3,6 @@
 # Source file:
 # /home/runner/work/packaged-dsdl-py/packaged-dsdl-py/submodules/starcopter-dsdl/starcopter/aeric/motherboard/SystemState.0.1.dsdl
 #
-# Generated at:  2025-09-12 07:48:16.058091 UTC
 # Is deprecated: no
 # Fixed port ID: None
 # Full name:     starcopter.aeric.motherboard.SystemState
@@ -25,8 +24,16 @@ if _NSAPIV_[0] != 1:
     )
 
 def _restore_constant_(encoded_string: str) -> object:
-    import pickle, gzip, base64
-    return pickle.loads(gzip.decompress(base64.b85decode(encoded_string)))
+    import pickle, gzip, base64, pathlib, io
+    class _PathNeutralUnpickler(pickle.Unpickler):
+        def find_class(self, module, name):
+            if module == "pathlib" and name == "PosixPath":
+                return pathlib.PurePosixPath
+            if module == "pathlib" and name == "WindowsPath":
+                return pathlib.PureWindowsPath
+            return super().find_class(module, name)
+    data = gzip.decompress(base64.b85decode(encoded_string))
+    return _PathNeutralUnpickler(io.BytesIO(data)).load()
 
 # noinspection PyUnresolvedReferences, PyPep8, PyPep8Naming, SpellCheckingInspection, DuplicatedCode
 class SystemState_0_1:
@@ -56,14 +63,14 @@ class SystemState_0_1:
         starcopter.aeric.motherboard.SystemState.0.1
         Raises ValueError if any of the primitive values are outside the permitted range, regardless of the cast mode.
         :param timestamp: uavcan.time.SynchronizedTimestamp.1.0 timestamp
-        :param pssky1_on: saturated bool pssky1_on
-        :param pssky1_pg: saturated bool pssky1_pg
-        :param pssky2_on: saturated bool pssky2_on
-        :param pssky2_pg: saturated bool pssky2_pg
-        :param psmmb_on:  saturated bool psmmb_on
-        :param psmmb_pg:  saturated bool psmmb_pg
-        :param psppb_on:  saturated bool psppb_on
-        :param psppb_pg:  saturated bool psppb_pg
+        :param pssky1_on: bool pssky1_on
+        :param pssky1_pg: bool pssky1_pg
+        :param pssky2_on: bool pssky2_on
+        :param pssky2_pg: bool pssky2_pg
+        :param psmmb_on:  bool psmmb_on
+        :param psmmb_pg:  bool psmmb_pg
+        :param psppb_on:  bool psppb_on
+        :param psppb_pg:  bool psppb_pg
         """
         self._timestamp: uavcan.time.SynchronizedTimestamp_1_0
         self._pssky1_on: bool
@@ -117,7 +124,7 @@ class SystemState_0_1:
     @property
     def pssky1_on(self) -> bool:
         """
-        saturated bool pssky1_on
+        bool pssky1_on
         The setter raises ValueError if the supplied value exceeds the valid range or otherwise inapplicable.
         """
         return self._pssky1_on
@@ -129,7 +136,7 @@ class SystemState_0_1:
     @property
     def pssky1_pg(self) -> bool:
         """
-        saturated bool pssky1_pg
+        bool pssky1_pg
         The setter raises ValueError if the supplied value exceeds the valid range or otherwise inapplicable.
         """
         return self._pssky1_pg
@@ -141,7 +148,7 @@ class SystemState_0_1:
     @property
     def pssky2_on(self) -> bool:
         """
-        saturated bool pssky2_on
+        bool pssky2_on
         The setter raises ValueError if the supplied value exceeds the valid range or otherwise inapplicable.
         """
         return self._pssky2_on
@@ -153,7 +160,7 @@ class SystemState_0_1:
     @property
     def pssky2_pg(self) -> bool:
         """
-        saturated bool pssky2_pg
+        bool pssky2_pg
         The setter raises ValueError if the supplied value exceeds the valid range or otherwise inapplicable.
         """
         return self._pssky2_pg
@@ -165,7 +172,7 @@ class SystemState_0_1:
     @property
     def psmmb_on(self) -> bool:
         """
-        saturated bool psmmb_on
+        bool psmmb_on
         The setter raises ValueError if the supplied value exceeds the valid range or otherwise inapplicable.
         """
         return self._psmmb_on
@@ -177,7 +184,7 @@ class SystemState_0_1:
     @property
     def psmmb_pg(self) -> bool:
         """
-        saturated bool psmmb_pg
+        bool psmmb_pg
         The setter raises ValueError if the supplied value exceeds the valid range or otherwise inapplicable.
         """
         return self._psmmb_pg
@@ -189,7 +196,7 @@ class SystemState_0_1:
     @property
     def psppb_on(self) -> bool:
         """
-        saturated bool psppb_on
+        bool psppb_on
         The setter raises ValueError if the supplied value exceeds the valid range or otherwise inapplicable.
         """
         return self._psppb_on
@@ -201,7 +208,7 @@ class SystemState_0_1:
     @property
     def psppb_pg(self) -> bool:
         """
-        saturated bool psppb_pg
+        bool psppb_pg
         The setter raises ValueError if the supplied value exceeds the valid range or otherwise inapplicable.
         """
         return self._psppb_pg
@@ -294,35 +301,35 @@ class SystemState_0_1:
     # Eventually we should replace this with ad-hoc constants such that no blob is needed and the generated code
     # is not dependent on PyDSDL.
     _MODEL_: _pydsdl_.DelimitedType = _restore_constant_(
-        'ABzY8K+wZz0{`t;TW{RP6<*o0wYvBg*|K6M_PB0rIguD!jcnDu#Fl&u7|V*}xNeJ<<&vWvN?Z=Zi==g0pm}Iv0|ZLIERdg&pAhsH'
-        '1n3_KiU#Ogg8)SyiUKL}(0+#;?yh!MLERvIss+zCoH@6dGjq<F{q^AQ|1eR>|0SpWrXAX@W`sO&OxJm2)?BU`mTdSkbRwQ52X1iJ'
-        'X`pN0Z~8oYnq7D=`&BlT>^B_G<3T1W$$`}<h^;6N_)e02hG#Y)Vk(Txz><E%1I>gUOKZqT@SrBmz}8lqVZ<A&kxAOB#wHI!M|vc8'
-        '=z;1#&Gd>s@Z0RYEEzS-C<>ff9Pu#w8I<g@f)-Vl?7QV~*KV6NV%TP68WGtlhKfNklAMXnP0RGO$Z2pG<yj(-p7RLn#sF5(@G~(c'
-        '4(bDXg)9+Apj{kO?326M;Rm#N&L->_f7=V4y2tG|yolF%uyeCUjhYh~F8At@$n<$wX_;YUG^7nH&m<Ger66L{7BP31rm!^wzsXjz'
-        '<fs7~JsUgPDd<UD!_r0@jups|Thg<$WYDmsl|B4yPo;8SaOTC08V{IUV;xi>i-Z|5VQzBfn_<Xp7CN5AStuKvnE_M;X3%5}e0mXc'
-        'JkaNqkv2j?)i{L8z^P+;%F(zsom0^Uvzi(53(N_b&DR|43G;a{WBR`9SY`yDYmCHLaS)K477J;LLp}mWu^MLqe<y}-z`hp9Mq7H='
-        'a$hctHDDMIrdh~&PGm{Q4Sg)s@#+{2HXW=jH^s@dk6;xrZqsyQPF6;ed3=+$3C)@-w+j1O^K+MHuqABEv0*2-OxSpJWQ4I9Hv99r'
-        '%R6@#<YrCA5u2TzpJPpK2H`Z@5{@Nk%7^EorpB(b%dh1!J9uGtjI$H4Eg8Eu6hQ-HG47$o!_W*Iw^^8ggTS09Y*~wK0~@R*kIX@9'
-        'BxD>CRjwY>b_@~Bgf<A~+Ya{2i*Sya6*!?2YQ<s}U7Q8SnpwQQ#HKtMv0FDTFq{Mrdl^8VWd=ADu}}MTh1Ht4q@>X|o31o-AHz|I'
-        '30iLW{nAyeLFU&%917EQ$-{Kq>Mozj$qN;0yuDEkj)CHgMlC<!P@IqGSkN8>H0!}J44W8g87{(jQeBiDU6ZJF@5H1yt9s}3d2wD`'
-        '&?|JG#B_0WhTdM%m+t*&DHB?9?k7Bu-Kz8R2EWm6Y<P0Z(=x=y+@LIZu?z})+sA>UV74P9R9EuzX}YC7;%YLCC0jHaV*Zxuw?g1b'
-        '7S`e#PsTgqpiyfUk(O35BTkEXF&iVG*c?i6ow%JnNe&uo&NjCVa+KlN*-~=E2xS~t91|`#d=ud!86t3<T9yniBLQqL)96!#r-4@y'
-        'IE18dzCVcb$e#>u$zUT(4*RCH0q@x}wALBFnTfZOkua_ycEv8jbaK*<Yq;1(!0WL~_Ov4~X7?9?7xHK?v*c9Y;HzEIE^4G8izwWU'
-        '8^R1>G=&F4UEu5qob<<~A|Q|kMjGfeAwI|e(Sn>n=NgyZ#D$J%0W<lH2|IM=KFyWlBt>G!4TJ#c#zl<CLquB-K7>;jxP#br*+2la'
-        'm0~*2HKaU>US*Wd@8~9IWH1x@+;Y~Oj(dOvvcYkZ4(E<7^05cYi=5ZJW5@cZE1n$B-D*VA2&9a1Ss}cIjPmA`xGR>#J+Um_!rzKm'
-        '75DRv9W-h#oN}%_x$R_vZH~IXvt(?+iQde=S9$ANC3_9&X9?R)NZ4%DBu)hUc$YV%3e)!xAIwMwokfNv5Rfvlo*Y^>ZHm@CL_*T+'
-        'QtY}&NZqsI>hH2CeLf9qC@uU#LZ(;a8rIoxJW90anA_ADGV%j!l2Cns_$sNsN8w(=J*hsZzV{Ihr22j}KBUI03WwGB2;u%zA64{Y'
-        'gw<3(KscD{2NnGx!qHSetmcmp?o0LOl$>$G=TiMB;o($2MtCsQCkV$<{W#%Bs!uBZ=at?QO3z6p=LMzjMZ%M*ev0r!s-Gr&KGhlF'
-        'WU8MbJf7;`BAiI|vxLV|{o8~`Q~f2v@l-#j>^e_)B-N*seHRE1rTWXt&Q}Nzr24e7cSfyOQ+B^fIGpMimHn3phf;l3t>ZgtKVDPo'
-        'nIqhr>X+5JuBiQ;SL^$3;dfp6U;m!M?<@R)!XGMpUEwu_cN9KUC=_lhe5~+&g&!#VP~k@kKUVmu!Y>NETOClH$+9z5cIL~@owD<='
-        '?1-|nU3MOqo%hSm2W98Ovhz{d`MB(ST6Vrrof!2dauhNfB^xzXqf~<&I2^SrU@fT>sdP-;$DPGB3gHv|3*k+Pq?1%106Gg_WZh~A'
-        'CE^pIiBBN8RZ*kp9bJ&pMY`QlDT8AGdHPD3p@;o2+-P1h=*^%dFU>t*s~b%ZwK1cT88P81+mvpEu!?+*@GT_l-J$5SuNLgrN${zD'
-        'f_=G#LZdF_vq+p(rk?MRxSD5|uWjtCGM4oh{fy>T{jkxfDQl-@A@i<8Y(<MIlr7Nf?Y}iwi7u=?vy13wH`n(|b6+Nz%g(kiw>H?a'
-        'sy`Rv@M{=M!V81X?kaqT$z0qdNq-g-;&0-w;_u>f@lWv&@h|b^`o4imWqp8}QEG;$IYP|=YK~JgjwTkjpNKn4;*Fksog8XEs`I)l'
-        'L&?<|!J{{SXyd)y@zlm6vE#9ga_UmMpb|f(;^}P8#WpW$v*eJHkriyLc%+M;QVsGSXdCT(+H>)Xo<*#mpoN}9lbc|PwIU`s!foaD'
-        'cUnESBi|oGAy1X9*SBy;hKsrZ#Ua&8UoCBY7W(s#^*QwZPyfH6Z-}NofUETguda9T|CjLlpO!EXcNA__6mC2uqH7?!)+Q=>yM{Y?'
-        '2U@(>L3F*Bw`;gR?*fPxdU?Bs`|~b>Xt9^KYq&q}4G`Vv<?R~o&wCR@H+y-zhWqp00@1Br-mc;PythGgyO+0XxIgb55Z&qIt;W5>'
-        'MLi-$#h5r;{Qfo}{({K*Iil*9MK~R51yPEh-(&=C2e0)PsCki^Q)MipaJqg5U*A-;#B+sj(~mS6inwF~kNx6j+Q1Opv;oEMo9!Pr'
-        '7}D7*V)`+*uwS6<b8S04#o(zO5%~Cu>DBoP_j%;(_ITSUo>s4eq5D?n-mQptVLZ9Fd^d%;pNk{GFgv-Ycb1s7e*<8V{{h7o000'
+        'ABzY8000000{`t;TW{RP6<*nvwYvB!OIDmF9@mX6J6f)-Mz-o+VoSaSj1@t09JfV749U?BC6dE%$dxugf#e}Y3=k**vp{}AenNgi'
+        'fW8$C;I{$=iUckCP~@S>L(!f?4tH0(s{pQ>q7N0I{f0B=Hs{QobIA7&{HArXlK&;AgO)9AS2H9F9qKyoQqyIcVF@n~(ur7>9J<L|'
+        '$Ah7LzZJ0TadzST?3dYWa?o&mpM@E(B!||cFt(yNWV=a*4WD`-Vpc{pv_ufGP@|y7(mWAy7Mg;Fwzl4q5%bm~irT71lZDa|KFS?='
+        'pvI3gy`m5ODtkXm#tj-pp<~7oli4po$sRjsQ)S8UZHKvb$E-2KrV%wFw3Uw(lYA^W6Vs+eeJyf421fZ74~6f%3;Tu%*nt;he1ad='
+        'hx7_s!jFM=KBd@a_Oc@g(Rof2?3jGhmrlcH_G^B`8Z6xHtZ~D1BEw~VBjTC92v%BDMusPBu<}eYy;=%FHf<T!?%@)+X6S=#ElW-q'
+        'V54t?N4o_*icQ$sxaU}*kjxUkoh1hhTUgn{Kkutl?sG=`*fUv3#0Kf2k|g3ZBAhlE38<9JCeraOMx^i<p&_UUY1kqjJo*uFe4x)M'
+        'BW(<Ys(BD9LZ<=CvyR5Jxtt0eOiU`-1>#6zvkeD)LIM`nXb`xLMI(s0Mo^3uhat*ov!JF}vM~r0F&PQjJ2Aut*f&Dqb)?I7_;O*y'
+        '1H)K2M<io8ktIN`3}B;<-+<Y$>A>D{Q=DA;80-R!Yf?96Xk{db&zk5a_}Os9c41$8ec?(CTtc=T8|-8j1sku8jS*5K^KUO)+3i^%'
+        'r>2M_GC#k#Kw6B3a*k|s$KtpYK;)v9MsAQRujDejc){)%&Q3_SMeN$32s989!#%W^lr(hQR$&4h1mZ-pZ7sMB*uYwh$O34MxQHcE'
+        '<?3PCjzI*WpbZ4G9S8j7M{tgb6*|(9TCtgB7tVrX)s}CpkXc_u<o3-A1Wtkvz6?R1MMF3gae)51O3W5qQq&mGmMdr;V+a)F1T8oG'
+        'ei<s_q4^CUmYljSMi`G<!)3Lcyil>hI*#%fOcZA{YR3T%#rX)21^OVwRUZOFz==}J;37;W)n(!1HHq5yj?eJ3YIIIt<mdSXy@L0N'
+        '&lOi^<joa*<&C#iGOi`(e#S!4t2#e#5I6M3mM^w_ErZ;c8<Zt4lu3c@1aROmne9pm)wTS5Qn$2+UrR<|%NEW`Sih~t?G(6{Ni#NC'
+        'GTD^}4YO5bTHHmApXQ5vK8A#1Gf)cGiP_ns<gl^f>@eHFKpBpmtt7_`DdNy#u;4NyppY(-5d_yUvt)D?3c$`P&OXkP59%ClbUnng'
+        '7S^{#xK$6RwFNP=Yq-N&(CVL%u?gubcA2aPu?aWZ2w5X`(V$KWmh~d<*3psmfq7TEtX<MjXqIQXNrO`f_F`r*)ZNV<L41C@Qse@Z'
+        'O;9!-BuEV+ghYY<$0H5*ox)v?a1XWovdAu-c{p>WaEKzl>+*pB;l@RJ$g@L74?J+E!QuLW!-WUA&sK`@D4S62FmaU$I=`Mxpb=qB'
+        '2F!9coUSVXwPTCHAv&7Jv?#?sSYDL7gN3&si=(AkGBvnTvE*bPQ6myYC`6RYk`N&%Ca)*-TaRWDsRM@T!YMvi-hxhHg1AM!&sj3D'
+        '<V3IM&+DvxMU(x82(pCiB}BG7Q-C>eFzzu=sFeQ(<Qf`@u)ATgI3%}>o5_(?YGdZ_BjOEQU5Q;6id*k0zxL~FR$ok|32jPHNXYbR'
+        'Y{EW0$H$@#1G<BQ5hM2%MWOl-@>NoOpThl!`%?XYdLBj`O7(+kenibz6^^R;F~ozZKCb8|5UZ(v2=PFwA6E275XV#fs9HaUIGpOo'
+        'm7Gb$<EefE@o1_~As$ZkX~c<CKZ!V&>NAS}Ii>fM((}BM^Btw{1;po5{YAu6seT&qxl|{JGpT+C@nouh7jZh(&mvBx`u7k|r20#U'
+        'lc|1A*>xWASgOw|`z|0JN%f1$&X*AnrTUz*x2E>1DZA^4qp5yL*?$>vB-Q8DKEAK~@rv5d0^<HuzoPbaRrz;O?e7Og+;tUy{f7#F'
+        'r0~ZIf1>bJh1V6{RrpXLSGc3_LxmqH{8-^93O`l&MBx_-zbf!vbw~|n%E4?oSS$y3%fZ8Pz{|l-Iry*~d{hoTE(f2KgHOxBlXCDy'
+        'IrvHqV(49=-a(bb!lmX+EL%`dN25+RttFMBEKjKWxVuq@rux+2rn)JhfF;!j0NqVARPd?<CHyn4@y|eVyE}&ldVEO;7fSc8t{XUp'
+        'pyppKtNmyo<yPymf$tw$^3uWsvcA>wq0c7RenU>UMw-HnATL7ghkC#T*t<*7AHP{}&_Ka24iX%QZD?8=LOhMcd1dPPE{W@Txq4<}'
+        '=asQ!u;`~Ww;D*#GnKWo^C0t{fZPhd(9x15d=vb4%~hfcYtQT<`svLLg3{cJD09`>;dFb8tg2piDVEP*FbXdWKD(#zT_!Vr3nl%Y'
+        'PxC+VKk&cs&-vf@U-{qpm;4|6>&^W`l?wmo<|x4CF#a6DpK<t!`JG4n?h1bm>i&DrSob^c@%d`kb3K2ruXnxI*Sp^9p?$mDY2f%O'
+        'Hfv{d4${1&&11YuHd3&W;(GvJ!=7iXqX*vRbG{7TX**2t)cqBK@wZ^JKmFD=TkPWJ{Ouy^P;R%o2d6!<yE=*~c<sPG+#lGQB%?)V'
+        '0{twuc;75-^E|{ff7rYTqyN+Ycjy^^M<0UA8^SxHg#QTQ{<{^J@VZ*VDzt`7BGGjqy51owd3&b2d57A(H-P9yKX1?UVBRGlTI%QR'
+        'nI6o$3`EQQygk!{d2a&I&3@jV>A}3Wfaq2~Z_o5#-rGQQyPvmbdNA)DAiC4f+cQ0w_bw3K?dGk<{nJIq!^imqKU#b(oaRp;cYh9f'
+        '`%C^cr0d}_N&hFZ`{r?YZs*s{DdhRzO`q_F#CGr-QwDuwGHuxED|2XYMs0xN^K9qa41o&zGN1bpd^#xe4!FnNp(7BwT`BqG8uc4&'
+        'jRh=n_Ih93D&FQ^1%}>ho`<`_B^ZzKE??DT9{A#n5Llhr*T0I)+P?rZ++YEO7XSb'
     )
     assert isinstance(_MODEL_, _pydsdl_.DelimitedType)

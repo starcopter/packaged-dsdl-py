@@ -3,7 +3,6 @@
 # Source file:
 # /home/runner/work/packaged-dsdl-py/packaged-dsdl-py/submodules/starcopter-dsdl/starcopter/aeric/bms/SystemStatus.0.1.dsdl
 #
-# Generated at:  2025-09-12 07:48:16.033389 UTC
 # Is deprecated: yes
 # Fixed port ID: None
 # Full name:     starcopter.aeric.bms.SystemStatus
@@ -28,8 +27,16 @@ if _NSAPIV_[0] != 1:
     )
 
 def _restore_constant_(encoded_string: str) -> object:
-    import pickle, gzip, base64
-    return pickle.loads(gzip.decompress(base64.b85decode(encoded_string)))
+    import pickle, gzip, base64, pathlib, io
+    class _PathNeutralUnpickler(pickle.Unpickler):
+        def find_class(self, module, name):
+            if module == "pathlib" and name == "PosixPath":
+                return pathlib.PurePosixPath
+            if module == "pathlib" and name == "WindowsPath":
+                return pathlib.PureWindowsPath
+            return super().find_class(module, name)
+    data = gzip.decompress(base64.b85decode(encoded_string))
+    return _PathNeutralUnpickler(io.BytesIO(data)).load()
 
 # noinspection PyUnresolvedReferences, PyPep8, PyPep8Naming, SpellCheckingInspection, DuplicatedCode
 class SystemStatus_0_1:
@@ -61,12 +68,12 @@ class SystemStatus_0_1:
         starcopter.aeric.bms.SystemStatus.0.1
         Raises ValueError if any of the primitive values are outside the permitted range, regardless of the cast mode.
         :param timestamp:          uavcan.time.SynchronizedTimestamp.1.0 timestamp
-        :param btn_in_status:      saturated bool btn_in_status
-        :param boot_pin_status:    saturated bool boot_pin_status
-        :param chg_pin_status:     saturated bool chg_pin_status
-        :param dsg_pin_status:     saturated bool dsg_pin_status
-        :param pdsg_en_status:     saturated bool pdsg_en_status
-        :param vbus_active_status: saturated bool vbus_active_status
+        :param btn_in_status:      bool btn_in_status
+        :param boot_pin_status:    bool boot_pin_status
+        :param chg_pin_status:     bool chg_pin_status
+        :param dsg_pin_status:     bool dsg_pin_status
+        :param pdsg_en_status:     bool pdsg_en_status
+        :param vbus_active_status: bool vbus_active_status
         :param bat_key:            uavcan.si.unit.voltage.Scalar.1.0 bat_key
         :param vrefint:            uavcan.si.unit.voltage.Scalar.1.0 vrefint
         :param vdd:                uavcan.si.unit.voltage.Scalar.1.0 vdd
@@ -156,7 +163,7 @@ class SystemStatus_0_1:
     @property
     def btn_in_status(self) -> bool:
         """
-        saturated bool btn_in_status
+        bool btn_in_status
         The setter raises ValueError if the supplied value exceeds the valid range or otherwise inapplicable.
         """
         return self._btn_in_status
@@ -168,7 +175,7 @@ class SystemStatus_0_1:
     @property
     def boot_pin_status(self) -> bool:
         """
-        saturated bool boot_pin_status
+        bool boot_pin_status
         The setter raises ValueError if the supplied value exceeds the valid range or otherwise inapplicable.
         """
         return self._boot_pin_status
@@ -180,7 +187,7 @@ class SystemStatus_0_1:
     @property
     def chg_pin_status(self) -> bool:
         """
-        saturated bool chg_pin_status
+        bool chg_pin_status
         The setter raises ValueError if the supplied value exceeds the valid range or otherwise inapplicable.
         """
         return self._chg_pin_status
@@ -192,7 +199,7 @@ class SystemStatus_0_1:
     @property
     def dsg_pin_status(self) -> bool:
         """
-        saturated bool dsg_pin_status
+        bool dsg_pin_status
         The setter raises ValueError if the supplied value exceeds the valid range or otherwise inapplicable.
         """
         return self._dsg_pin_status
@@ -204,7 +211,7 @@ class SystemStatus_0_1:
     @property
     def pdsg_en_status(self) -> bool:
         """
-        saturated bool pdsg_en_status
+        bool pdsg_en_status
         The setter raises ValueError if the supplied value exceeds the valid range or otherwise inapplicable.
         """
         return self._pdsg_en_status
@@ -216,7 +223,7 @@ class SystemStatus_0_1:
     @property
     def vbus_active_status(self) -> bool:
         """
-        saturated bool vbus_active_status
+        bool vbus_active_status
         The setter raises ValueError if the supplied value exceeds the valid range or otherwise inapplicable.
         """
         return self._vbus_active_status
@@ -395,43 +402,42 @@ class SystemStatus_0_1:
     # Eventually we should replace this with ad-hoc constants such that no blob is needed and the generated code
     # is not dependent on PyDSDL.
     _MODEL_: _pydsdl_.DelimitedType = _restore_constant_(
-        'ABzY8K+wZz0{`t<TaOjT5k7m^`-KG-mNnR>2sSK%9b@dp8^?(a3m9w6f?4c1iIT}&dbj5=XJ$N?!yY@9;)g_#jFgc)mK{Y=9>YuC'
-        '{g5Akls{luv6Q!1mLfkyksSGfRL#_!JH|+nA0iep)u+3<y1J|T`>JPtG5p?dppyS32mGcLT8^THBCvJGep5Fbp=hR8_r1`LM3&5)'
-        '6^>oUqII?Di|pO(=sVfl*<v!P*{&;sOjeSa^(ctVC=Nuo%82Ibbu@7>jP$_t{73|fj^mh$Q4f{%W*CY3dZb5jm?h&{Lj<Aixnywc'
-        'H7>uKsTFnTSJ^vRGNtKJ6xc=_i7@*KTEC0yEv+mWId2QcYWp*(S$d>v5jiQxib^?|9E|mbsk=&K*9CgznlkWQ`%RoMR-o&3Ka<mP'
-        'yE>#+$P>8}N0)oJ`@-G)@B>;kyMcbpz3PVcrYo$M+(>MSpnH|3G{cTGN4T4j%+wY1($vF9t9urDc`%v3TpFTo$||;9q$XUNp<iZK'
-        'vShc0KDw43Se=G$#s*Gps&1Qs7YfsJtt=VVEYHkd|EyZ6T$KXcxNe95ybb8k3L%nu1X6DZ@bxeh7KFBI3JATr06oAV0zGI#9e=tJ'
-        '*e>elnvpU|M!6o1dV#%(&5O1ol;gP;Eif2*D2{?1f+aR=Todp`u%!FGW1D(}F;{@hm~jx0omLkbDGtRX1_}%Tfp{av*kJdKz^k{d'
-        'hpq7C#-NUliQqVdLgY%Ohjv3BCu+N!SQ|8KoLlaSosT|=vq0w>x)TfXGV;I`4O%9AY&hQa!oODg@~I_U61Z+#=%+As^zqrrNq{9d'
-        '`P1c7-7Aagy5YqUoIJU*3{9a2;c>VwZBtT{kCBU-3Y>;hPv<r}`l8=4?wtUxd$D8TKsW+Gj0eyZVW<bT(=1%TjR1BOw!Fn<!*1v;'
-        'MPwOAjieWcq?Hek%~p&iK*!P0u-LM3z1#@*F_?iJ+M!ZRX4S#HV4F*;r`KT7^&&Wb_9);^aB(dI9M9AP+!V1->-7v6O+2JDqOUg{'
-        'PtRkFfkH4)a>uWhp@KTOzlqAB)E$Q+OxtbK5lgvxF~o*wFH~J%MX^VtRvd6s9EoUK&>95P>SAC37co>aJP32i_^Rj9F^O8|PA<qp'
-        'Tso|-$RqNoTA}kKj~7R0?A0}O?a~j{GN~koe<T90cj$b-VccjnuDRZISIH0*bBD6zkrEWdmX8~bz^n@r#;@f2Q+G;#<g>{HPT8bd'
-        'g2VG%Zb9IcEHq+6By$}&s2R-yVrdpj@_<~CCu0N@OW>e*oP?F#Otxzq_Li_T3Y2DB*;=ww3%xin1vWTB^L2!aWQ>Gk8(A`O8IgbM'
-        'GS$9|@HF%U0*CYn$47%Whx}ytx))r_k{!NoUc=~FOElLdznRHblF2YO5W8XrVLI9G#|9p3EfAZrL;kc87+XgR;6;11mRa)XK=4(b'
-        'R8A-~Ko$|)&1q5((P@GQjSp~k6NB{EwE_@m1fUUUHz7WF0ip#3f%Y{XdL0jRL=#xbPfXY`W**agP~1t8>^gyHz;ogPBXWpnkApv?'
-        'y(#ew;;MUf1VD=iru}SqXbI7)MCtsDHc-b4mO@{c_J-YY4v;{u3EW9L^1v2E?4sud=k>1Gp22h_lD&CYwaC)~&x>+fAw~-s<>f_r'
-        'QLf2L^0Isd|6P&m@@l@Y!<yk>P!5+nw@oIv%u(;}ESWxIM=$5U*G21CCEGO5&l0$sk+4}eJlqi&$BUxwF-%`Ve9$8==*%umiGY;J'
-        'S~7cCw+OBKl%z+kYq8@XA@#P(XMdY5sw-(|U~1tP7BY1_HgKMG+a;pKg1$wCF)iP)IvG`ms9z;jt1P#XtfuNP{~jSZl&Yg#KgRXr'
-        'EGM{rlH_QrPO<(p$?;U3Avv6?+gX2><W#Ee;P#y)M^bec+nFP|D^+)s+>xq#NN!Knd6Ltqx|if+sxEN<hj`q5JkEZ$^DvM12+94a'
-        '`Y6eLsd|9qL#YZR7gF^g$-SxiEt2!8dWhtnRDF!(?o@r8<XoyAX1|V*+?lG2?B7w6v#I)R_VXCYnN&T_{x0!+754iHk`t+Vg8hGz'
-        '<XEbn<as>B>+v+tXPM--R6WJ>dWP3`h3EI3BJL{3U;Qr2=U9G^<@Z@W&+-M97g)Z|QnK7)d4uH#EN`*=kmYTbAF=$D<rjs#I6lOM'
-        'g|e_%7FNo_g|hH^S&(I6t1R3o3m=q)TV>(HvT(aBd{h=bEel_8A;x?YISQGL$cF0-q8jADiKv|cD@moG(rG@A-N`j3!utj%!VM2e'
-        'CmDYYMQ7rRtUDg!Ao3Hb$WPF6E2GAwcj}DiIY_r%nKJemLY{u6Wat?qa`6&E=`UR&(8IlWuRy5vF~vfDjJzClsjbWWXM@en8ibU7'
-        'm%%wQNcG^`_hoFmDK~p;?IK&N7hb$?Q&u?8)Y<j>H|3Kp(P?U)OkGA>+PSs+HMgr_#GyucN<(y*+(#y<35uq>nr&af9^orkXe%)$'
-        ';!4AFBBVoQ-P94>`>tPIdu8H0rkGLhPJzPF8@Rpe`X<_p={j}h*E=hne|PTO;p8fx&@hdg75h<_=ibh0j}BETwLSO<<%>7vg*Exo'
-        'Kmtvwp^XemzGEuI-e<{d;eU4qBY$|4Mvy=5BJ{xqMtK2*{MlWJTbgpCI8nBATFm%Hs}y(eAs`>hCefgL6PM^M{Qq+zy^_4X7Wq|s'
-        '$ZwcQZ-hy&%A_~hLwci3dc#b5RVKX(lin<o-gYLv8794HCcP;py-6m$i5}7$W6~RC(i>sY8)nkm#-vwe(i>vZt1#&SlO8bX0h1mu'
-        '=>d}-FzEr49x&+vlO8bX0h1mu=>d}-FzEr49x&+vlO8bX0h1mu=>d}-FzEr49x&+vlO8bX0h1mu=>d}-FzEr49x&+vlO8bX0h1mu'
-        '=>d}-FzEr49x&+vlO8bX0h1n-qz5JGK}mX0k{*<#2PNr2NqSI{9+ad9CFwy)dQg%cl%xkG=|M?)P?8>`vHX||CDV-=dZb+wO~S8-'
-        '@uC;T0jBU+iMQt_U;~tAvJ=5-vxp4TyAjYE1cHv_SQyoxI*B)F?1}d~yb|E`RnQw0wg7cZ*D+J2gmjRxZ4JvJLk9{&VeI=(^In}h'
-        'u=H>bmI_Chcwsa(ey4J8P^~SXCw)j-+fV-813^bISHS6ZVd$R;L;rM746Om_9mGenqu1xGb_nag9(wk7egLBnVDtfueiJZSwU_gx'
-        'a=FoZgKK(j7}x#$T~=%eLWD*6H#sl=DgPn=B|n${k^h!=<d?M(I{riSn4-rRJ>H|o3_X5FkN4^E2YUQI$BHUG{)nYmzIbCWuq3nX'
-        'Zx8ufsw|mo*JQ~^{yic~wqeeizfNg?lfazq$)2n&c{o>x#tG#qICF6w3Vq;@7zHSOh5hNSZytltsP-7m>G3Lq-90eL>39*cXVr7*'
-        'm7hECjY=|6yimcA(2Jz6wpM$t%J^S<9!n4O|3CEWNLfQUWvw7(tq^6&kJqrGliJ3S+C)f7FQC#3ZKbkrPjzSCp;q71sC2r&Z%_5$'
-        'zGqPBOn={=>cM?iQE9cmZ%_5$zGqSCY=7UL>cM@_q0+hjzCG20`<_Ro^PPQ*wBiC*Uuad=P9V$``Vt#tzkYXhhyD$0xY4iQUEQI7'
-        '3mb0r>vvbz{?gLFjSaW^^}DMJevng`bnYlVpw7#`BLRGl;QwWT`eQAuf4_zB1n%E7Wwar<c9<SV=&@MsNIz@G@Ynww?2|E#E)AHk'
-        'BEcr}n#JGU15FCuLQ#CTKGc<%AH&2PS9TCj3_yjx9JZ4{_FmE5O>sr|BC_xHQvO=;%KZ7Be3(EZ4|+wuh0asd%Un3j!(Z$a%#<%K'
-        'RQp@0v+`eg`7RKaAOHX'
+        'ABzY8000000{`urOOGAJ6@c%&pMDM=4+i36NX$5R`Wl-t6Y>CiY-7}TuspnyD75-fGu7k1-Az~b^;{&RupqKYBRX;;vB@eM@3Y}2'
+        'Sjr9siCv^f5hzg>5sSbga?a^Kedj*L0Vgs_B9G)gb*oODI`ukVRkwdW{QkQS*NVUNVAyh$<7tKxk!yPH8>Zz6&9H+;7$`RudAj3_'
+        '@Z1I_ofli7$gk%|-pb$1=hIQc^?ecLvX<^xjibbllSp){j2OPzKof^lY({nv#v;;8Y{%BDhSFABDi)2^*o+gEr{hLbM9K|(GC1}!'
+        'r?2OFO&|D0{#Kq&8D<<uu9d_><v&B~w{g9#m8T=;T;Vxe{!AK<8Jk8-PRg+|Q%<Ib60>QWz81R;fnNExi~`?%13Qcv=z1f}<+R+X'
+        '59l@WMDD@X<vy-HcRN4Ah(^tAq8~Fa`O01Qh4Y*ri**rokJ6N3xv}91e?6ADzJy-drizV5;Gma>(%FlZA*!Y=W7!2N!l4;>JHM2t'
+        '_ZjG;@0gL(Y3N#FVb`V_t{nwR*n#il>9FAhcK+(02Wzz#r2s!^SR#U84LY<G#L|pGnoR+rsg!U)xxOtx1q}gagiS<d)Pe^7^kZ;+'
+        ')Gst+ZIX;~J{k=ocO8r8T}^053oRO8uuLV6fUCd}Yc7rngd$on!_aeWGsZdBfXvuQ6p@{F6>2F_ViG3`ECG>tJ;Axb>T6NZ*s`wL'
+        '(^nXS20A99qo9N+l<WZQst`Ns`s<h*HC^mm;fh<dK8d|R=bEOM2=X!xz!yy#CVZ@U!Ijd#cKPDT1soE%;yUQ3uub&wsmV!z1vviN'
+        ';>qrjMRn5(k{FI3Us{BgFe7you1MFGR21UO#Vrj^!O15In;mu0?*!LQ1XqH@bFd+70U*H*XbYvx$n{#K3%C%#jaA!Q95$?m-qMUL'
+        'Vym$X5=B}?^H}U8XaY=Z4GoJ;7stzwaUFvlxyn^q*_mYz*Me&=ET39|c|VBZ+?gYQE5XOHjIcf1jBrsTA&u9QV6||QQj4M4@&dD%'
+        'W1J`q23q0xi`7&?gWO+7WhG6|qZy{<w(g0ALcMHaO>7NRLtsX^M&tH8;G%dmre#565K*a*69YJiO3QI0%%tPXflu2cZtpueCm-R|'
+        'VSPzHDv#(j+E4Omxpl@~TG3Ztcx5G*T6*{=A_{t&F4h~)8;!<gKe*y+IR?eTp*(%43JPK~#05vetScmpUn<t8=~e#7r_u@RvQ4=Z'
+        '4$pDA9Re@q%1SJe&UC~<!)lcwmU^)u56UHZJi&nC2y7I$lW_8D=}u$K-4u>N6J@wgzLM@SRFFirzyePgp^4!l9V6knR-R5=#K^yS'
+        'k#eu+>DzUQJGvgxT8rveg6MKRH0{ecXU+oka3O5<XQ;%&@RfK%)x*TXooz&7J@Lq)tq`p0W!$aPK-Ra7yV~R0F^!DoMWmZCq^Zzf'
+        'iVOzt-TWHP&+k^sSU|RcY|}!*&=5ozC}{j?N#lMuaWBWzhlOIZsE#&^=`0$>MHI`f&4&g8FDb)A5goSL!5`9Hm$?0Kz=H<HK8G8o'
+        'rECRg2?JLZpo{I<M4cd7P@%BhHMe66AUiG#TtvHzIV~CNqvs{=M$6H{C{CW{>AvkrCDQ%Hj2dxZL_rW2wiM0~!sPkXyz8@B&eX7B'
+        'dAN!XSG!;fOgL|G@9#XFKJCWO7r$3UdyA$+MiAyH+|Gz<HLL*L!G&=_Gy)F!FJP=O;~?rhsn`;OTQ041*G1Ez$ls?V*Qs<R@jQfE'
+        'Z>fChy?kC@%9Mr2l(4jr>*I-q{cN~CK^qh1CMCv<VysLust-`TTBZ-O93nZG>BIbcgycY`k8=JP=Z~|T;QUFFqnSR%`qL!GGkpii'
+        ';Y{Dj`nyO@W%_O|-$QaF)AzES8IpT5{XUYrGkqV)otZvMayrxZlbp=-Ij(;{w|juwd4TOa$n8Bu@_|hM7Rdvdevst-nGPi9GW`(A'
+        '{h9tS$=OVQgyg<V|2E0{GW|OwXEOaT`}HWvJ()hw{v9E?E7QNrem+KWN2VWTe;2sF8v9)*Ig#nd*#E~#j%E6B?#Brpk0-c4izJ6K'
+        '{UrD6Ngm%N?%(&ydDnUV_3yL%0m~n<{1MBiSw6$^Jj+*EN|u`}ud@7r<qeh}vb@Ri6PBN`{GyZ>#s@etS0(1F#8Q<wUnO3x60%Bc'
+        'R*9=s;)5!2qe^^OC2m%UPpZUcRpJXyBzSg3-XSFkT%2bSwveY2@z!ZtOKT;Tr+GhiAJp+sePH`Tbu&PKrQ<K7=sZLt!N(OgB0rXz'
+        '{1`2_Pv>}mo;n=_9-_PJ)QvR;koiwmwBKRHK3-_(C{5Q9^l(4kQ80Fgcw9r)#z7IqsjSQVAGbHR%c9U5b{U)@gOm@Udq>80+H$?e'
+        ')?Tu;eE!)xHsz>oO`Tc2b5kMN5}l@I$<#%(Wt?5PQ*(QpR-z0#^E5?=$pd7Pil8jIt=X;X+(UewQ?8cap<ZhSUW`1`R&5i5d*4;A'
+        'YpqP2!{ch)yHcQZ^eQgzhPjS56S|t6erHdu^Y7NJTYOL}Iy6k}=H+@c<=Hp$joE=(ZDR*MlzjG@Jij8JLn6O*_s>_#t<yl%c_8ZL'
+        'Ky;t2<i%^`s=U;7)EHDQvYaa80g<cYA(ux|$XC9(BZd5_e68H;rgYlOcH5~&2dM!`Eng=<%Lpe=;lG%0Tw(QVVR^6z%fpQ05ytT#'
+        '<9M<M$D@qnVaD+w<G98+-o-fH$vED@IG$!4Pce=s8OIYnI38mhk1~!&7{|km;~~cJAmey|aa>~@1LGJN$G|uS#xXFCfpH9sV_+Nu'
+        ';}{snz&HlRF))sSaSV)OU>pPE7#PREI0nWsFphz742)x790TJR7{|ak2F5Wkj)8FujALLN1LGJN$G|uS#xXFCfpH9sV_+Nu;}{sn'
+        'z&M5q$57!IDjY+FW2kTp6^^08F;qB)3dd047%Ch?g=4623>A){!ZB1hhAfdEaiU`Im}SPsWznL@`XF9sRTANC1v6uTw|6XnYLj=y'
+        '){QZYSya0j(R&gKYUyJtZk#v{ViRlPEf#M-cu5!Zo`@|#18*jHhNh$PcE*O9jzfkHmWEUkhF<HdDtAQr!#z=6c*4eOv2F01qpuG4'
+        '8@thyz8JqTL;ih5Y#+r_40g9Gy8niv`>%VV`#axUbnhL2e>2SQ?zM9--rtM&_u~EkX1pJC7mIWGVzd21-41+}G{WN5VqysjUGwty'
+        'a#sFH{z3jlek%Va|0@43KbQZIUv3OhEWEYxOA2ix^mvaR@6zKsJ$^-xxj}rqkEujHd$kIDt^Y7eY<)2*N;`hni!VrZycg6vzaU|h'
+        'd%P#kr4JUW&^)G{fYTRNq0|Td<WvU1$t}xyI#N`~(;>8;r_)_usLJT~<Ga?cuNC#2j<;3&mII&O@%r1o_DUzpw_Z5u^!o5$TiZA`'
+        '$SB-6fvJ1?{~!7Sp*T=LaS5TgL{O9;tzbqcJjW59LXpxlsPxR1QdPGnyR+^<yY4AeI@MpdCwu$4r%~y2f8Cz!?dvY1(sF;@p6u=G'
+        'o<XHE{dIe?x37B^mCp9p?aAK0?m1LC*IBnbxSYrA^X=@7!x&LZeTfCKU%xxML;orkT<zEI&hF5^fdx1E^}Dk-e%sc+i3K<N^}Dl6'
+        '0?8>nfA228n9s^j5HX)3UOty!B2`A(EGaNT1i4!{+IRpn+g#ZA7XJEgjQ;7EK^H1Kb0gE!S;OJ~c@Y^>m=22ae=a=Ib!mAFFD*FK'
+        '+ks=7Fwu8x?j*|oOQydrE{RaY?(IIMTrNL!Jl%5yrzldaf|^w5JS~Ij_^pcdP%a%joL`t5>@TIt+CKrLGr%*LA^-p'
     )
     assert isinstance(_MODEL_, _pydsdl_.DelimitedType)

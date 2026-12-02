@@ -3,7 +3,6 @@
 # Source file:
 # /home/runner/work/packaged-dsdl-py/packaged-dsdl-py/submodules/zubax_dsdl/zubax/physics/kinematics/DoF3rd.1.0.dsdl
 #
-# Generated at:  2025-09-12 07:48:17.111028 UTC
 # Is deprecated: no
 # Fixed port ID: None
 # Full name:     zubax.physics.kinematics.DoF3rd
@@ -25,8 +24,16 @@ if _NSAPIV_[0] != 1:
     )
 
 def _restore_constant_(encoded_string: str) -> object:
-    import pickle, gzip, base64
-    return pickle.loads(gzip.decompress(base64.b85decode(encoded_string)))
+    import pickle, gzip, base64, pathlib, io
+    class _PathNeutralUnpickler(pickle.Unpickler):
+        def find_class(self, module, name):
+            if module == "pathlib" and name == "PosixPath":
+                return pathlib.PurePosixPath
+            if module == "pathlib" and name == "WindowsPath":
+                return pathlib.PureWindowsPath
+            return super().find_class(module, name)
+    data = gzip.decompress(base64.b85decode(encoded_string))
+    return _PathNeutralUnpickler(io.BytesIO(data)).load()
 
 # noinspection PyUnresolvedReferences, PyPep8, PyPep8Naming, SpellCheckingInspection, DuplicatedCode
 class DoF3rd_1_0:
@@ -151,17 +158,17 @@ class DoF3rd_1_0:
     # Eventually we should replace this with ad-hoc constants such that no blob is needed and the generated code
     # is not dependent on PyDSDL.
     _MODEL_: _pydsdl_.StructureType = _restore_constant_(
-        'ABzY8LD0i!0{^X5QEwbI5WYZ?OVU6Zg%$}Ry6{kfs%~0%pejg|Bpje4X+!~4s)FlXJ2zH#?Un64?g~ZZfvTx25h>=k@bkiW_bzv#'
-        'xfTiTbh@!;=G*bi_j!Mt{`0S9qx!fjMV}d##l&zeXeJ)fB;zqjRbD6~EcfoUdsdgJEj9nHUvPiyKRED@{i>TGlIG~Y@~BK`FD{^O'
-        'L~7!FA$d-1FgI1}Bh9><BVDeIP|`!gHGde`$G$z)Zanb^-d!NnS}l^&a^rUqdqP#GQQpn81kc#0ngznBrNo93;gxz5W?o#}hmv_{'
-        '!u+rfSj1<;#X<7Qq$&z6a$!XmtC(+PirTY%xj+(ONycTzf^SDySxSv1xnfw^+wSttFg>Kj8|d2#E^J5RcmJ(-ZxCatWK^?ppr?qF'
-        '(~cCjWZ}Vknx+=pXt2GlfsGi?mK)=rlarH1d+G_omI-!au9|6xbkl^X)VoG-oSqoo8CdVOBX|$4!uwBQ6|TJmw97M<3fuRv1~<xt'
-        'yOptVlB8erB*4b-7JLjhOY9Njh2|->ocTldI@uFF&PbuOC4%{Fw@i#Gb;{9^aZ*t1fNO@oOeA>v9Xv;GC+r?$$EVitJfH#@XLTth'
-        '*SP*k>3#1m7Bt<b9nP+YNnS6o$W6Ck$^^$zX2>?TP%(rAH?pc)gh$ncLHCF<-YwOniEqX?;wr(0fvpgr25Zz@+CY`ANVz|RHMhQ{'
-        'x;)3-h-ON5A}S-=6DE3)bIbK^q;#Z}rC}fuO;l+|5t=eV<!+28sM=QxQX*C@ke3uXJ770=Z&uACRuQd~t*{LC1gZGhD%^q3VI4ML'
-        '6Te?T3%;z*Gfk2VF|H2TKVl)C&i-@l-Qv2i-&E^+xE$!fy-HN!T{H>A^z%ez0x7t%#dC$)3T?Psa80e!BQ?#E6a)$#h+EpBj0xF!'
-        'E(jRVQ;WDu8%hRd$#Wsye2s|H3Y{Fw+#ADK+Agz<>i%=tv!qM2lKVgWYCAeI30`hRT^3$vWrEGig$%Ms0|$gglT=)znBATWX^kU;'
-        'V&=Vq%IYHAMj3T0bm$LZxk=!c_8oYPzhB1^;UGl++@336;5SJn%;|(0J`m-9)c7JzQ=WxZRJVAobGQ{?4q+LN;8_W`58;z-`1D*}'
-        '!B_Bgr5=1AoK+8O{a;FfyZ=%c;hn_c`-uX8`|zM1$B*Z-W3-pmVQLbO!lb6oPO2W@`Qv_wK@Uek!zrKL4#SQA24b9K;KBz000'
+        'ABzY8000000{^{LZExH}5WYZOE^VNV!i$6uHGC+ks@g4l009!HfqXG}Q40~MineR-=4KV!YwgQ%7YV8PKxxoQRLb&u!>oOmyO5+H'
+        'QLuEn@y^WS@iWhipUnPo(CsvryHO9BW<^XiSArJefMx}cNiNG;YGJr{uRS!%=Ef@i-LU5V*xx$zKl@cTM=DyP|HgsM=pe3Ps70>h'
+        'eNpj}nqYn{*FRRwyDsT-rG>0Kblk$u$UgSzOxk(s552oes4+@p)^P225&M#=PNTe=TNk`wlWMLIMhzt<lnAf1hcNfz;y$XFhXq(1'
+        '*8xlTY`8v3Ub(D_T8UB^(Z?zl*9%F_SzfM^Oc+w|s%OBb5muH{ZAd8@R`#xYYkQm?(&9DrZ3Gw6(fP$c@a_$w4XqeeY#Qhp;*_*k'
+        '31eA!@SdW%K^isEyFRiJ<G1C`^mTG_(n)8YBCO4jjc(J^5b0(Kleu@D;5dC_cyDCApGNQj+=LIG!7AMT8_+&4WG>9mLjreg#@)(P'
+        'J4rTdbrN7>cn3a#dlorjyjDD?hBJTUUMG8Ez!|BfGDI-H>6VF>R^=QW1t&E{2HZmUD@2BGzm4xP*bb-1-l+s+$rEL(imT)&srHka'
+        '=KHkA*`3h8JN5AVfwmcT#1>p9jYLRrv}Q6=OEOVQ(yArC7vGITpl>?0LV#*4PVveFjr2v%{ShSY{)X)H5>F#q$f_67Dxw3Sqemq-'
+        'T<u0uMM@ePIuX%KS~H1IlnGkx#@=0TcxxxILacT&=9&@%8Eui?U73{W-TX+_+`ZkfMvNp%O4DFzWC1n!rQ3SRjJ0&klB~cIZjPsB'
+        'qFyA&{Po_urTfBs+uT3I+tK{ESBb2>i!KAv!!nbFK<Tb*@KWMT1{Sw!uBee}GKKRb2Z0L$cHFgX%9yBn=Yrr7{BUaRxHs2i6%<)r'
+        '2<aAEL~M3w#8l?)6vnkpTNG3c&t=b(J}oTwzx&lRdag5EigjBSu0fk2d8Merx<CU7MPq?9bW_YuyCJRfT;mepgPK;&0^P*%D;spE'
+        '$FN*ypwq9w;LlDa!XQMev}<4B*I6^rvl-QVG|c~UH!RUS=S85R+5YW*fKLO=6Ig~{;n2coNAUS3e1Wq3p9UGfNoNNc)?U`o!Z-hL'
+        'M#FcJL;7FMB5c8fRvF)4DAdVW-iGa6Cg~qhG&5&K(`xBr<vqrr$CIG3;LaWgoyC6wJQ@3fg$Muu'
     )
     assert isinstance(_MODEL_, _pydsdl_.StructureType)

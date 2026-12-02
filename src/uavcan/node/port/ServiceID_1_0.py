@@ -3,7 +3,6 @@
 # Source file:
 # /home/runner/work/packaged-dsdl-py/packaged-dsdl-py/submodules/public_regulated_data_types/uavcan/node/port/ServiceID.1.0.dsdl
 #
-# Generated at:  2025-09-12 07:48:14.473565 UTC
 # Is deprecated: no
 # Fixed port ID: None
 # Full name:     uavcan.node.port.ServiceID
@@ -24,8 +23,16 @@ if _NSAPIV_[0] != 1:
     )
 
 def _restore_constant_(encoded_string: str) -> object:
-    import pickle, gzip, base64
-    return pickle.loads(gzip.decompress(base64.b85decode(encoded_string)))
+    import pickle, gzip, base64, pathlib, io
+    class _PathNeutralUnpickler(pickle.Unpickler):
+        def find_class(self, module, name):
+            if module == "pathlib" and name == "PosixPath":
+                return pathlib.PurePosixPath
+            if module == "pathlib" and name == "WindowsPath":
+                return pathlib.PureWindowsPath
+            return super().find_class(module, name)
+    data = gzip.decompress(base64.b85decode(encoded_string))
+    return _PathNeutralUnpickler(io.BytesIO(data)).load()
 
 # noinspection PyUnresolvedReferences, PyPep8, PyPep8Naming, SpellCheckingInspection, DuplicatedCode
 class ServiceID_1_0:
@@ -108,17 +115,17 @@ class ServiceID_1_0:
     # Eventually we should replace this with ad-hoc constants such that no blob is needed and the generated code
     # is not dependent on PyDSDL.
     _MODEL_: _pydsdl_.StructureType = _restore_constant_(
-        'ABzY8KG4Hx0{?ZD`)?FC5XbMxJrf8CmxdAw*-)TK+APo~ZFz+tB(x1ggjW5bmF3-a&K7&SE8Ba`RjO2eC{iR#T`BHA+h5x8-XzCE'
-        'x%=T`dpvV9<F9>xHvajyRjWQ`IUmI;PJE)66f_aP(=cH^iLybSDWRD)XLhwLB3(%KVw5v`XxCoZKkTY$l9Ud>zEsd*L{mS_V&><W'
-        ')c!7$LlLnjkF4pCA(KjEspU1({t3s2HmC=+*Y=e)GlXg_MObL2?5_~^goKWFS<`$hSQ1YXnI<vSlxUaTN$$B61EIwbcJzKsmFTA|'
-        'ev)d|XY%c;W=JSBNm$y~+y-3;9#N&q0E)AG!7T0^1#)iw7TC6(2`Z}nWuIHKK$NCwOlACLpo1dhP179Gq<{<>B+ephY8F;!O=l}h'
-        'osT|Fg7^3$jxGdUzQix{<#B|m?aiMpU*T6wi(s%zM+LL}Tr%bQ`&PM~=TyTQO^(9zb<^FGG;*s7?2mB__U-@bLH#w9p~50$ruW9#'
-        'kZ?3UZ<m$F=lL4HRzSC62EQ6n&0>3CX33t|XEAXqAR@L;%{)<AAtMHcgpr&=FHGAZ5ur8R9njeRj$1v1-q&wHZ+PZJ)sjV;G70nF'
-        'GWpV)xtvBXX`jU#uGo!yWcj9<Rz(O0QzRfAb1^T%L_|cgev!C*CaM5yYb;WT=VS_SDOz*xSgQUl|EBL^TkVdqM>tiGuVkrqQgWN@'
-        '0ben<(PIN#yce8#lBRv8JlN^QY)^o$yl~`cu&A6xVoyX>|9z;TYT)>4r4V<l_Y*SfPA(BM=c~>Uoe`O3x(cJ9A)v@RtNbp%$M5q8'
-        'd=tJ8`4)dv70@7I0(D<MQpZG$P>z0gZq4b3LjO?BciFKL%@oOUYrK<!sL>$Ipy|-BZ8pf@vbj>9<xEnY$;qW^k%$Ypviuiwc8A8X'
-        'Nc-<?;?!B67D+<o=v^yc|J$wx-BN|{qU7TUHs}-~)Hx8T4d&c{?z=&oRGOeJXi#^4wK6z`oN}y}K?CPaoVOesWzcp!RR$fjcOBbh'
-        'FzwhXgBizW8Jx!bXB?->U>5z(V!S!@pLd)qgLB9pasl}PauInR`62QGatV16`4RFG@-lK6=^<B;SCAhguOhD@uOmM}t|Hfv>&Q=$'
-        'pCLDpKJo_gCh`{YbL1DuFOgp%zeaw8yp8-8`5p3m<Q?Q)<UQnl<byE_c)#IYq-piHgKMFC-TeOn@cVra1qT2C'
+        'ABzY8000000{^v@-)|f>5XbMD``NT<!iAIu+H49fNg%r|KMNEJw5n7sDN$2UUy$Y9b<S4zc2~Cd$RUB~1C=6KVx^eB7sj`fTz@E!'
+        '+{?%Ic;;rtUwi*-{d2F|nEuRKF-cUC`b04)XexfAQObN0=c6K5LNja5?`c`ax|Hnkq+s^QZa%ZW+YQqu86AOrwWQ;iW`33@%rA1O'
+        '{XHhfB4!WnS<@q9CY8uD%NwTqGmejJ*bE!b?K5lU3DsJPsMJi^Um)x$37zb+rhQ+qG?^uGmLybDqFr{UxffE5gcf7iG59G{Vwkby'
+        'L8jS|$(O5|Cy~%3W!X@38}=c1OqC`hD9-X_v$A^}$hrA<!M5W}P*LMA`^cJQqBPACDw7uj9hMPqoA#KdC1lVdNgi9%u&}yddUx~8'
+        '`RJ1*_<*nA=u+6{tNaRIt0T<qeD}oib$-=!2nM@+TrfK*BvY=xFO}PSL^Z6@^f)}<GW~r?W4EfnejmqR-}$#0HlIToDk>vp1}~fq'
+        'i6-@VyR1CE#5ei161tTz_}7?fme@nHK=#D}ONdhe5s7_hmWawr88a}Xj1&}lVY&{fh^*=Fg2oPZ-RhAwe*`=qu|Sqt#$@noE}sSk'
+        'ji1sXOSWB!+r{Md1yx3HHf73GP?S+BVj|hFOkF}VS*W1aXy7y&xa@)xjruqJ8@`KXr{^~yoGM6EvP?S-xlQ(vubW%wu?;TXW6nHD'
+        'vmsL+?DP`0FF;UUH1RZ8RKa4gFXCzAeQOq{ovZIu261blcj}x#4lXNz%L{rkyFJWYoVJYUoX9-a(=ZBJ08+ed=>OiXx+5(TrJ$4R'
+        '$2yzI8v3JOom+G6d!c`r&iB}frp+A53v0a7f~d(T${`&%fE_l<;o7?1{a7$bbuMSuvqNGo;PUf5b77YziO7bpZQ@Uy^<kN&R8C&C'
+        '@~yw^M%b@Z1aDJON3db9jG)eu$ZWXi2K2xUx@6ib>Vk$%=hvvhGsro|W)-$@-o|;yu~mg#$1_#fLwnz`TZLyGJ5@OE*sj8Jxc|K4'
+        'Too>$-vx}fi2h5Ci&gjra)4Y$zKL8xUPQiyyo6juzKwhbc^P>HxrX$R>&UCfcaiTQuOY7^-$!mBH<4S&50D=sw~;<FK;A&!M1F+)'
+        '82JhEQ{-pJ&ylx~Um(9keucb^{2KWU@(%Lbnk9S*;Dx2x^aF-#k$Wfo{{V<xYoAXC000'
     )
     assert isinstance(_MODEL_, _pydsdl_.StructureType)

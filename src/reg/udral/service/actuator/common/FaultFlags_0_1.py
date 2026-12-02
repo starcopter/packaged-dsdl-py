@@ -3,7 +3,6 @@
 # Source file:
 # /home/runner/work/packaged-dsdl-py/packaged-dsdl-py/submodules/public_regulated_data_types/reg/udral/service/actuator/common/FaultFlags.0.1.dsdl
 #
-# Generated at:  2025-09-12 07:48:15.253556 UTC
 # Is deprecated: no
 # Fixed port ID: None
 # Full name:     reg.udral.service.actuator.common.FaultFlags
@@ -24,8 +23,16 @@ if _NSAPIV_[0] != 1:
     )
 
 def _restore_constant_(encoded_string: str) -> object:
-    import pickle, gzip, base64
-    return pickle.loads(gzip.decompress(base64.b85decode(encoded_string)))
+    import pickle, gzip, base64, pathlib, io
+    class _PathNeutralUnpickler(pickle.Unpickler):
+        def find_class(self, module, name):
+            if module == "pathlib" and name == "PosixPath":
+                return pathlib.PurePosixPath
+            if module == "pathlib" and name == "WindowsPath":
+                return pathlib.PureWindowsPath
+            return super().find_class(module, name)
+    data = gzip.decompress(base64.b85decode(encoded_string))
+    return _PathNeutralUnpickler(io.BytesIO(data)).load()
 
 # noinspection PyUnresolvedReferences, PyPep8, PyPep8Naming, SpellCheckingInspection, DuplicatedCode
 class FaultFlags_0_1:
@@ -55,16 +62,16 @@ class FaultFlags_0_1:
         """
         reg.udral.service.actuator.common.FaultFlags.0.1
         Raises ValueError if any of the primitive values are outside the permitted range, regardless of the cast mode.
-        :param overload:               saturated bool overload
-        :param voltage:                saturated bool voltage
-        :param motor_temperature:      saturated bool motor_temperature
-        :param controller_temperature: saturated bool controller_temperature
-        :param velocity:               saturated bool velocity
-        :param mechanical:             saturated bool mechanical
-        :param vibration:              saturated bool vibration
-        :param configuration:          saturated bool configuration
-        :param control_mode:           saturated bool control_mode
-        :param other:                  saturated bool other
+        :param overload:               bool overload
+        :param voltage:                bool voltage
+        :param motor_temperature:      bool motor_temperature
+        :param controller_temperature: bool controller_temperature
+        :param velocity:               bool velocity
+        :param mechanical:             bool mechanical
+        :param vibration:              bool vibration
+        :param configuration:          bool configuration
+        :param control_mode:           bool control_mode
+        :param other:                  bool other
         """
         self._overload:               bool
         self._voltage:                bool
@@ -100,7 +107,7 @@ class FaultFlags_0_1:
     @property
     def overload(self) -> bool:
         """
-        saturated bool overload
+        bool overload
         The setter raises ValueError if the supplied value exceeds the valid range or otherwise inapplicable.
         """
         return self._overload
@@ -112,7 +119,7 @@ class FaultFlags_0_1:
     @property
     def voltage(self) -> bool:
         """
-        saturated bool voltage
+        bool voltage
         The setter raises ValueError if the supplied value exceeds the valid range or otherwise inapplicable.
         """
         return self._voltage
@@ -124,7 +131,7 @@ class FaultFlags_0_1:
     @property
     def motor_temperature(self) -> bool:
         """
-        saturated bool motor_temperature
+        bool motor_temperature
         The setter raises ValueError if the supplied value exceeds the valid range or otherwise inapplicable.
         """
         return self._motor_temperature
@@ -136,7 +143,7 @@ class FaultFlags_0_1:
     @property
     def controller_temperature(self) -> bool:
         """
-        saturated bool controller_temperature
+        bool controller_temperature
         The setter raises ValueError if the supplied value exceeds the valid range or otherwise inapplicable.
         """
         return self._controller_temperature
@@ -148,7 +155,7 @@ class FaultFlags_0_1:
     @property
     def velocity(self) -> bool:
         """
-        saturated bool velocity
+        bool velocity
         The setter raises ValueError if the supplied value exceeds the valid range or otherwise inapplicable.
         """
         return self._velocity
@@ -160,7 +167,7 @@ class FaultFlags_0_1:
     @property
     def mechanical(self) -> bool:
         """
-        saturated bool mechanical
+        bool mechanical
         The setter raises ValueError if the supplied value exceeds the valid range or otherwise inapplicable.
         """
         return self._mechanical
@@ -172,7 +179,7 @@ class FaultFlags_0_1:
     @property
     def vibration(self) -> bool:
         """
-        saturated bool vibration
+        bool vibration
         The setter raises ValueError if the supplied value exceeds the valid range or otherwise inapplicable.
         """
         return self._vibration
@@ -184,7 +191,7 @@ class FaultFlags_0_1:
     @property
     def configuration(self) -> bool:
         """
-        saturated bool configuration
+        bool configuration
         The setter raises ValueError if the supplied value exceeds the valid range or otherwise inapplicable.
         """
         return self._configuration
@@ -196,7 +203,7 @@ class FaultFlags_0_1:
     @property
     def control_mode(self) -> bool:
         """
-        saturated bool control_mode
+        bool control_mode
         The setter raises ValueError if the supplied value exceeds the valid range or otherwise inapplicable.
         """
         return self._control_mode
@@ -208,7 +215,7 @@ class FaultFlags_0_1:
     @property
     def other(self) -> bool:
         """
-        saturated bool other
+        bool other
         The setter raises ValueError if the supplied value exceeds the valid range or otherwise inapplicable.
         """
         return self._other
@@ -302,23 +309,23 @@ class FaultFlags_0_1:
     # Eventually we should replace this with ad-hoc constants such that no blob is needed and the generated code
     # is not dependent on PyDSDL.
     _MODEL_: _pydsdl_.StructureType = _restore_constant_(
-        'ABzY8KhVQy0{`t+ZEIXb6i&>0`jV8?iWTexr6$naRjPtkkhEBlZPI9J@q;qXy>~V<X7<kQ%-l^@5bOtq!jy`=ei8g-{tiKWL7%z1'
-        '+1>1JAyx2`2_g5MIp;ZN&OGOt`}On>KcAVXe*C4po!V4I)N&)4l3%h|@rWk6nQJQ@Fa4QaXNtrXhTm!DynI})-!H!^*Zd64SQG14'
-        '4Bv~2)G!qRqa_m_F}O3QO$3;x&Z3*FQ0}H;d$#oRw8f2;IxEG5pS#<Aeq7ck>XYA=_e+0@GUtqp3&(Bw84^9A#GY5_XKqTa(tc@+'
-        'G-Zxa7wUadcy44<I@yB9sq0!R&a&hCJ4IvZsN&h46J>o8pb4{%Hg(ENao%6pIRXe_(G9F^g{82QZ_1BKf1X;$vXq&05a>Y>iy1$!'
-        '(FCPgTKZ|4>ZJ6q-w~Vy3z3$v80%#B_9oGWpuIffhB@?!#9ZkE;zYF?l>l4rlq*)mh3?by^+|D2yeKYpa?Q20a%>Mpuln`fBF|Nu'
-        'bWQzS$ny`N&ownpnL6IgLxG@3NHTGv*b9lyoY6}05rE5g`tSd?#Q7Ft66x9j_-be}i>+3m4LMpNx=~>s@BUL|S#0t|uuLXQg*<Qe'
-        '4l`j{rX30=sR30ok`{p0gpqy(X)vj<)sv-KXvw%khLEWiG7UiW7K!56AK`}y=c#?V-JHSEG~`~<PxJDPK}%>-Q(7yty>KcrYhkR?'
-        'lVP9k9(#9=R{c9+2ZrA(xOE&2>nxM79P)(jS&&wnuo}0ko%Hl2q&(|S@31sQF~?OvtoV!LN57>d25<f@{tb>iN}aW+QAA=@L?_wI'
-        'j7Bx4YS6aM_z{sh1X{y!r`l}ToF}p&ll4$7_bUVPM&ouzL<2Sv=fo@GC9xsa#Z^%gZ;3a=yW*O7Pi%_1cwc-dw#4V+(*nYj^4#!*'
-        'p(Eu3f0j1nAx~*&5yi%~{W)rNVG@o7#c9qUJAN+wQ!+07!VZM}a3@$FL*^!H&>*3MlFynVgVNyrK%4#2FXt@ThfJg!p^F<iW+?NE'
-        'wuo^!g@QW!7xE%jGNI6@LWO$z!i&`@m?6&9-GB<Zw*xwVbbd(Lxgkow(!V33SEJXWkg;?@M^~s|7P~M!bMy$~fmr?I<H?DMO%MhW'
-        'l2o)r`%~^POkheQz>!A413^;^hYNJgjRpmpHaH@xPpK|&aA?Vtn`m)!03$Hbaz_pXMmV@9+8Azgouw5jGdM-ZO>f?$LjY@l5|xkz'
-        'Cv1R`H4Nc8VIhA*X8rUXu3THRoD<<(Zr`recorSVeVOxAvPhe~T6nAN0+seqX+TA-7IG7EK)oDBAD0mcgdC{-%CT(<&Xg0x3SFp_'
-        'bR}y0_SOg6o3|pId_~L7S3riocP`?mInTv`JD>aKDi%_wsnOb1;1=Y90LV4*h1eHLG)0DAEpl<MI`(NAD{$!Y(FphNP>{e4znA{>'
-        'b?I(Z@4I;Ij<labt4dFv1Y+CGScAY|*%ohV2t**#?W()jPVZY_mL@_%Tf{@Z)D@c%C-J>_)O&j9pM_+G5zWRz`h^Z6NF7=`5IGL*'
-        '$BsVz^uOnS<B3z=E|g-XJ#ucd6qjAW%SYu}eeydS<9jym5CY$bMGV?DWfndc@xTtl!yK*Tl7;9+$`5mvRiC`uxI%vE6!Pm48pr+f'
-        'd;J;l2mb!V!e7DZw*Wk99v?der>W7{A@lgyX*f-f#txas$IifMW;AxlJU(_7PP3!2L+0_Zb8wm)jU6(NkDZ6p{Alcud3@{woEAo7'
-        'hs=Yqv%T0QI4zCF4w=X2U53;0VC;M`YPN9^M}GsQyLX%B4FCW'
+        'ABzY8000000{`t+ZEGDx6i!TXbCbTMq*m;Qc7jq9Xm*vVpcN!7R^&EmG_m+W9cOpv-WfW(v(C)k<O+f<z7QB_vE!c<#25Slp4q)`'
+        'xqAz#qMr<eyL;w5&pC6>GiUaj`JXPIohkq9mAseeL<Cq<#fjiwkx0-0$1=^O=7u_ZX3wZ1Hie@5y_~uyZsURb+O69KoRJjPuPNFI'
+        'ibN3+07sX{G$7zkj8p;8q%sR`lR}u=f^@XAP28nQbD23dV;ArBpP#taOl$Ug_rTdxm>8pYR2Zt=XAtNqDGt4yUAWDuNJgnG<AfN3'
+        'jnDUK@Lchf8{P$vQ#Yj)lw`;EcM3<`U_rBvVXid`q%qM3r!t|AU9cB-2Lv7#+=8`jzvOrFo%_hy3s@VHB}66TL`Ox$7Hm^O5ria('
+        'v-3ESv9qu5Gm5+gag9g>>uB%p7Lp1<d1*!!F;FKIQ6UeIVdZMzfNZ5om#wmk{ihdOv+NSP%&t_i7Q0dy(t)Jc?8aV^=c0%Drco@2'
+        '^Ear^rxLo14NY^OAV|aqnK=>mVk|SGq!6@5aCLw5{!deEb^#M})APjFeUV9|r2yHW!3vV?lJj`=pDD_6N@GSc9uwi?yg6)UOtMTG'
+        'NE{^!q>`be0BVT{8X-`dZ~<FAS*WEhk18?vNTH83Mm1bSg2Mg~J&Y+$^t0{e478@rJH;r>%eTfYzDOz8nr9u~6`pnBSS2UpKHYD7'
+        '{~WE^cl-_%{j#9iP$*cnjQp~X<Ey7Zv{L!is8{Y}IA46ov-b2ZNfJor_!MBP_R{pD-<2E=Uh^LOj30SOwV@$L7O*uIoMbZ#60%Wc'
+        'fp%m@2STa@v<~e~q}tRujd`2L8$MfVSI5R1j(XJ)_1uV^XRolA*e2Ux*ICHkVsEf_*$ws{+hQ&DKKqbuvoF}E1q`Ny=8DDyD&mgp'
+        'S={D_G{L?^7&f+J&tokM6;oIc6z2rSj$QOWf=A9S?ZRL`-1XKc&OQ#AOlhc!3}#GtAl3aaC-Hq44#}pk-Dcja8*~vte+of$m=}@Y'
+        'F@_;k2%pes^6C(bVR<ox{fi+SG%l<zhH!K-1g{3K1)krP!*dlgq9JufGlTnRcf{5{`FM6_W(!mTb0aRb2sKZrffEGsXnQ);_I#kq'
+        '1WttU8qJl2zNgwd0&1kAKCyS`@`S2jd25Wr%TH5-4j7zU?;cB~sLo}Ul&nNS>kL)HL&gmNNE>uePA~5S8z5*MPTmG0K7N~LqwtkL'
+        'ZY*m`5i=&&Z-*hxf&+e^=QQCYkg5~<w{Q<w@sJgJR>)PujPWsGWEnW`a04N)!m-@19or_OL>PuNlZ8l7e=hCZ-Tq)_>rUY8N~y)_'
+        '>d&C=)$Kb6U4$F9>?6o%&<oof^wQZz)lFxY$1ZwmUnr%Ajl@byQ<7_t5}bN&KmT`SSBYpIM*_Y$t`4Ta=o$t|naOu&Pv7L`PWiqE'
+        'ul=cD=b-S;qNkDQUK&Zr1vI-&QwcN1%kpm7D=5zJbE1J`#$i0MhxS~5Ue%n~5A56F(?k0_OkID<v#FGJsbYj9;u|%FJetDxs2XuU'
+        '{_pwUctV$V3L%K<)%w=Ja9<YGJ#y=<*~dD9PvX211bk)|5y&>>ng8O12Xg2i7ICS2;?c{P9_Az~znXX87W%nL<d*>(g)8j0)^qH4'
+        '`2PbI{`5}2dg8iyI(816=IYo9^K|SyIL+6w6XxmI1#nuZV<*hhu?=u))Ugxh>DWbZTC8Iy%+s+=aB9}E6XxmIC2(4*V<*hx*v1fh'
+        '4xG-_u@mO$aaX`;WgOcq>Si4kQScYcB&a<p4gdf'
     )
     assert isinstance(_MODEL_, _pydsdl_.StructureType)

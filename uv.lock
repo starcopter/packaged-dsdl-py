@@ -1,5 +1,5 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = ">=3.9"
 resolution-markers = [
     "python_full_version >= '3.11'",
@@ -239,11 +239,11 @@ wheels = [
 
 [[package]]
 name = "pydsdl"
-version = "1.22.2"
+version = "1.25.0"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/9d/d2/1444a2edcd7cee0c0bd8aa3629207874690ebbc8c2a0f37511a3c2348f0c/pydsdl-1.22.2.tar.gz", hash = "sha256:e85a6370e80f7bf538c01a7dfb0d981630e75d3dee733c86eaa5aa676ce4bbc9", size = 98795, upload-time = "2025-01-10T22:51:14.948Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/1d/6b/ff46defb0a7b18357a1e027b8b5d05af8f749f3d425df775df39a487f173/pydsdl-1.25.0.tar.gz", hash = "sha256:c326c6c80d6dad28ed8d4533f787ce94ce304164184b46cfec524b6889373de7", size = 127670, upload-time = "2026-07-28T10:28:52.154Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/79/d1/b98db02d182d68459657bc218d84bd9fe300dea5c6b5d73a050b69f8ce2e/pydsdl-1.22.2-py3-none-any.whl", hash = "sha256:214059a037da7ca6e02b1660f96e07823e393288d399ba7e9641e249dc6d3eec", size = 115109, upload-time = "2025-01-10T22:51:10.266Z" },
+    { url = "https://files.pythonhosted.org/packages/3d/9e/03c68cba99f730ba103d69ebdf3cd25c92545fcad5efd7ddcdef8c017e97/pydsdl-1.25.0-py3-none-any.whl", hash = "sha256:2bc7c46813f4c3e3df928aff3546844f5f6a8400cca5e81b241c7a1e4c23ba9c", size = 145302, upload-time = "2026-07-28T10:28:51.057Z" },
 ]
 
 [[package]]
@@ -318,7 +318,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "numpy", specifier = ">=2.0" },
-    { name = "pydsdl", specifier = ">=1.21.0" },
+    { name = "pydsdl", specifier = ">=1.24.1" },
 ]
 
 [package.metadata.requires-dev]

@@ -3,7 +3,6 @@
 # Source file:
 # /home/runner/work/packaged-dsdl-py/packaged-dsdl-py/submodules/zubax_dsdl/zubax/physics/kinematics/geodetic/Point.0.1.dsdl
 #
-# Generated at:  2025-09-12 07:48:17.163578 UTC
 # Is deprecated: no
 # Fixed port ID: None
 # Full name:     zubax.physics.kinematics.geodetic.Point
@@ -17,7 +16,6 @@ from nunavut_support import Serializer as _Serializer_, Deserializer as _Deseria
 import numpy as _np_
 from numpy.typing import NDArray as _NDArray_
 import pydsdl as _pydsdl_
-import uavcan.si.unit.length
 
 if _NSAPIV_[0] != 1:
     raise RuntimeError(
@@ -25,8 +23,16 @@ if _NSAPIV_[0] != 1:
     )
 
 def _restore_constant_(encoded_string: str) -> object:
-    import pickle, gzip, base64
-    return pickle.loads(gzip.decompress(base64.b85decode(encoded_string)))
+    import pickle, gzip, base64, pathlib, io
+    class _PathNeutralUnpickler(pickle.Unpickler):
+        def find_class(self, module, name):
+            if module == "pathlib" and name == "PosixPath":
+                return pathlib.PurePosixPath
+            if module == "pathlib" and name == "WindowsPath":
+                return pathlib.PureWindowsPath
+            return super().find_class(module, name)
+    data = gzip.decompress(base64.b85decode(encoded_string))
+    return _PathNeutralUnpickler(io.BytesIO(data)).load()
 
 # noinspection PyUnresolvedReferences, PyPep8, PyPep8Naming, SpellCheckingInspection, DuplicatedCode
 class Point_0_1:
@@ -45,29 +51,23 @@ class Point_0_1:
     def __init__(self,
                  latitude:  None | int | float | _np_.float64 = None,
                  longitude: None | int | float | _np_.float64 = None,
-                 altitude:  None | uavcan.si.unit.length.WideScalar_1_0 = None) -> None:
+                 altitude:  None | int | float | _np_.float64 = None) -> None:
         """
         zubax.physics.kinematics.geodetic.Point.0.1
         Raises ValueError if any of the primitive values are outside the permitted range, regardless of the cast mode.
         :param latitude:  saturated float64 latitude
         :param longitude: saturated float64 longitude
-        :param altitude:  uavcan.si.unit.length.WideScalar.1.0 altitude
+        :param altitude:  saturated float64 altitude
         """
         self._latitude:  float
         self._longitude: float
-        self._altitude:  uavcan.si.unit.length.WideScalar_1_0
+        self._altitude:  float
 
         self.latitude = latitude if latitude is not None else 0.0  # type: ignore
 
         self.longitude = longitude if longitude is not None else 0.0  # type: ignore
 
-        if altitude is None:
-            self.altitude = uavcan.si.unit.length.WideScalar_1_0()
-        elif isinstance(altitude, uavcan.si.unit.length.WideScalar_1_0):
-            self.altitude = altitude
-        else:
-            raise ValueError(f'altitude: expected uavcan.si.unit.length.WideScalar_1_0 '
-                             f'got {type(altitude).__name__}')
+        self.altitude = altitude if altitude is not None else 0.0  # type: ignore
 
     @property
     def latitude(self) -> float:
@@ -96,19 +96,17 @@ class Point_0_1:
         self._longitude = float(x)  # Range check not required
 
     @property
-    def altitude(self) -> uavcan.si.unit.length.WideScalar_1_0:
+    def altitude(self) -> float:
         """
-        uavcan.si.unit.length.WideScalar.1.0 altitude
+        saturated float64 altitude
         The setter raises ValueError if the supplied value exceeds the valid range or otherwise inapplicable.
         """
         return self._altitude
 
     @altitude.setter
-    def altitude(self, x: uavcan.si.unit.length.WideScalar_1_0) -> None:
-        if isinstance(x, uavcan.si.unit.length.WideScalar_1_0):
-            self._altitude = x
-        else:
-            raise ValueError(f'altitude: expected uavcan.si.unit.length.WideScalar_1_0 got {type(x).__name__}')
+    def altitude(self, x: int | float | _np_.float64) -> None:
+        """Raises ValueError if the value is finite and outside of the permitted range, regardless of the cast mode."""
+        self._altitude = float(x)  # Range check not required
 
     # noinspection PyProtectedMember
     def _serialize_(self, _ser_: _Serializer_) -> None:
@@ -118,9 +116,8 @@ class Point_0_1:
         _ser_.add_aligned_f64(self.latitude)
         # Saturation not required due to compatible native representation of "saturated float64"
         _ser_.add_aligned_f64(self.longitude)
-        _ser_.pad_to_alignment(8)
-        self.altitude._serialize_(_ser_)
-        assert _ser_.current_bit_length % 8 == 0, 'Nested object alignment error'
+        # Saturation not required due to compatible native representation of "saturated float64"
+        _ser_.add_aligned_f64(self.altitude)
         _ser_.pad_to_alignment(8)
         assert 192 <= (_ser_.current_bit_length - _base_offset_) <= 192, \
             'Bad serialization of zubax.physics.kinematics.geodetic.Point.0.1'
@@ -135,9 +132,7 @@ class Point_0_1:
         # Temporary _f1_ holds the value of "longitude"
         _f1_ = _des_.fetch_aligned_f64()
         # Temporary _f2_ holds the value of "altitude"
-        _des_.pad_to_alignment(8)
-        _f2_ = uavcan.si.unit.length.WideScalar_1_0._deserialize_(_des_)
-        assert _des_.consumed_bit_length % 8 == 0, 'Nested object alignment error'
+        _f2_ = _des_.fetch_aligned_f64()
         self = Point_0_1(
             latitude=_f0_,
             longitude=_f1_,
@@ -163,24 +158,18 @@ class Point_0_1:
     # Eventually we should replace this with ad-hoc constants such that no blob is needed and the generated code
     # is not dependent on PyDSDL.
     _MODEL_: _pydsdl_.StructureType = _restore_constant_(
-        'ABzY8LD0i!0{_)kU2hge6mCo3ep6an$~Rp_X{)eMKLJ0e77!g;8cKx3kj?Dww6p2HyX)?3>02d%3r#VTI0<9IPv9qTiFf=2Vodas'
-        'pMb_h&)J>rTc}m<)VFD#Gjq<KIp@sGGv`+Ocfa<v6hAqdH2lmDZ6{-CK*L~_x*@Y2FRmwX76_*0_IZ)!p2$;nrI9dwS5Ms5H}$xz'
-        'IT5Xcerz>&>5853MizLPy%a>OP6djKEcO{l_FNo9Ldz~^nWb3}N1C_D&QFbeSCbaf`nA5TWv@epNCP()EYsIvjV+>Ex6-n9K478W'
-        'jH<`+si2O)P`CO#NrQSIf@QGiJ|D(ZJeydr;|9VBS+pp)CR5<jqnU8(kc{TTa%8Uh96z(CK{tac%;PJ4S<7K36EyN^>Th(k27c;v'
-        'F$zTP<H8Fm^#tUfL0!%p8GL+myXD{dJ^j7-6`OHc=Ps|wt`K&z47lC#V-I5eETw)xqw8oeP*#i&@ew2KB~yGKKg37ZxWy0ux02}&'
-        '<7lzWhL3HPNSl#r(#q+wM<Y86>>PH@F89&C8u)D9qajT-@8sR2m9*g5<$c%n|EwOhIuk6#TC~6fl|vhDpW`;l>wQ!6GyGHrm%?XB'
-        '$~-EVukXlyXCYW&zLUhMZ~|Y?%0VZK^VDOY2$_>mIP$U+Aq-qN?sLE<D|0w|7p_?AaX3&sM*8ST^C*HaWc!UcUD9$Oq23Z*Wd1R{'
-        'y2p}+<}<P<%U!sCc?i59_b0g<2A-3$#XQ7#npYmQ9p$!Z*_H+16t@m0%_WpW&F!-%?GrYxp#|RBA&1ip;!as4kS~@4kLf#nj8Dmd'
-        'q7)@3MxZXa>8}^+*>Fyn++7sJ5wVlTu_)YSkS83(3*-D_{s|}iBA<c3S$>Jn74ft?ZV2fdsVJ;TB@mr>eynBRhk>|QjOSr!$V_f?'
-        ';zUbpD<@f_?#56{NPmXaV<1SRp-Tx%sfg1iC3ZL-4}fNQAa~4B-w&e2O-4LI?Q9-G%8lo>;9;4DIn&?jaWbVc7aoJ8bfigF?n1it'
-        'AVRhUfv%v?=@dIo(Kl(u?^+aTGq?@0Rgrcxt|7K7(qXXE=(~)*+l+gRz8A4ukv=otj@YM2KVp|6JIwrm`F;>_yCORgdlVT$>{Mjf'
-        '*zGd@M-Yb<*^RhUkv)h5itI(~S7e`AXTR}tz^r!=u|ttV#@{Gnn<AE3{{_TRMP5Waq{v~!gNnR_ctDYt5%(){1aY4tV~Bed8Asfs'
-        '$OPhUMP5N1QRG#`U5Xqv@g74QQp7fKA4eQi<b;WT5^;wjubDhvH}!bK<ntzCuOe@myxunTJ!$egW$Ja><oOO_O_6s^zV9J!Q{;V<'
-        '_Zd^qDU<(&^4ySX2D!l%gKGxw8N6@sfx$-x9~*pP@M(!NU9CpgQwighaIz9ERKm4N;FYja32T*buM+N8!h=e9R0)qO;YlStH9`)}'
-        '0$WLFRCGvY&duENQKq3-f5ybw0J{y3SuPVd7>g{ynH9#sJXW32$jTVCLbl98YkX$@;)DgANnx^3m?YSlS@A+KMI*tYh}ssCH8wa_'
-        'wUR~M7=~yBPHcEC82<q8{1HCLkMjxsBcIIq^c{Y7mY>_iX|kti5uJi;Wvv+C<4|^tz?IFO5gLrDYt*v8=o^8hC!0LYuL38_?>{m|'
-        'R?($GkxpAxt8&y@f9H=D*;Yx|Jy#(9IQ3a-1)1gXIKy(q7A)=YvH~lhC@g@Os<O<UJ8MC=RyPi^V3ieqL)wUQQ#|-AtJ-9A&OXnf'
-        'y5JifOw$yeROmG@TBstnjhbJ>N93OuqgFQ2j60j(jGy?=MQvQp3by5(FRhbuvMw!cAnIMyafFX~^rwt3yGz1{#}MDTzw!1<x#(|O'
-        'S&CABqvC$vAgyqcSD`oh0{*`Q-4C-c@w^?&(C8Kz-D(;&@VVGL9hSxqVfNu><7cPw9@&2Y_L>;j1q}cI'
+        'ABzY8000000{_)j-)|f>5KcwX{3t(Kr4+#fwS?3rQoBc=D)lKMB|Kb{o|+0(pvdy>PR>@m_F{XlcR_^&3DhD>AjSMY<<H<h;SI*#'
+        'yIkOsHzZ)C)6Lp5-_FeE`Fu40%Wq3_>G3z~QE5w=Q42;eDGpgKA)|$^YHfvs;NRMHrYT%w;OVG_a1z#!!;7%y7pP(t?%zIaayHCr'
+        'KC+^)*?~|{F&E7~=n~M%dRizK{1P32u|liB=ltU5WBVj@=en1E2*<%+q0BiW^2UJ;d-#nDvODz(eql?1ET>tm(2_YuT}<_&@Y;w<'
+        'I59wv<t?e1`)grWXf7O;p!$x7?gl~@%sN_OF@azAH+qxs7?y3~-gexIb$lP51b>}c$5hEoc^2p;;#91!glo$9;eEpjhxJ?R%huRN'
+        'j31BZ{;lWtKhl%PcoLeNFZd;iOtuNn(^40h>z9U=f~mdeaJB6iU*$K(*8ANJ{sI4x-+ajl|LDI}%(B#~-&VtK|DOw4V$z+~;U0>3'
+        '+zKE$xaR<hI1WVWf=N;VQ^W!z5(Xg2+V<|Fb%IATx$GyGI*umM`)P?O2THMw^y2K}2`7^;5teIwjZO%XVIJUD&rB=LN39&h-reHY'
+        'c!#g^`}|&m(^NujpkNNl@XEhU_r(xOT5IE|D8r7wMy+m40k|Q7)(mIGFUCJ9a-5Tx%CHw#Pl7+}a9u&iG)jT#JlE!+Q?ufL^`X2Q'
+        'C;e_cnq9C>j<efHu$?4TG;XwJXRKPCscLm5s?|xVm3^Gu%VI!Cv%N|=vzVj-<)W$#L;>Ly((vnN<1mtR6NmW$nGDYza(eRar1np`'
+        'nyoy=hH6uSA;OY^Ya98~1XC$^OUV#7l7~?J2~RtpJ|w6g)fm8vLrA!ijdU|+6T|F8xFa}x)gax79RW6(LDKN_$83?-C}hE3O%%4;'
+        'udu*YgBMb#A}4LHf?t_-3k6})FVx~z=fS_1XrxY4qqR$@7HPrry5S%H!xXl>%+p+AGPfpzKNVhN$^HF3_%}Zh?ooQ*#n-X)`!}er'
+        'gC`e(*in^h87p1ghDzgg5_x`HgJDja=>>9`7F^(^#Gm<hdaNvwxfv(E$G<qWp80n-wTdI6&V}^LEh3(}NXeN<dJY;Si}Q;-F{_<M'
+        'N@hkg-?>Z&Og0dH3TxespKXp;cHI^bx|f<9+gu41??g1P^=K^8L=213D-?z`Q|VUUL8ThDiF`dl1Do@2x<~w5{2k%OchTuZ1fE?!'
+        'KlU{`y*?Ye)XXm1yvega0UG9vGvo*W00'
     )
     assert isinstance(_MODEL_, _pydsdl_.StructureType)

@@ -3,7 +3,6 @@
 # Source file:
 # /home/runner/work/packaged-dsdl-py/packaged-dsdl-py/submodules/zubax_dsdl/zubax/physics/kinematics/Velocity3Var.1.0.dsdl
 #
-# Generated at:  2025-09-12 07:48:17.124307 UTC
 # Is deprecated: no
 # Fixed port ID: None
 # Full name:     zubax.physics.kinematics.Velocity3Var
@@ -24,8 +23,16 @@ if _NSAPIV_[0] != 1:
     )
 
 def _restore_constant_(encoded_string: str) -> object:
-    import pickle, gzip, base64
-    return pickle.loads(gzip.decompress(base64.b85decode(encoded_string)))
+    import pickle, gzip, base64, pathlib, io
+    class _PathNeutralUnpickler(pickle.Unpickler):
+        def find_class(self, module, name):
+            if module == "pathlib" and name == "PosixPath":
+                return pathlib.PurePosixPath
+            if module == "pathlib" and name == "WindowsPath":
+                return pathlib.PureWindowsPath
+            return super().find_class(module, name)
+    data = gzip.decompress(base64.b85decode(encoded_string))
+    return _PathNeutralUnpickler(io.BytesIO(data)).load()
 
 # noinspection PyUnresolvedReferences, PyPep8, PyPep8Naming, SpellCheckingInspection, DuplicatedCode
 class Velocity3Var_1_0:
@@ -181,18 +188,18 @@ class Velocity3Var_1_0:
     # Eventually we should replace this with ad-hoc constants such that no blob is needed and the generated code
     # is not dependent on PyDSDL.
     _MODEL_: _pydsdl_.StructureType = _restore_constant_(
-        'ABzY8LD0i!0{?|oZEqVz5O!$Zn!b<_TEvUg`#>v4BG*C@C_+L&gps%;jarC6RoL#`O*|{#-5$Gpu3f1T{Xo^Am8g_O;^*|I@FVyh'
-        'X78NZZWCe4y1CuinP;AzdHmb#U;oax>W{rv4pW_GA=97)&%`4hXArVP=B3oafU}qG8C4~wQt-pD1b5`tp18-ZZRc3QbK1ZDsEYX@'
-        'EODqsqQjmjAm_%LdyvUQnBna`uAE(DeNbA+!ePrU?2YUr7tKVir|yZf7Z^82iMTSL-9BYF1KUe4XXiQsvUH4TiKX0dW;{^){u#%W'
-        ';zMWO?uY@TTTpZje(jg0tGmP?gB%Jo3U&sTQi)s`(I=1dolJ5w9pwUxg<)Bp#6<z&OSm>Hmnk@W&tBa<Iqr{zo3yv>w}_P1@9r*v'
-        'WZLi|<tm*F^o-)<yjuuUr9Sb2;)x+LHIdvI*%afCmDc3v`1rUL%{-;BRcy}_kdph$anU(D%i@d<-#DppoQujeuf98b@f%?p=I+t!'
-        's9JlD$<o>2tRQ-r$1)R%v#Z;XOJdODyi<bWMyfGq^DIF@mx`a-x9&m-Mx5^V2I~=a+#tU<cd9JoYWS)X#p?5{0{5qDN5OL)Q{}TP'
-        '7ln%+c!LkTvEc8c%D9gj&3M<=^JuYoRzx)nN?z2>x>LnI2F}^JCN2d@B~{cSPI0*bhO2mWWW9?YjI3+XG6wh|UVnx+aBcga<CB}f'
-        'kD_^8$6K`@-p0>H2R87Fk@Y1xY~WXo!={I|TvvkMMh~z<zwaKq6WAJ~F~-Y@>~m_?A^}z@<8a&lbibX00d-SDB8znGmrwQsse=1$'
-        '#Zz*eT>h~nGS`*pq6v(T(#;@{2Z2Ed#(@JGbtMKNRRVT(Vt`pZZ1lmGu!Soa<DH7;A%#*w!VRSE&|YQ-eh679m0==vJ9dR>St$a1'
-        'ATnSjr*5|k{*j58I(?TkX|U^8kEjD?Zqfyy^ddB`s-gf=nc0U@^_*R%=I-$>r0c#J*UO>9(k|&LuCJQ(#V*yd#r!tuNd4kdH7Z8i'
-        'V;yt$%A}HoABVTX`k3(}y2_AiLaMx0kT~>30`8Ew{(g%ha3Xh-@tSVplG=@SrdZz(`lBqtLt$`&<dEvA$!uh~piGTG{txVnQvwY3'
-        'otjW)BvVqFI-(|?NQ!!G%rM6SC6@I46%}e<-RYf41Gmf5R21FUrjm9i{jO}v!e4fA>a2Se@}o}F`En*s9=^0br~i$zNk&~h-Su^|'
-        '<IkY|>I+(ZF<$*UTC84Q_LC9*2gW$d?f(V<00'
+        'ABzY8000000{^X5ZEM^{5I#4)*h!kyj?<LBK=h#rHpIHTkzxv^t?3mizmc@2CAgcFG`?L<(u&>H<rD}c9~zRfkbt-UCqJeC#GRGo'
+        'oG!M%Rd8rDJ3IT#vop^<pZ(|NT&H@>wY-c~ocKh6<TT+=X_$adB9Z1oaShg7e5hp+=|aM<We)bhuDr0%?6T>SjHbAL{b>=>v7fV2'
+        '@kseYo<T~rGj|~o5!dD2T`H}aCnJ!Gi_Ef)ncHpb0~^c)otO57H5UlgTJo^apzI!=a0<5fQPy<(9Fll~={$+4rbIiS=F3yIOG!&>'
+        'uJrjB;tj|Kn*HEh)74!hkU$EVZjzmXC6_$qnvXEzTt5+1PiMJ6Las?t9by9y@kLZ=l8P8C`@&q^Ioj^F`Rlm0>6Va`&R_Ncf+R}Q'
+        'ET%GUCwhf>QaZ@EE@F4^zNC>xG8K~CZ*0u*_hP6093CEaf|-|?wg}BR1d>yCIW{<BW=WXf<{L*fPR_z|^@rcqeEcKVHFFQ~v#Hjc'
+        'AtJZNJ1vPS(@-QlvSw)$Qh^LQoZC4_s)d|zc9ukp<E65D=JEr`LGzR2J|aWJ&ekyQldU32s4PDW!dxSo6ky-j<-mKZLacn2q&&01'
+        'V`tE@Gv?fV6bW@%gBcgvc^k~v?*gfYaZa<US+|PN<zQXYt@C1%SYSmR<diMcz}OPI+E|~nuNv!Gu)sX_HM{<b-C!%5{~jLQ1iKlW'
+        'WvlE~702$f`^|<m_HAQ*hXHHs`#NCV!CI&)VLt_rSs#BtKeI=$6$>U9FGXTRv01YSNFlXlo96dN%PDA(Jq3}-;*~$|?0G_ZkCr8k'
+        'F|h6aEk`m}B_A;DX_sY?fG74n&A^)^_HfiCANyDdn5EVLld!Dy!IiMV7Fo!)3!H}-atRUD5Zl-064`e{NOB=H;j!H^i$sY+BH(?V'
+        '0LdwKyP0#ZgooJaJE%$H9p^o;X53>Ug`O<33@dsf<gkY=J){GOS6vIP=H+pRD#GfvLG>!#B5t8JdyRzkCKA?bOPGJ#zva7dTg~PY'
+        'VN@YR=|lomVZ<Y_uaV?mHgG>hR@+opJR^zNXSgy&_ntRuPVt^_&06gG)+|&k)_R=bNwqR|E5MGL8nQL#C!ldYr<51WXBCq~3nGQk'
+        'RYrx(pau=i_W#UcMb60`jf1*F<CtfIW7CYQ?YK|ZMdq3$J5eK?dO3+e<{cZYozLG}-{AjEULS_jF+DBSkgz{MIqy64zMFX81oOpl'
+        'x0@*cKMuwDeK!XH00'
     )
     assert isinstance(_MODEL_, _pydsdl_.StructureType)

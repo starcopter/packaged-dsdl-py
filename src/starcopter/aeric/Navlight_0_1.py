@@ -3,7 +3,6 @@
 # Source file:
 # /home/runner/work/packaged-dsdl-py/packaged-dsdl-py/submodules/starcopter-dsdl/starcopter/aeric/Navlight.0.1.dsdl
 #
-# Generated at:  2025-09-12 07:48:15.997368 UTC
 # Is deprecated: no
 # Fixed port ID: None
 # Full name:     starcopter.aeric.Navlight
@@ -24,8 +23,16 @@ if _NSAPIV_[0] != 1:
     )
 
 def _restore_constant_(encoded_string: str) -> object:
-    import pickle, gzip, base64
-    return pickle.loads(gzip.decompress(base64.b85decode(encoded_string)))
+    import pickle, gzip, base64, pathlib, io
+    class _PathNeutralUnpickler(pickle.Unpickler):
+        def find_class(self, module, name):
+            if module == "pathlib" and name == "PosixPath":
+                return pathlib.PurePosixPath
+            if module == "pathlib" and name == "WindowsPath":
+                return pathlib.PureWindowsPath
+            return super().find_class(module, name)
+    data = gzip.decompress(base64.b85decode(encoded_string))
+    return _PathNeutralUnpickler(io.BytesIO(data)).load()
 
 # noinspection PyUnresolvedReferences, PyPep8, PyPep8Naming, SpellCheckingInspection, DuplicatedCode
 class Navlight_0_1:
@@ -145,21 +152,21 @@ class Navlight_0_1:
     # Eventually we should replace this with ad-hoc constants such that no blob is needed and the generated code
     # is not dependent on PyDSDL.
     _MODEL_: _pydsdl_.StructureType = _restore_constant_(
-        'ABzY8KhVQy0{^8}TW=gS6i(WvO|~UXl~UA7P$MBorOl8c9^e60q$F+FW*cQgS_vxSnK@aT&e$W{v&j}J(Fc$!Spq4pgm^;YZ}7lH'
-        '{1+bh5ggBEx07ZosMw3v<8#jEbN#$upLp{3%tZBamy3RC(k!9|v|yQdz~T%dny9=`Mp*FfrH<8QVoMEM{Q~^Hzw*dG^b2l^N|vMi'
-        'qOnXTs<5CVh9F7QX1z>wx%F<E_COn<q~{av)b_!8-?t`Oli&JB-kqk*S}o$zg7Nnd^*R2Gw7i>I6_BM*{b<mXSw?Me?s?{g7P+vZ'
-        'hZ^&rNF%xu(lu$J3;J+Sr)exK%|Lc7_pJtkC(Kxys}wvx?=EZ%fr43d9cAl56e9Y@Z+ds0Vm4&TbXo^`T*iFLHDVpIBEcB%PS8{('
-        '{_ge3iHYUWHW89&Cc8jBU22l6OG``lBC^f05^AD_upgxFynBT(4MeL_rjU|U?Mh-*WfwKJIFM2bOVkdDYbW3*FEYqMT4u2tiz(~~'
-        'Oh-i4EXi4)d{G)pVjva)QjMYNw+z|1vrf{|_DRxDGH5oi6oio!dLn_!ie*L-Ruma7iBvK}Or}Yqw1y;{Ly}VWfT-YN5u6J6n(fw|'
-        '>xEF84W)@mSO$n>z!pkKOLm3jgype7ze&|yh%HkQpiSg4!L#nn21`>RyN4Tu&$~<GyP~H=iaolGKlLu)7hA_nDA<JOuk$8C&kd3I'
-        'g@YBU@JswPetA&ZsYGQ;qq@6*%`duDW=C!Y5vsj0Lb-D29Ns)QX4Xw#$7ryDY|Z=HnT`6Hv&)-nH*RjVS2`WK{^8wl_;SwnL|*2#'
-        'oHmc-*ANz~UZ^kjLg=3uFlQvmL{R|d<0P%rynA(+HP|aOnqx?ZCTV)J3X^4{#9ebUJDOGH#ulGmJy@fB{jcL;;y1mC(fRlOEuY74'
-        'udY_f=hyi10XDxeV2%HbvAOcm7>vmm!I-+Sxw6t8gL3SJQ10AZ+gcfeQp*Xr`5G0{xIbXmfJXQ^ew8os5BU4M%|GUMc!z(^KjVT!'
-        'iG-B`RwrQ=YxmgA(jBn}DJ_(?6uZ0a&QYUEod60lpanxZa;L&iCSvbqHjw4_Hp1>c(%<CU$V^-XT0f~vDM91&uG06tn=4pypLHQ!'
-        '3{A0E^gVyz8m5eq8_NvY+ns%S5mY)J#iJeM?do#y?%eQth?b(OQKe`Db<R`H3_7TB!o#2jYVnV;tM7NPKamY;lXa__tPV05G)ZU3'
-        '5lFmb6(Eh#(?;XAthmSwjH@ZEm<p*4WFUZ)uwc_CU2JEhC6PmfaaM^RT!0c?8C*+aBbgpubl_g8QcJC(S}9v$7|a;n8s!4-@m;>h'
-        '`}_gEzvN%>hgHBQXq;i%-W-nE(+dN`x6eL%cV=1GTh%j0Je)aqoT|b*@;ngJ&tsJZZ|Bz`S4e#!fwv3L%pxs~F20jA;R0Ec@4K@H'
-        'G<rmd|G=M&R{QQ{B&*POaxA2q86aXgLk4S>KaN5BX)qK&|9?&Nzg=b-)BR^X;@7_O3$4cYCdU6I#UMuCnk-|iL@s2w?s38P!r~OI'
-        '+M0zx8i4?rtp2*RaiD*xp&dgsKobA0b%y_r-#<|BXHfbz03Y2RZ##=hvqx>8*&c5@he~sG+v)P?c3_z3A4AGf(Dw-d00'
+        'ABzY8000000{^vEZ*LSu7;k|>Ik1)#F_0)@Vic0=UNOGV7lv4Dp&mV&UImPjad!9V&B*S|Ix~CinV856O$cKoGA1T|4PW>tejh)E'
+        '&+PTCTY5x^@p6}&oq3+$Jb!=Betqo6rN&hCaTkk0YSJvC2DD(A_>#pLL^M%(p^UKL-3wi-%fyx%wgv_GC;svS|CPVwW~gL2o}V|C'
+        '=|mM4bi@!Oi8`#Gi5|D!&C)(-Bb4-f%AL5qw|?T=Q|;+*{R8h#QD&_cacRN$dx-iBd&W}U&8!N@(tSG`G-Z}i8;pCFdZ9%wtmvb}'
+        '!bj4Go`iHwTIhj3=+r413rjPQJ<EN&f#3-<mgXu2&(FGZ8zZ2g7G1-$^>7qC`o?d1ca~x_WXg0}2YOh>e8x3m9ik$^81IhJR3-lI'
+        'wdtv;<?%KVl4vG-Kt5S&k}FF~OZOsjn`I@`jxL4$aQfEUmkHBAv?^r^DM{6iBvw^=QDch(DW$MPZIifm1Ag-&gB+w~7PGOK!nVM0'
+        'L}bm9oDIn5rLiOiVi6$K=&F9xkc~U*BrWZLB!eV_W&=|}7)hZo5~#FTW)xvXk>Qd^B{Rfinj}hVNWwiNDRm!+3MLl8sDQ88PTjbE'
+        'aJAV`nwW%TfJg>xp@g(#M_5i+9t*UaRMmypG8F;ZL>>b?=T2|1G!?RUut4~NyD+&b`bwl&qqp&|UIqMo`-lk%oAUfM-bCp65fVSQ'
+        'w?YwqfxpTx4pTdms7z@TcjvJ9MX!qN*vxQ*Vy}-;E+4puH}|fYbF<gb8!RAOv%Yp`qkiYy^5)w08(W=~ZkMjVe>YsdoU>h#mw7Fw'
+        '%|r1ugvF{K@{6?)>L&(_8A&ox6oBzKPAf6*UKvFVb_<Q_=+c2sn%%72WZ5`ySKY~N&8l=`iO;U?t?_*QucM*kH@%6`_;>y(o=0!3'
+        'u2#Y4SNZZDHorb(jem`?x$?mTjOpjWn7O{WveKD=a^$&C?%Y`0TA6@SiwU@e8WqxbFl5(&M)(<ig)j2=_`AHrKje3Kmw(1T<$^<r'
+        'gp~qjCt((I_t4GJZLtd}EtIwttGnaQP@_tn03KvO3x;&$PK3Wq#NM6UK$hR#2)j?b`=Z5F4lP|u3A(kT^!--BlKZR&>0&5_#bR)H'
+        '!;~@7W0`?z?N5U0wD#PpCPQm98KR}=N)$wV#hMG0GlRBiZ0^vbfmQrNEa>}PEKMYWT2tMunyQQB1x?Z&(F1ZWSp`UAw64*(B`X>-'
+        'L*=RgE0RK10~vZhB`oL+NDnI+8A;?2c{g9hd^r0gnlhY7jeRe0_*8yiZI5RhxR<M_Qmd#|%2pT#ql5#abRYk35gkVE7>zS*wKqns'
+        'x<7O<j`rzi?@liZd$W4R(2e@m9i^)9jywy*4DwiI!R>{0$Q9CO$i%GzG_y!;<KcOnCR`x%@<;B)Jt{sV#2@qT#;Zr}B_zC1yK*9='
+        'J2^zex(KPLY5p()?WbX5{rul0(f&@EWlRsAwuoQ--d}1r9-A27ZHl3fzCB&Wn2B7-@XCM-wi^~FXq8149BBj+WwLtx=^!cmQbRj}'
+        'Xn=#@xAtlNJO2K_gFl1NuL1b*_GH~T6q-A%`_%Si-FXz6uj|g1hqnVuMSlYlH|_U33IG5'
     )
     assert isinstance(_MODEL_, _pydsdl_.StructureType)

@@ -3,7 +3,6 @@
 # Source file:
 # /home/runner/work/packaged-dsdl-py/packaged-dsdl-py/submodules/zubax_dsdl/zubax/physics/dynamics/DoF3rdTs.1.0.dsdl
 #
-# Generated at:  2025-09-12 07:48:17.203245 UTC
 # Is deprecated: no
 # Fixed port ID: None
 # Full name:     zubax.physics.dynamics.DoF3rdTs
@@ -17,7 +16,7 @@ from nunavut_support import Serializer as _Serializer_, Deserializer as _Deseria
 import numpy as _np_
 from numpy.typing import NDArray as _NDArray_
 import pydsdl as _pydsdl_
-import uavcan.time
+import zubax
 import zubax.physics.dynamics
 
 if _NSAPIV_[0] != 1:
@@ -26,8 +25,16 @@ if _NSAPIV_[0] != 1:
     )
 
 def _restore_constant_(encoded_string: str) -> object:
-    import pickle, gzip, base64
-    return pickle.loads(gzip.decompress(base64.b85decode(encoded_string)))
+    import pickle, gzip, base64, pathlib, io
+    class _PathNeutralUnpickler(pickle.Unpickler):
+        def find_class(self, module, name):
+            if module == "pathlib" and name == "PosixPath":
+                return pathlib.PurePosixPath
+            if module == "pathlib" and name == "WindowsPath":
+                return pathlib.PureWindowsPath
+            return super().find_class(module, name)
+    data = gzip.decompress(base64.b85decode(encoded_string))
+    return _PathNeutralUnpickler(io.BytesIO(data)).load()
 
 # noinspection PyUnresolvedReferences, PyPep8, PyPep8Naming, SpellCheckingInspection, DuplicatedCode
 class DoF3rdTs_1_0:
@@ -44,23 +51,23 @@ class DoF3rdTs_1_0:
     be fragile and prone to mismaintenance.
     """
     def __init__(self,
-                 timestamp: None | uavcan.time.SynchronizedTimestamp_1_0 = None,
+                 timestamp: None | zubax.Timestamp_1_0 = None,
                  value:     None | zubax.physics.dynamics.DoF3rd_1_0 = None) -> None:
         """
         zubax.physics.dynamics.DoF3rdTs.1.0
         Raises ValueError if any of the primitive values are outside the permitted range, regardless of the cast mode.
-        :param timestamp: uavcan.time.SynchronizedTimestamp.1.0 timestamp
+        :param timestamp: zubax.Timestamp.1.0 timestamp
         :param value:     zubax.physics.dynamics.DoF3rd.1.0 value
         """
-        self._timestamp: uavcan.time.SynchronizedTimestamp_1_0
+        self._timestamp: zubax.Timestamp_1_0
         self._value:     zubax.physics.dynamics.DoF3rd_1_0
 
         if timestamp is None:
-            self.timestamp = uavcan.time.SynchronizedTimestamp_1_0()
-        elif isinstance(timestamp, uavcan.time.SynchronizedTimestamp_1_0):
+            self.timestamp = zubax.Timestamp_1_0()
+        elif isinstance(timestamp, zubax.Timestamp_1_0):
             self.timestamp = timestamp
         else:
-            raise ValueError(f'timestamp: expected uavcan.time.SynchronizedTimestamp_1_0 '
+            raise ValueError(f'timestamp: expected zubax.Timestamp_1_0 '
                              f'got {type(timestamp).__name__}')
 
         if value is None:
@@ -72,19 +79,19 @@ class DoF3rdTs_1_0:
                              f'got {type(value).__name__}')
 
     @property
-    def timestamp(self) -> uavcan.time.SynchronizedTimestamp_1_0:
+    def timestamp(self) -> zubax.Timestamp_1_0:
         """
-        uavcan.time.SynchronizedTimestamp.1.0 timestamp
+        zubax.Timestamp.1.0 timestamp
         The setter raises ValueError if the supplied value exceeds the valid range or otherwise inapplicable.
         """
         return self._timestamp
 
     @timestamp.setter
-    def timestamp(self, x: uavcan.time.SynchronizedTimestamp_1_0) -> None:
-        if isinstance(x, uavcan.time.SynchronizedTimestamp_1_0):
+    def timestamp(self, x: zubax.Timestamp_1_0) -> None:
+        if isinstance(x, zubax.Timestamp_1_0):
             self._timestamp = x
         else:
-            raise ValueError(f'timestamp: expected uavcan.time.SynchronizedTimestamp_1_0 got {type(x).__name__}')
+            raise ValueError(f'timestamp: expected zubax.Timestamp_1_0 got {type(x).__name__}')
 
     @property
     def value(self) -> zubax.physics.dynamics.DoF3rd_1_0:
@@ -122,7 +129,7 @@ class DoF3rdTs_1_0:
         _base_offset_ = _des_.consumed_bit_length
         # Temporary _f0_ holds the value of "timestamp"
         _des_.pad_to_alignment(8)
-        _f0_ = uavcan.time.SynchronizedTimestamp_1_0._deserialize_(_des_)
+        _f0_ = zubax.Timestamp_1_0._deserialize_(_des_)
         assert _des_.consumed_bit_length % 8 == 0, 'Nested object alignment error'
         # Temporary _f1_ holds the value of "value"
         _des_.pad_to_alignment(8)
@@ -151,34 +158,32 @@ class DoF3rdTs_1_0:
     # Eventually we should replace this with ad-hoc constants such that no blob is needed and the generated code
     # is not dependent on PyDSDL.
     _MODEL_: _pydsdl_.StructureType = _restore_constant_(
-        'ABzY8LD0i!0{_KWTW{RP6<*o8uCI!Gi?8D}wWU;IY&o)(v}qmNP@U42jaW&IxDGQUM?16Ta#+q#(i#ZhJk*E-0wrJ;$WO>m@J|TP'
-        '=c4Xo-_pJnDA1sNaL*x!dyyqM1&l_5_B)&zo^$5hR}TjNFulK4{G=zMwy*raaukaN4a9xw2F!9i*@~nRn&s)PTRKiWoy2UZ9kKjz'
-        'KJ|J2Sw5K#IU#Mq{)zjEOV_N3x0Ude<+ouOi7Rs9T<kBYJRNmbSgeE$b6!hFJ~H&<+#axN5A)CSbcaK=j)j|Ort-VMdlRiXr}A`Y'
-        'L9oE@YEyT7s;Q$<MZT?E<U{Gngsylrw6th3>sCATcq~J4pZQC$pfqhoIUnI;l_q>ANauUa>l2&l5yhe<v{(T>CO!<6XoSpvKh&(j'
-        ';(i<La9p9CfQ1dsb9)}N^r+HKOZuSY(e%L0iV?nMU535uxP_+qUH(Cy?sGuL(5JEA%ji+!!qs+wm1C)xCqq9^2OVE}`R%`NtJRh`'
-        'BVp2VSxn?I={co{=2R0-R~U(?Qp_hxgdQVGwiux?h=^(2CM|djH4!14FHUN!j!exuFqN@r!1koDm^EFTLIV?*DmF!gB0gIdU=tFt'
-        'c!ow%AUvwU=N3UWUJ}R1r}GL*N))Suqln8$%zm4IZ{YRiShl*{RmXh=GtvUZSUgP>W5pp)0$&xuMMc<v)p$j~-3nDiA-xW_0OeL_'
-        'kTBFzOA@jbG!uL*2XeL4ud_dQeg;fJR)r6GGLM3e@6_vr%#hhn=Faz97LHR_CYsF7&d-rHqp_MMt6X>-w<7SIZd>F%a{jG?XV1H!'
-        'cLK2!lU11nJ_rH{gd}0eJf;+lMbIu)fIuKZtB$r{Hh2xRMUTvZRLy0g@Khllw*3TH5DL<OF<TR0uTVoA6E7A@D6728<p5$qcr%yZ'
-        'TO^aA)MVkx6oE(x!Im+|^Jok~kwj>(3&d?hlA^?jwgX8EAA_Ty6j+7gOO>lg3)OGHVZ~_>pocNs8UdRrj+Y{qS=Uf41`B13>W&{E'
-        'C{Ak(3$#IuyCFD+fDx6ILn7=>M=#3|(?oajj!*F8hB|4_^Vj(6b`A51pDt5p<ikaK@y4$gb3T=x`k2LXz33v|z;9@cd!bwntvnre'
-        '3Wf6YSXC6*S_A=y#jLL+jDAqWCk-ln_*^;$SN3of%i)5dG0$uEz(deXxrxitiJm&>xb3pQ;w>imVSbL!Bv4R%20|g7n4dpNcRR~s'
-        'jrk5b$`O9Pn2tM2Cb7q0BVbNMp<JXR2!U|(bnGS+^|hP0`WVX7z?)DwxWp<x9Am`A@VqMHdwIGyqTW65o<D<kor&5xzn0cj;zI38'
-        '0w~kzktlH?v7MMTk^uGTR$$m2E(<U4LtEzQ@ePZwb=Ep#p@3Xtxtnk}RiHGM2gf9E{s^4($HlTBpag;vFq)t~$QY^xIsxMvlAc0B'
-        'YrMcrkuj=AX5rI9C`6LxeHjQ0WRR3Kq9_qvIq<+mgF_C2)ny9`pl<|YJi8J&LG`MtbdjSga7M;6Dq@~k7Cm_Y4dfn!NZMOCw(PMX'
-        'XkPZb^%mQ|al2ya!NRSMmQF0CE_f;M7Ic(fPV%e#ef}$M^K0;XoiFkmg<%IBHvp%csv@`BOu)=~{d1n~yd?Cs;`tWqq*c1zkx`zK'
-        '&6ucm%asrj;K%E%B~6*W0ri1u8F!oFu;XzkNI7Teo}1LiYW>_H-o)L-BnY4(t>5Kyzt1P_`AoSmT0|v>+#XF_xMxd**l2;EYe<YZ'
-        'MZi*IY7gLhwangTa696*%pNq)Lx=;JJ#5xT%=)OoF|%Gr9M0?==KM~?(ahe3IGEYH&G|iuJ2HE(*&jz7%IsGRp9#cQGJ7B5-pt;Q'
-        'xI42CAnwfUgNXIaK4jj1)yO?;<Qy@4jv9H#5RYW`am2%!eFE{-%qED3GW#Ur!OVUQ@jzz(2yuUAzmB*svww^@k=dt=UZ)YqGkenL'
-        'H-)$-v)?d!{seJXW=|V^XUu&qqxYMLW0`%%=zkV*B(rDDJ<b_>yk+iF_;q_`pEviqVC*|@?)P@-cl#ZKKQ;I>gYO#rxxrr;ylC*M'
-        '!P^G8!8L<l82rlM*9M;${Knu@gWnqbuEgu31BN(M5t9`$UlCU;;&w&widd_NFDl}ziuk%Bo>as)74ftpzO9Jw43WUR2|Wrr8#WuW'
-        '=3=XX9yq4E6Yx}8!&cgvdwT}xV_Q!5TMf@WOxArxxCgUg3yQ-_WiuOY&E{x2wgB^r?i<iyJRmS0%<|J;fUR1z0h3~av-!JUj@NpB'
-        'o;`bJI(1>Z(c;Td@r`DRKkYN!KcC~w|Mfz4D=d(n&~3wx@r%gf-~1oVfq`0$|0m&>9`VbI{K|7BKCKr<af&9I4iyjB@k<-!X}xQu'
-        'Jl#{;slV&;CG4=5uESVajQ2E<*hxb|VPGV8S`3EFy97I})aBq^4!WHaG4%xv?^-$k2>aLzbQm_iV*Ji?muYT?+cpQ`qfqP<PRn}l'
-        '^G2sF1Rbi;(<=7E42VNfxM9yp$I6xia|O2A4Y@@<t%X2q;o2Sm=Op0975H2IEU(&t;(uC%o%Js;g{LpV>5Chj*4Upm-#1A)h+l_Z'
-        'PE75jp2q^TLpMyzxN4rknEG4u0vh`)d~6<FU57M>@M9Q0iYS7l{lTLM3&%^0qUI5Jqj+c@2WpczY3@VgRk5*|w>OTBPvP{ZTg1jD'
-        '`zAJe@BdOFWC*5MoEoRn!*@cqs%2O>$k1<;F3USn^BcVQUz;8p_wN4^HR)*8HS*@$l~;;z`FQJaneJ8V1#vUoulD9))K%sO45EeJ'
-        'AnLe%tJrw}haPkfRUy;AY$9c-{G!^|Oa9Eqn-5XyU%r2~FQfCutN-I|knjBI_ptJ4=O2OpcRO?5G1NR5YQAHrrh=DB!#;tHC(j$U'
-        'e;EyH{TF#7GnF?L000'
+        'ABzY8000000{`uq-)kJ#6~}j1T50ve`eFH}V#i}QjiuCD<%iwev`K1`AQG-6i$rllf;+ymbEP}-?94Jh6s>8&ZfUT~Kn6U8K;N2|'
+        'Kp*>JC=?1U1o96A`jof)0WAdj;GQ#c?(XVm`k*uzEbxBM&fGb3=iKjSX3qL{|L?z;F6Dp8nO55lZMSZQGH`_J+!B^6>t@4mw*1hE'
+        'WR@IyCko<56bEvp-ICe;Z1zs}t86Bznx1IF{xi2?OKjF#svSCwux__uGX`(?3oiurN|+@zb3+E9<9nGZC4<)}zMt_jFMX8V$&wLM'
+        'L{Z>aaU{d+I^^DCR-I8<QeAMQYj<ZeY}z6cW`t8zm13i+Cga8AR-C2`BhhSSYETX7^Quuemzto#Q+u7Y6*x^NayH<sQ}24Av*t<r'
+        'EiaO5GT2&?5z}%a)0N&@q%wX9=F|{jWHx;p=5#7KwyYE3VfEKx-y-h9Li{#+J4=q3Fh|c8f!&+vUTndIj6h8TKa>sMv$Le%wEaew'
+        '{9#2&!;71i3=DtO=ou0kkrI)i#D+9lA`GQ%gpSvcM(8)CAp*!Bh@fpW;j0%JjtArOkx_jZlhSrb>Icpm?4EJzvVI{S6+tl#ON4UP'
+        'a6-eDs}2;zXvttsv|6sy5D_eIJ%eeFC8Nv2wjFP6>uN!*r+2UQhVQ`T)vkf`)>fV6eIb^il&M*DF;884-S@CwQBPX+Bt>WWC3Q|c'
+        '#Y<RNb-t+K;JZtF>FUpy@*K&4xgp#b7WK5Airj1kGDLH3S@hc5`4tJbGn-eFq18Y%a4Xt-fnr?A5-)!QrwpywlF3w$uT8660E5$;'
+        'QPb)b^<oT`u_c@oY9{UMUNUB`I-AlqTYeCkP>H2v(hU7LXh_)MO0y-v5Xm5l>sVPbv<#4LF5}kwSz^sASho2f_B<KPf9MA{=Ubw2'
+        'Q>;mQ4zF;o)!w-wj4d!|?8<OHXT`)FML6HVrv6<0**fmXa-&X}N`x?(06c;VxZyNpc2CVFHx|1VoP%2WZj6P=Et4lIY}piT@Kr9J'
+        '9~l;ySVlPCxv=duRN#BgEwB`nMtbNT15(5xOuL>X6L}Sj8<Yp<FK!sse8NzWF6lBkp4ZEad^7O<C_gTQ>jxN@ldA_@tD-RdrsaYo'
+        'p4N`)Vhm-9wtvr((bt^lO8)&F+3|7GXZo!yG4@Ilwwsm@oWVLQ%BBzKV2!T=fFkmP?(Jy6Y$yk)Q!*JR40jAt>uRkN$>b<7g<kY_'
+        'O_>Z88DZJ6=siceJvqjgV%LRx%l4zys~=}G{8AcP@IYu4^MN~GY(dqUj)yl)2%wS>44QeJ1t#TXJg$`T3Tip!eW;a`_tW<(YG29+'
+        'P^&2)MD0&`jlK_|)>1x9<3>=2Qa(!i4^f^m)RB~r)A$M6KS}31j5?X}Db(?lA3;5o@}qRzG0J-!bui^8==hU#-f23|6R6WEKZSZS'
+        '<)=|kr2I+L<0(IbdMxDz>d};+MLm-8bEs1({{iaZls`rD`622=%Aclroktx@`3%i(7Iie`&(J)7ggTt^3pC$3y52g?dmeQl<<HXm'
+        'pQCy{PuKAR)#D;v&m~%)9~bM(UnFIuFOmL)^rxgRlfFVq{@_0&y-fNh>3gJ#bd&Th=_jP0kv<^(ob*f5uSvftbg@>Z;Diolbij1*'
+        'rVifIfzrXI4({sU6CHe}g9keJTnAt3;A<UxLqQDh4e%rqUjCLu+bs3V9*Ft?A_>pKJDjOs!@u9`z@)SdlM-Q4CQK@XNr^Bi5hfMF'
+        'WPmU!6DBpnq@OS;5hf#qNsTb65+)VG<S=0}L70pYCZmMOFkw<7Oa=&(e!`?en3M>UCkT^i!sH}ja)K~9PM91cOpX#JM+lQC!sIYv'
+        'GD(<B5GLb<$rxdBh%gx?OhyQkVZvmHFsTtHgM`TdVNxYb`U#Uh!lXi&lnIj(VZsO#Mwl?dgb^l;FkyrVBTN`!!Uz*am@vYG5hjc<'
+        'VT1`IOc-Ip2opw_Fv5gsOqj-mX-t^LglSBe#)N51n8t)@Oqj-mX-t^LglSBe#)N51n8t*qvHFSvOWo$R_%RKSX?RQn(15K6G&@64'
+        'x92TdrcR^V(;uJSw|U>MTkc7+?H7QX&<{4@1@b`CJn!wF=2SAY;QAuk(vd?OXh0kIvO0ek9;!{T<~dP}&G^FaCQH444<A0H#x1X1'
+        'E&uH!|G{Eg>DK>RE|qp9U;i6y{nn%#()Alo)TX3Ty#-m;{|<+){{=t3z>j~xN38fgb!AB{LZ1>GbWca+o$r=+z9{e39#5@cKlj?A'
+        'zajHq0)*>BA0|9QY(mrjK~qLDxQ<O+;7570U<k{Pqwa`6*pBe7*E4mkw?P}E^JmF$cLrH9Kuavu``=Y_rhcJB@eXD0+PQSM1;wy<'
+        'uO6rORm^}_F?jxz^XHEN&mRMyKl(8es;`!|y}KEmcel$h`tmNL_0w#R{ls@a{sME5{u~vJhIFxK>l&Xt`Y&|mpYh{A`0?-W$D?p3'
+        '`QAN>ce6*qqwD{~71zGp%W1p&@&=5)v5znJ*iXLfE!hFOv%2aB_{+^~GW~%kKa6}YUs;NuDb_mcIQDD>eEKIe>kLNcDq9`f`mP+S'
+        'AE5jA_5J<*dZG97zQwo~wqE|;KCbC`Jz_2%sr0zG<GcOLdm9Gb?hewP-MX2qS}lG6-g2w^BYJUi{R+C~)Bo3fZkuaX!d-l$F8&XT'
+        'TkHI%%Omk1RXaPke0|nmg7O#Z`2co2*twotH{*KN{|muKqUzQf000'
     )
     assert isinstance(_MODEL_, _pydsdl_.StructureType)

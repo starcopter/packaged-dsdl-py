@@ -3,7 +3,6 @@
 # Source file:
 # /home/runner/work/packaged-dsdl-py/packaged-dsdl-py/submodules/public_regulated_data_types/uavcan/primitive/scalar/Bit.1.0.dsdl
 #
-# Generated at:  2025-09-12 07:48:14.106123 UTC
 # Is deprecated: no
 # Fixed port ID: None
 # Full name:     uavcan.primitive.scalar.Bit
@@ -24,8 +23,16 @@ if _NSAPIV_[0] != 1:
     )
 
 def _restore_constant_(encoded_string: str) -> object:
-    import pickle, gzip, base64
-    return pickle.loads(gzip.decompress(base64.b85decode(encoded_string)))
+    import pickle, gzip, base64, pathlib, io
+    class _PathNeutralUnpickler(pickle.Unpickler):
+        def find_class(self, module, name):
+            if module == "pathlib" and name == "PosixPath":
+                return pathlib.PurePosixPath
+            if module == "pathlib" and name == "WindowsPath":
+                return pathlib.PureWindowsPath
+            return super().find_class(module, name)
+    data = gzip.decompress(base64.b85decode(encoded_string))
+    return _PathNeutralUnpickler(io.BytesIO(data)).load()
 
 # noinspection PyUnresolvedReferences, PyPep8, PyPep8Naming, SpellCheckingInspection, DuplicatedCode
 class Bit_1_0:
@@ -46,7 +53,7 @@ class Bit_1_0:
         """
         uavcan.primitive.scalar.Bit.1.0
         Raises ValueError if any of the primitive values are outside the permitted range, regardless of the cast mode.
-        :param value: saturated bool value
+        :param value: bool value
         """
         self._value: bool
 
@@ -55,7 +62,7 @@ class Bit_1_0:
     @property
     def value(self) -> bool:
         """
-        saturated bool value
+        bool value
         The setter raises ValueError if the supplied value exceeds the valid range or otherwise inapplicable.
         """
         return self._value
@@ -101,13 +108,13 @@ class Bit_1_0:
     # Eventually we should replace this with ad-hoc constants such that no blob is needed and the generated code
     # is not dependent on PyDSDL.
     _MODEL_: _pydsdl_.StructureType = _restore_constant_(
-        'ABzY8KG4Hx0{?|mU27CE6y4I@ZEgK%Y0-y1SbdQ7W2db@p@JZ5*Tsr&5|T;Wgk~l~KGt2KU>_6;0fk=wuQxMow^oWX50g7Lx%ZrV'
-        'PQJB&Z?#+X6CYMH?zql~6IM~JzEY+|MsibB#wjl#-Z}I(<UUyOVO9w^gQq8O487PPB`q+&73d_VWmZ{LD6b|Wb2-)2X8X!RTqYA?'
-        'oiZiJR$TgczCMG&!l3m7P9Uxl>b+Ggc;Vm^+yv-y6U5GIB{ZJ{Ss|QyN_;|h)A37i*l^z%Eok{Sn^nS;Ct8$aFA*FT&8hRGFkFD#'
-        'jQ2+u1=6wX73L073W>D7!+VIE#CckBYWdYdr-8{%>`bT**tt!($sx8NFd8?m@Fr~54D%S|wp@3JhKtIIoO;3GG~Okj)l_g&8S9DS'
-        'FpTTOnP78)2`xxPu~%G5AFUX~TO-tNI!b@fklVrz_Le4z)wQ84g~j-bu}2WsDw-eBvEcnQwSF}Nxf54hU`RY@R3vUyfoYW!E5<=5'
-        'Jo9N|w%dr0Ew4<t+ZX`iZL~nPm+fY$IQTTD4I-&Sz*dw#X*5x}fK&NMK8|bk3>xc|m`--+{inlXGMR`E>Jboch&9I7bsRE7>7MoE'
-        'bNNE{WhQs<-IaUtWeucFm_`CmF8nfA4Pp7~al_?p9Uo$N?whzsOa*cKrXp@uFoV-W-Up&E=thtBe^&`hy|HumbxAH2dRo4T_ePX+'
-        'RgVAJB!?+G3>t~gu4l1AW3r#n8!Y^C3@={Q6oSEWU`V%6B`(u~PSawE)Ed)tdWDE-Ma%kb4g+&6u<Q>REzwdY1ONa'
+        'ABzY8000000{^vBO-~d-5M9D9AoxWfdhj56FlfSz{sV*2%L;D9cr%^u>5}QtGd<~#b=QO_2Te#i(S-8<T0H|SLO42?sqX52{a(GQ'
+        '@BKf}@3mii*i5C9I%5v3;#z&>LPN$1Q#HmZ4;XLlc^e8JEPR+YfG7C$2oG^H4p_}A%0CEvT<|(;tg4h(W5`^=HMiNe@)(!c7_3vK'
+        '#<CX|Kc2=XIGh{ye&P|v6~?`{N(2uMKjC$R&JST6yiuU#jL0&R+;ip=yX&r>lcNW>jnTmCf7Prop*+)2@B5O-5op1kXO)qF<$Am~'
+        'Is-`8vR9PbNhuQ2`+@H<t~2L(ExDB!fsTVH2XQdwI?&5~CQX5{he7bTc0o52)2^6@SZ<W7j@U?OEEL>>#N&9IeO42YtTEOzC2=>d'
+        'GG~G<fD#&5!|AQKn0{Ibj5kK)-DH$@PcVMVOH)B^LtTT-zZiRvH@rCD`yjVct+tx!)eRQ}X%8A)-UOjl!7S_toe0g!?efn1{Jgw*'
+        '=Y3AzXD_nnS%Sm1Kx?ezj+k1geKKdP3c%y?QTaIDZN+yzS5rFm!Dd|Ouu07Y^A<XMjPt3xAl`4aGjEtR#<w_*w2)`dBLDBYJ7s+)'
+        'w8Qx1tn+66lTLqmjqxT?f7`D2XnER!ah{n5<HmI$ZdwULbf}O!P#NlLPlNQX0n5Fyvp!y6MX6{y%9ruZh)b#J{VRvc*D1RjG*xnX'
+        'IZFs#yZ*w>;oNU0XoQ;%2!~5Sklaeu6sCYrQn1L{lJRtVnZcytbvxy|K{yda_7`C*-=1&;000'
     )
     assert isinstance(_MODEL_, _pydsdl_.StructureType)

@@ -3,7 +3,6 @@
 # Source file:
 # /home/runner/work/packaged-dsdl-py/packaged-dsdl-py/submodules/starcopter-dsdl/starcopter/highdra/bms/ButtonState.0.1.dsdl
 #
-# Generated at:  2025-09-12 07:48:15.915184 UTC
 # Is deprecated: no
 # Fixed port ID: None
 # Full name:     starcopter.highdra.bms.ButtonState
@@ -24,8 +23,16 @@ if _NSAPIV_[0] != 1:
     )
 
 def _restore_constant_(encoded_string: str) -> object:
-    import pickle, gzip, base64
-    return pickle.loads(gzip.decompress(base64.b85decode(encoded_string)))
+    import pickle, gzip, base64, pathlib, io
+    class _PathNeutralUnpickler(pickle.Unpickler):
+        def find_class(self, module, name):
+            if module == "pathlib" and name == "PosixPath":
+                return pathlib.PurePosixPath
+            if module == "pathlib" and name == "WindowsPath":
+                return pathlib.PureWindowsPath
+            return super().find_class(module, name)
+    data = gzip.decompress(base64.b85decode(encoded_string))
+    return _PathNeutralUnpickler(io.BytesIO(data)).load()
 
 # noinspection PyUnresolvedReferences, PyPep8, PyPep8Naming, SpellCheckingInspection, DuplicatedCode
 class ButtonState_0_1:
@@ -111,15 +118,17 @@ class ButtonState_0_1:
     # Eventually we should replace this with ad-hoc constants such that no blob is needed and the generated code
     # is not dependent on PyDSDL.
     _MODEL_: _pydsdl_.StructureType = _restore_constant_(
-        'ABzY8KhVQy0{@j%ZBG<25C%Em00qerjV8VkH9*4plK8<dCW2_l;d#09U9stI%T2@HcGGrGPGce;G$CoC3H6`&1D)=@A&Q3E4>#>h'
-        'pUzC5XFeBx{2U$1fA&(^W}3wT(Od}{iw`u6c|aoBOr;ivJA0~bR2G>`@u%&SyM4E~>pr;!J4zDTME|@tR7Em1Tm>K+z!VL_rVdsz'
-        'V`Ne{)PodBiz_W;;$X;*KkwT6t~^v8{_1v}og&m2CBn>b?KTnqh{XC)&W=75JZ6K0CJCd4663Qx>UgR|Qy9_0h|;q}i$=oPdSZBk'
-        'tKX}eBB3xO=1IeVD;E$vqS}zAWZc1=JyY!g`D4K<`W}0iujq@bIXg$NEeWHF9R%9TLKwAUVcr^N3xvtY*&&D9)3&%O6Mx9`vw#wu'
-        '>00N?1vn2E;Zg^pSX<jzyI)^>;NS|(+cDCjafU@*=#|ZPQpL6J@^3{KYt-N#jeB>%lAYL6H1fL|{SUi#|7~hchj``H|7A2@t*zC2'
-        '3BeL9cj4i7dH6UuCpVr{9+9KLP8=(#^~&@68|#0=nHk`4TROl#61F?c_IQ_J78c<e+=V-^0{5T{k22&2<JjE@na$juohDmihcl8&'
-        'Wr$#|VrPk#nTj|%Vop+uFK@^FUo1jrC#tBdovPp6N2U$mKq7$jQW{fPl5mCV_fl;;dpf1jHf?aW>>qVGZ98~tCv_Gg4YL@9VrK^8'
-        '%VQk6`#X4PSCGz*pd^u%2Sgd%3~mMa8RH3CB0x3fs(50&Xj&rTZZBuo>AWAEnUJ8nBhY_dG<8t@+@8&wK#U|xN|VEBtPQ2~VgX*l'
-        'D|iiW;4OZe@D9U#J_QoS2z0$i=z)qbJ9BvL?8y~jHu80y_Z4JEh)kWmd=!XoH$xc<)L`i`Z%UjJp8HQyuBee}Fb&2?1OjIbwCqfk'
-        'GA5G7A3^ZZdn;KSQ`J7~g{5z9p<MW`LmY)^2f>w#S%`HuMS`X`=#DqWN&dXl=RfI%Op|<CR<h8uHTVTh5{d)A1poj'
+        'ABzY8000000{^v@?{CyL7{{;ewRinNOLtuvY|zpHYr8c8Hny=JY?KvLrIgd%#<Ulc<s{~8k;IYhbUma=<HaUbvb2-x{kfB7=bq~w'
+        'unO^ly!qIE;;)~_@z?pI`p>_$O8MxOyc^3n@sK2f;e<WIVM06<@iga>DPr`Qwh~383PFDC=ENMEjpycfv#uvmhEp3~lM0K7=ZXlA'
+        'vJQ;}_QF(p+l5j*Yb)$T>ga$7$#`aHMb{of``84PVC*mR+~`?^l@cs06p`jvD}PF2CvO=&d7qIa9wsz{VyrMyF3Z!V=Ypk7u><=?'
+        '<EKorPDbM0Opy)|FIG2;LZ(ncvW}uAs9Ny|ONCM%6GNBua&sW$rg`^l?4b*}ivBb$qnD7~mMq319u+z&LOQ9Z!g6bjuA-PnMpuj-'
+        'p4atzJad!ONfxw0m!Wk&sL~7c5?$#_)LT1yJ9pbVKNxzMuIVXsfRn-&b#YKOIm`u-ZkJyuy57Rdj^Sjm2Hn)tPXvzKsI>9>&_4M#'
+        'Eh9s_<dxTDRBN_&+Jl7XCfx#gdNUY%6P>xeNBa-Z>0;w=l+^D2<GXvi|EIGs)FHYta{5r%?VoI?w@Mf32E9se(_3_#-k||~P}s8('
+        '6T7>SJ=w82((~vEJ0vm6xloA3W?wHN$qNw?8%PMsvHkM8=8&+^=;@|))?w3)9vl74r#vOTD6)(Q|2Hn4`Z<oC;tq+o+^5{iyRQz&'
+        'BD5#5NQm@@?kl4seIMNDTQ~Y6ZuG8uH$3;QDNkwxQ7mnef@I3M<$y)R9F@oFY`GEr%OJDizB6ZrOW3kt5u+#UGS<hVwkP^rSv^u5'
+        '3C>k1Cv7#>LqF?Z-dg4T!m21tY)01xmKgfbmZ@Iu8$Gwp)Lz+dlM@f>3B+@wS5Fg>-8AG0vo3BtBq_J|jC0SUoCvJA7~UsSD5A{X'
+        'Ry5TMO&rH8>%8(36)w78BncMXm!ov^Z?hg$dor|_Y2H^bLA?lVohi#~(>3s+Yt&G=N7#u5V{Trh7mNcZ9LIY>75bBo6TM&x#%qpa'
+        'y`T>9X~%jmm;ufL=YVH`^S}k*S>Ph@9bf~v1bi2`3_J&X4|pDU0r)=f1K>sACEyBh6?hrA2K*3s1$Y&B4fqjo9k>D91bz(s1h@tC'
+        'fIjd#@CNWE@KfMtz+1r2fnNZ>1l|UI1^gQL4e(pw9pHDs@B1w5ugm@na8~|tVJvjlp7$T-^X@nZ2mk;'
     )
     assert isinstance(_MODEL_, _pydsdl_.StructureType)

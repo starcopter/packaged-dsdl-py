@@ -3,7 +3,6 @@
 # Source file:
 # /home/runner/work/packaged-dsdl-py/packaged-dsdl-py/submodules/zubax_dsdl/zubax/physics/electricity/Source.1.0.dsdl
 #
-# Generated at:  2025-09-12 07:48:17.096941 UTC
 # Is deprecated: no
 # Fixed port ID: None
 # Full name:     zubax.physics.electricity.Source
@@ -17,7 +16,6 @@ from nunavut_support import Serializer as _Serializer_, Deserializer as _Deseria
 import numpy as _np_
 from numpy.typing import NDArray as _NDArray_
 import pydsdl as _pydsdl_
-import uavcan.si.unit.energy
 import zubax.physics.electricity
 
 if _NSAPIV_[0] != 1:
@@ -26,8 +24,16 @@ if _NSAPIV_[0] != 1:
     )
 
 def _restore_constant_(encoded_string: str) -> object:
-    import pickle, gzip, base64
-    return pickle.loads(gzip.decompress(base64.b85decode(encoded_string)))
+    import pickle, gzip, base64, pathlib, io
+    class _PathNeutralUnpickler(pickle.Unpickler):
+        def find_class(self, module, name):
+            if module == "pathlib" and name == "PosixPath":
+                return pathlib.PurePosixPath
+            if module == "pathlib" and name == "WindowsPath":
+                return pathlib.PureWindowsPath
+            return super().find_class(module, name)
+    data = gzip.decompress(base64.b85decode(encoded_string))
+    return _PathNeutralUnpickler(io.BytesIO(data)).load()
 
 # noinspection PyUnresolvedReferences, PyPep8, PyPep8Naming, SpellCheckingInspection, DuplicatedCode
 class Source_1_0:
@@ -45,18 +51,18 @@ class Source_1_0:
     """
     def __init__(self,
                  power:       None | zubax.physics.electricity.Power_1_0 = None,
-                 energy:      None | uavcan.si.unit.energy.Scalar_1_0 = None,
-                 full_energy: None | uavcan.si.unit.energy.Scalar_1_0 = None) -> None:
+                 energy:      None | int | float | _np_.float32 = None,
+                 full_energy: None | int | float | _np_.float32 = None) -> None:
         """
         zubax.physics.electricity.Source.1.0
         Raises ValueError if any of the primitive values are outside the permitted range, regardless of the cast mode.
         :param power:       zubax.physics.electricity.Power.1.0 power
-        :param energy:      uavcan.si.unit.energy.Scalar.1.0 energy
-        :param full_energy: uavcan.si.unit.energy.Scalar.1.0 full_energy
+        :param energy:      saturated float32 energy
+        :param full_energy: saturated float32 full_energy
         """
         self._power:       zubax.physics.electricity.Power_1_0
-        self._energy:      uavcan.si.unit.energy.Scalar_1_0
-        self._full_energy: uavcan.si.unit.energy.Scalar_1_0
+        self._energy:      float
+        self._full_energy: float
 
         if power is None:
             self.power = zubax.physics.electricity.Power_1_0()
@@ -66,21 +72,9 @@ class Source_1_0:
             raise ValueError(f'power: expected zubax.physics.electricity.Power_1_0 '
                              f'got {type(power).__name__}')
 
-        if energy is None:
-            self.energy = uavcan.si.unit.energy.Scalar_1_0()
-        elif isinstance(energy, uavcan.si.unit.energy.Scalar_1_0):
-            self.energy = energy
-        else:
-            raise ValueError(f'energy: expected uavcan.si.unit.energy.Scalar_1_0 '
-                             f'got {type(energy).__name__}')
+        self.energy = energy if energy is not None else 0.0  # type: ignore
 
-        if full_energy is None:
-            self.full_energy = uavcan.si.unit.energy.Scalar_1_0()
-        elif isinstance(full_energy, uavcan.si.unit.energy.Scalar_1_0):
-            self.full_energy = full_energy
-        else:
-            raise ValueError(f'full_energy: expected uavcan.si.unit.energy.Scalar_1_0 '
-                             f'got {type(full_energy).__name__}')
+        self.full_energy = full_energy if full_energy is not None else 0.0  # type: ignore
 
     @property
     def power(self) -> zubax.physics.electricity.Power_1_0:
@@ -98,34 +92,40 @@ class Source_1_0:
             raise ValueError(f'power: expected zubax.physics.electricity.Power_1_0 got {type(x).__name__}')
 
     @property
-    def energy(self) -> uavcan.si.unit.energy.Scalar_1_0:
+    def energy(self) -> float:
         """
-        uavcan.si.unit.energy.Scalar.1.0 energy
+        saturated float32 energy
         The setter raises ValueError if the supplied value exceeds the valid range or otherwise inapplicable.
         """
         return self._energy
 
     @energy.setter
-    def energy(self, x: uavcan.si.unit.energy.Scalar_1_0) -> None:
-        if isinstance(x, uavcan.si.unit.energy.Scalar_1_0):
+    def energy(self, x: int | float | _np_.float32) -> None:
+        """Raises ValueError if the value is finite and outside of the permitted range, regardless of the cast mode."""
+        x = float(x)
+        in_range = -340282346638528859811704183484516925440.0 <= x <= 340282346638528859811704183484516925440.0
+        if in_range or not _np_.isfinite(x):
             self._energy = x
         else:
-            raise ValueError(f'energy: expected uavcan.si.unit.energy.Scalar_1_0 got {type(x).__name__}')
+            raise ValueError(f'energy: value {x} is not in [-340282346638528859811704183484516925440, 340282346638528859811704183484516925440]')
 
     @property
-    def full_energy(self) -> uavcan.si.unit.energy.Scalar_1_0:
+    def full_energy(self) -> float:
         """
-        uavcan.si.unit.energy.Scalar.1.0 full_energy
+        saturated float32 full_energy
         The setter raises ValueError if the supplied value exceeds the valid range or otherwise inapplicable.
         """
         return self._full_energy
 
     @full_energy.setter
-    def full_energy(self, x: uavcan.si.unit.energy.Scalar_1_0) -> None:
-        if isinstance(x, uavcan.si.unit.energy.Scalar_1_0):
+    def full_energy(self, x: int | float | _np_.float32) -> None:
+        """Raises ValueError if the value is finite and outside of the permitted range, regardless of the cast mode."""
+        x = float(x)
+        in_range = -340282346638528859811704183484516925440.0 <= x <= 340282346638528859811704183484516925440.0
+        if in_range or not _np_.isfinite(x):
             self._full_energy = x
         else:
-            raise ValueError(f'full_energy: expected uavcan.si.unit.energy.Scalar_1_0 got {type(x).__name__}')
+            raise ValueError(f'full_energy: value {x} is not in [-340282346638528859811704183484516925440, 340282346638528859811704183484516925440]')
 
     # noinspection PyProtectedMember
     def _serialize_(self, _ser_: _Serializer_) -> None:
@@ -134,12 +134,24 @@ class Source_1_0:
         _ser_.pad_to_alignment(8)
         self.power._serialize_(_ser_)
         assert _ser_.current_bit_length % 8 == 0, 'Nested object alignment error'
-        _ser_.pad_to_alignment(8)
-        self.energy._serialize_(_ser_)
-        assert _ser_.current_bit_length % 8 == 0, 'Nested object alignment error'
-        _ser_.pad_to_alignment(8)
-        self.full_energy._serialize_(_ser_)
-        assert _ser_.current_bit_length % 8 == 0, 'Nested object alignment error'
+        if _np_.isfinite(self.energy):
+            if self.energy > 340282346638528859811704183484516925440.0:
+                _ser_.add_aligned_f32(340282346638528859811704183484516925440.0)
+            elif self.energy < -340282346638528859811704183484516925440.0:
+                _ser_.add_aligned_f32(-340282346638528859811704183484516925440.0)
+            else:
+                _ser_.add_aligned_f32(self.energy)
+        else:
+            _ser_.add_aligned_f32(self.energy)
+        if _np_.isfinite(self.full_energy):
+            if self.full_energy > 340282346638528859811704183484516925440.0:
+                _ser_.add_aligned_f32(340282346638528859811704183484516925440.0)
+            elif self.full_energy < -340282346638528859811704183484516925440.0:
+                _ser_.add_aligned_f32(-340282346638528859811704183484516925440.0)
+            else:
+                _ser_.add_aligned_f32(self.full_energy)
+        else:
+            _ser_.add_aligned_f32(self.full_energy)
         _ser_.pad_to_alignment(8)
         assert 128 <= (_ser_.current_bit_length - _base_offset_) <= 128, \
             'Bad serialization of zubax.physics.electricity.Source.1.0'
@@ -154,13 +166,9 @@ class Source_1_0:
         _f0_ = zubax.physics.electricity.Power_1_0._deserialize_(_des_)
         assert _des_.consumed_bit_length % 8 == 0, 'Nested object alignment error'
         # Temporary _f1_ holds the value of "energy"
-        _des_.pad_to_alignment(8)
-        _f1_ = uavcan.si.unit.energy.Scalar_1_0._deserialize_(_des_)
-        assert _des_.consumed_bit_length % 8 == 0, 'Nested object alignment error'
+        _f1_ = _des_.fetch_aligned_f32()
         # Temporary _f2_ holds the value of "full_energy"
-        _des_.pad_to_alignment(8)
-        _f2_ = uavcan.si.unit.energy.Scalar_1_0._deserialize_(_des_)
-        assert _des_.consumed_bit_length % 8 == 0, 'Nested object alignment error'
+        _f2_ = _des_.fetch_aligned_f32()
         self = Source_1_0(
             power=_f0_,
             energy=_f1_,
@@ -186,29 +194,27 @@ class Source_1_0:
     # Eventually we should replace this with ad-hoc constants such that no blob is needed and the generated code
     # is not dependent on PyDSDL.
     _MODEL_: _pydsdl_.StructureType = _restore_constant_(
-        'ABzY8LD0i!0{_KW%ZnVx86VmEuttt8p*$cDT!bKIliij>AWEDBB(J@ev(kF;ir559tGc^pzKXiL+FjMNI|hS%h_FIK0%{*a9*3NB'
-        '3*_KS2swm6!2f}dA>?0BepS^ykKG-64-Q$en(nIl-oNix-|YRB5B`3s=YHzvib<lAGzhgQB~Rr$JW53n#wsh6mPR!7=MGF+#ilC7'
-        'ok<~@N6p52&AZK@UJY}eVV}KIMf@lzXrg7T1Cff@lrolP5*(<ijB(_ta4bqKRo+mqUjIq^{HWPIx7&Nryw}thLT(@wRYvIMEht~&'
-        '*7Q_UukJ{ZCNp>XVZsd$jrEb9@QbusKeybweRU|xhSuqP=LbCv+jOxNzC5SqO2x-9&jT%kDwk%eCycAI6uAiwVxIDo+Gfg@g;bO>'
-        'lSYma()pcKakH4^3t=Qpn2LO4sM%!*Gv?ZanMx4mH|j6$cj8to*v8&%yM^5Le%`#^)SnNv;d#Q#WM0wx(39~IBB>H<cv$k-pe7o%'
-        '+G(Gm;}<PT+MmadANO|8J%HLOLQd9rR)`YfD`BGIrtV>x*O%u?8AcNil6M>WE`41innV<(h`A9-^RRv<9Lgh+goP?iD3fNdz7%SQ'
-        '8Em8?EI53v*X>6tBlx)wOdjpq)knz9xvQ{E%7SpMtnwVytXB?Id9SH27CgSkM<Us>Io~QK4ZU3Vbrm6TRSJ;RUn#06MFC4Os#5FE'
-        '3_sXi^Yw1(C$xl8TXQHqUiGGa*4I7wcJO>)Ej7j_{c=cL!+U$imU}GG1rO;OeXqXg65{(S$F_(2S<S7rFcbBcTyjFA!cr;YlxoBb'
-        'P+T9-4SJEb=_Ps@|90pVy6L=H38NIDUFmQ*!vlOY$KRX!=@+HB<=zkQ+9I-kGE@bcewh+I$s&ckA_=!erhsybrPlxyZd5tL^;#H{'
-        'ME?@6pWWw4BJ<ISLo~FzdsT{%C&zc8Va(G?G{0;HyX;pw0?QO$QM3D06(QVA=C)<<z>n<1dg!Xpt#m&WM+MIv5$#oxjvS=dyG+|!'
-        'VdXR`_}Vcl7^~C(X`jvjbftaT*k$xh3h3(l^gMm%lbdYCs&C!l^nEna1G=y22M_6od-S7Ii%qZ6kL&f;t%h#d;?rvmezd<7ZBv06'
-        '$morwV4|PWTP_;9OYyW?G<{0_rs|4AZ`+zsiO4m64fe)!X`edl;uJQ{0Ugqp>DP2rEe*ErJ8}<Q<JGI~#nOf6dfX~=Y~R$+IKE%('
-        'RF{@FUpUw6y|m3#$!=`3*KZ%NROW(p!mO}z?Cpx@223k-z+MsH8lI+;O=d{2p-NMA2;i|6K1|C|&SI61@dAV~UKA-LU+DK4+hUf*'
-        'EM-rR4<WAEuvD4Tcg(V`AU$EZFqYexQSK0~ii8bBFbXyqhXvfwwmmiiZ{yYBqN+|>>Y21OTBJj7MI_!nXP$sN)e+cSl#>k~Y3DGs'
-        '<YL5a5JBTX^=au}_1EpGp!yB{_AH=^=V;*z+bXx$NPa56)aO0Dz*)<$r)o=<V3Ix%+OA&5>h;-bcX)BR1@LO&XNha|AMPl_QzmnJ'
-        '?HZqFw;A-8lwIa+MZ3heRhRiaKnnHTYcstJF0EXv<y6dcI_*iPv{^!KUp+qO0O+I1|A^aGf2MF3FOb_u^p7);+nRUl%-q(U|36UM'
-        ')YWTmvL}1J8w}%x#>l1(no{8Z3?OF8cPr0Sh5F*nOJR{4hHzLU7{;cQ%dBhExysAjw(^X83{(dFJA^LH_{7R$>JoWkH$g^D(zIq{'
-        ';^jzOCBaieY%l}~`j!V>*`^nnYb{Lwn=P12WoNTZMpY&gwDu+wCZ0p7yOpPwOJRpQI1PBpJdv@pi?0KT)ZVt`UHF#@$CPa*N@2$)'
-        '(dGf1=Av<`Et!_;$R$q0V~hu3o33x!W*S&GLl5}GY;3S1tvu<8d@M_qXUKzV(IK?uF_d&kap{Dyn|y59+^%(v?DTmOM9o~c&76j7'
-        'T`3dB;gt91>Xws23%@}k_o=pePiEOgoN<{uv#ov`SzDhD14G~=VHQ6?G5VY9{$M@>TmEC?YG=5=15++Ge$UlgrpSgV9cykfX|rvw'
-        '1Wdi`5S~}sm#Va5y0(B>KnrJ4$t^9}0s+IS-0T}0o0*m85KWy}XS*Ast9zHy8OnhHEen^mw$O{b^fxrng}Lx7!T$5JYaxygp=nCI'
-        '*3txN$Gw%Xk-Os&VILXf%<uVXB-2}wp&X)IxEgWmqbuxpDK<DzH$Sn3&^V5Y+kxjVbcy~&f2IG>zn2d^_Ohhk(eLrq!^8FDKvREs'
-        '!@H0Cw6Q6Fp}4#(P8WkV7C2g!k(!3Rd9u{5(E+Mk>Ts*z8ds1^ErxMMQ&)9A>NpVbv6ASARB~<4h~W^Hkrv>r9YgS47HtVOm>d#j'
-        '5csCW##twdwf4^opUp_|Cx7hE%f^MXpZw#JS%E(GgT-B}-aR>399wP=-^c3xlZO|V?OhZ67i?`JgVqrM00'
+        'ABzY8000000{^{Ne{U2;7(RqjI8Y$<M`DbO{(;xf?!jLgG*PS|=Abkb5o5?QyE}I?VRvVpnZ5Q%Ou$3}WD`kPzk(mb&)_%0XJ&SL'
+        'SK1;8=q2s#&dmGHJJ0*P&%Af<z#kWmb=;>qSxge0q(P{e5;PTeX_T@cjAd3xEexxxH`k3SV^b=2eNwRcX}x&A{-y3!b74+1%#*ui'
+        'L^p$iPqc`2z)}_)C1PPF!MZF}j3tM{F;iN|yyl&1{zmisv>xmmbRN|A>*`2I4UD4FFkRn*^F6}aT2)tb7X?d`X*k_5p@xRW#>n6B'
+        'gM6+!xp#DHa)YUw&-24=9Q-Ku=Eoc3g}tIEl*oh;V?=TIVk)WG4$P4-5++PpJ~F%>5JVPJZNf|@i0p&v-L=--nguJEyJDvRN9VWt'
+        'T3x*zYD4pcs$|yDL-@()C>N$o?8ZYyV*?m9;Jw&9!^h(jo!QT`XU{r=eGlNajDW^`Tq?zKQ&$JVM8<X1vEy3@<{vgs9}Niqn4jXG'
+        'Jmfuo`d@sGWoqaMXY2DbWyGq5nPi61#M8uj4fy-~Q+~DtLJ2Dri>YBr{iu2?9EwergoRWl6iK~Wod~s~4kl6-78K{N=IvK1BAk5<'
+        ')ZARNqfhHf^|{PgUzK^zRDVONJN<&jcMwssY_qpqOm+_FGD1Gel<B@BNN6YgW53}_e}*f4$Cco0a3-(|YnP{mkW-D|ETEPlV*#!|'
+        ';{BWF_H{bntPrWl`4w{Q$~s9!&PeNy6xJ8{xum%P4VVtdw+x}vG@UFF!x<UMG?g17ACV?qM2k^QVwsQef;<yi6e%pvb-RQt6AOps'
+        ')7J7K%rzM*nK^&Y?W{{!Pe{&;1&bKz7J<hJ>9JrGED?$wQ1R4AwHWw4z8h|L)mjTZwH8LRbm(_siQk_RpUKvB1a2@jS@b7u1BREJ'
+        'ji^0DP*=wtWxNLEnD&w|=dxpY;PV63n8^?X!PhgZ-gATrjSQ8P#`)4900{bJb@erq#WUeR7^R5kR4W(LvIQ^9^Y3+a^lM=*yZ3dx'
+        'Ho{Tu4`l&4-OGudWRXk-igw`&%Ou3eQsHU=<{(c~`8gQITtFH5jq2DMO%m{E$0Gg{zq$2vqk3mW=C&B~U0qg(y+>rqCSu0&){Kv1'
+        't7V!}HQ8Z(FdWmgWcBZLZ$O^t2)9Au!-D>o5x~ntZgmn502B}Np@W;kdT_{^b)IObAKNTw?rx4%2v6p`^P+Xjbj0=GD{k;t&KUAd'
+        'yIKtnl`ojrk(08y!e0sf>d))a(3FVWO0n_uc9TJOk7^TnQ%Eh}n_?6B9UK*9wAv7SuPSZq8ZWz+YU|UkbWUGgy$@RH8BK8Jn`D2d'
+        'bDk7TYur!TpvW2iXW#{qzWQk<O9YNLZ-qf>NDR4%7=fOrRAg=8&m2kQRvM;aX5cdDUgxO#j83dAt^<}Qb`s*|EKRd*%&8i&K4&yF'
+        'ob-keRWBisKPw_Eb9_U0veaZrNqcE55ng5@fif%+X5tz69UHfHR?OZy2pYJHJQ1<m7wt+SwBOt6IO0p0Q{Dy%#jN171_x-QJB@Q~'
+        '#aYQs2b@O4D2uRx>$GJ_&xRTLOeSV=krZj^MU>@Zp=6!`2gki3yyY>Rw4gXRvDqa$wzq>FYZ>bNc~M2q9F3+yBeXV^384te$J1YS'
+        'R^a9joaG*B>vt#0?!*}tx!bn!Z%@|br{%y9{78u952OIZrMlajMPS)~E%w`uyBD#QI~%>@@-0%JVU!c1B_b@^_KHELL^cq4seP)H'
+        '?H{xy%r>@A5-Doy%_ayOmTIYM?AgpTJsYx26B}%M<Ft8iA)T@u9MGb0s5Oax^@2Mx1BX?bzh7U;QG7AYw-m_kG(nnhO(taIdJG`a'
+        '1>%(WIiI~`>sBU6A5+_|W^^5>BHL(^-nzW>!jeOwIZa~xGYiW-eu6*bzw#&iammj;;-9bbFK`Fz|D$2^KRvd0Y<vaXS@qX>j|ISP'
+        'fRbLO9mv~TrCtLJPF<=<Zeh5zlV?t4!05|zW4WLj!Y)!<Kv<)BOF7@SIR?|Q6ez}2P;J++;Sf6mW01V*sqm`-ngA)9Y;ZJGh)pxV'
+        '%P+i4H*~Q1?Zx=uziNB<ResH1!r$-O6HLcqzihZy_we#7f5c6`Z~IN|FZkWtf!kPgd%CE#eQtPn+k04aZ`Rg#5Zi}s;}HA<0l#{U'
+        'P!9kA'
     )
     assert isinstance(_MODEL_, _pydsdl_.StructureType)
