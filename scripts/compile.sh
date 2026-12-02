@@ -1,14 +1,25 @@
 #!/bin/bash
 set -euo pipefail
 
+# Nunavut 3 merges a namespace file with the copy already in the output
+# directory, and refuses one that has no manifest of its types. Nunavut 2
+# wrote no manifest. Drop those files so this run can write them. A file that
+# already has a manifest is kept and extended. Type modules nnvg does not
+# regenerate stay where they are.
+while IFS= read -r -d '' file; do
+  if ! grep -q -F 'nunavut-namespace-manifest-begin' "$file"; then
+    rm -f "$file"
+  fi
+done < <(find src -name '__init__.py' -print0)
+
 # Compile the DSDL files
 nnvg -v --outdir src/ --target-language py                                                dsdl/uavcan
 nnvg -v --outdir src/ --target-language py --lookup-dir dsdl/uavcan                       dsdl/reg
 nnvg -v --outdir src/ --target-language py --lookup-dir dsdl/uavcan --lookup-dir dsdl/reg dsdl/starcopter
 nnvg -v --outdir src/ --target-language py --lookup-dir dsdl/uavcan --lookup-dir dsdl/reg dsdl/zubax
 
-# Nunavut stamps the generation time into every module. Leave it in and every
-# rebuild dirties src, which makes CI commit and start another build.
+# Nunavut stamps the generation time into each namespace file. Leave it in and
+# every rebuild dirties src, which makes CI commit and start another build.
 find src -name '*.py' -exec sed -i '/^# Generated at:/d' {} +
 
 # The pickled model names pathlib.PosixPath or WindowsPath. Redirect those to
@@ -31,3 +42,7 @@ fi
 # Move nunavut_support.py to nunavut_support/__init__.py
 mkdir -p src/nunavut_support
 mv -f src/nunavut_support.py src/nunavut_support/__init__.py
+
+# nnvg writes an index namespace file at the output root. src/ holds several
+# packages, so that file is not one of them.
+rm -f src/__init__.py

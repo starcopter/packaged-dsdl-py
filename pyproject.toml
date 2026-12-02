@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "Pre-compiled DSDL for use at starcopter."
 readme = "README.md"
 authors = [{ name = "Lasse Fröhner", email = "lasse@starcopter.com" }]
-requires-python = ">=3.9"
+requires-python = ">=3.11"
 dependencies = [
     "numpy>=2.0",
     "pydsdl>=1.24.1",
@@ -12,7 +12,7 @@ dependencies = [
 
 [dependency-groups]
 dev = [
-    "nunavut>=2.3.0",
+    "nunavut>=3.1.1",
 ]
 
 [build-system]
