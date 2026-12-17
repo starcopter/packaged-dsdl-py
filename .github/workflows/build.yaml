@@ -15,12 +15,13 @@ on:
       - pyproject.toml
       - .github/workflows/build.yaml
 
+permissions:
+  contents: read
+
 jobs:
   build:
     if: github.actor != 'github-actions[bot]'
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
     steps:
       - name: Dump GitHub context
         env:
@@ -41,13 +42,90 @@ jobs:
       - name: Build
         run: uv build
 
-      - name: Create bot user
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - name: Upload dist
+        uses: actions/upload-artifact@v7
+        with:
+          name: dist
+          path: dist
+          if-no-files-found: error
+
+      - name: Upload compiled sources
+        uses: actions/upload-artifact@v7
+        with:
+          name: compiled-src
+          path: src
+          if-no-files-found: error
+          # Dotfiles such as src/.gitkeep are omitted unless this is set,
+          # and the later rsync would delete them.
+          include-hidden-files: true
+
+  test:
+    needs: build
+    if: needs.build.result == 'success'
+    strategy:
+      fail-fast: false
+      matrix:
+        # Same matrix as .github/workflows/test.yaml.
+        include:
+          - os: windows-latest
+            python: "3.14"
+          - os: ubuntu-latest
+            python: "3.11"
+          - os: ubuntu-latest
+            python: "3.15"
+    runs-on: ${{ matrix.os }}
+    name: ${{ matrix.os }} / ${{ matrix.python }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          sparse-checkout: |
+            tests
+            .github/actions/test-wheel
+          sparse-checkout-cone-mode: true
+
+      - name: Download dist
+        uses: actions/download-artifact@v7
+        with:
+          name: dist
+          path: dist
+
+      - name: Test the wheel
+        uses: ./.github/actions/test-wheel
+        with:
+          python-version: ${{ matrix.python }}
+
+  update-src:
+    needs: test
+    if: needs.test.result == 'success' && github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Download compiled sources
+        uses: actions/download-artifact@v7
+        with:
+          name: compiled-src
+          path: compiled-src
 
       - name: Commit and push changes
         run: |
+          set -euo pipefail
+          if [[ -d compiled-src/uavcan ]]; then
+            tree=compiled-src
+          elif [[ -d compiled-src/src/uavcan ]]; then
+            tree=compiled-src/src
+          else
+            echo "compiled src artifact has an unexpected layout" >&2
+            find compiled-src -maxdepth 3 -type d | head -50 >&2
+            exit 1
+          fi
+          rsync -a --delete "$tree"/ src/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add src
           if git diff --cached --quiet; then
             echo "Compiled DSDL matches src; nothing to commit"
@@ -64,9 +142,3 @@ jobs:
         env:
           CO_AUTHOR_NAME: ${{ github.event_name == 'push' && github.event.head_commit.author.name || github.actor }}
           CO_AUTHOR_EMAIL: ${{ github.event_name == 'push' && github.event.head_commit.author.email || format('{0}@users.noreply.github.com', github.actor) }}
-
-      - name: Upload docs artifact
-        uses: actions/upload-artifact@v7
-        with:
-          name: dist
-          path: dist

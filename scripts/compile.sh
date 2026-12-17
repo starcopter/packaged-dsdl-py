@@ -39,6 +39,8 @@ if ((patched == 0)); then
   exit 1
 fi
 
+# Pickled models embed the absolute DSDL path. CI checks out at one fixed
+# path, so repeated runs already match. Leave the blobs alone.
 # Move nunavut_support.py to nunavut_support/__init__.py
 mkdir -p src/nunavut_support
 mv -f src/nunavut_support.py src/nunavut_support/__init__.py

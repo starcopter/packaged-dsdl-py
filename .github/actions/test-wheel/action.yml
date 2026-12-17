@@ -1,0 +1,44 @@
+name: Test wheel
+description: Install the built py3-none-any wheel and run the compiled-package smoke test.
+
+inputs:
+  python-version:
+    description: CPython version to install the wheel into
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - name: Install uv
+      uses: astral-sh/setup-uv@v10.4.2
+      with:
+        python-version: ${{ inputs.python-version }}
+        enable-cache: false
+
+    - name: Install the wheel and run the smoke test
+      shell: bash
+      env:
+        PYTHON_VERSION: ${{ inputs.python-version }}
+      run: |
+        set -euo pipefail
+        uv venv --no-project --python "$PYTHON_VERSION" "$RUNNER_TEMP/venv"
+        if [[ -x "$RUNNER_TEMP/venv/bin/python" ]]; then
+          py="$RUNNER_TEMP/venv/bin/python"
+        else
+          py="$RUNNER_TEMP/venv/Scripts/python.exe"
+        fi
+        shopt -s nullglob
+        wheels=(dist/*.whl)
+        if (( ${#wheels[@]} != 1 )); then
+          echo "expected one wheel in dist/, found ${#wheels[@]}" >&2
+          exit 1
+        fi
+        case "${wheels[0]}" in
+          *py3-none-any.whl) ;;
+          *)
+            echo "expected a py3-none-any wheel, got ${wheels[0]}" >&2
+            exit 1
+            ;;
+        esac
+        uv pip install --python "$py" "${wheels[0]}"
+        "$py" -I tests/test_compiled_package.py
