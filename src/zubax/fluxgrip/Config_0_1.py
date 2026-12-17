@@ -54,6 +54,7 @@ class Config_0_1:
                  prio_feedback:               None | int | _np_.uint8 = None,
                  enable_second_can_interface: None | bool = None,
                  can_bitrate:                 None | int | _np_.uint32 = None,
+                 disable_leds:                None | bool = None,
                  flyback_period_ns:           None | int | _np_.int32 = None,
                  target_duty_cycle:           None | _NDArray_[_np_.uint16] | list[int] = None,
                  min_duty_cycle:              None | _NDArray_[_np_.uint16] | list[int] = None,
@@ -66,6 +67,7 @@ class Config_0_1:
         :param prio_feedback:               saturated uint3 prio_feedback
         :param enable_second_can_interface: bool enable_second_can_interface
         :param can_bitrate:                 saturated uint32 can_bitrate
+        :param disable_leds:                bool disable_leds
         :param flyback_period_ns:           saturated int32 flyback_period_ns
         :param target_duty_cycle:           saturated uint16[9] target_duty_cycle
         :param min_duty_cycle:              saturated uint16[9] min_duty_cycle
@@ -76,6 +78,7 @@ class Config_0_1:
         self._prio_feedback:               int
         self._enable_second_can_interface: bool
         self._can_bitrate:                 int
+        self._disable_leds:                bool
         self._flyback_period_ns:           int
         self._target_duty_cycle:           _NDArray_[_np_.uint16]
         self._min_duty_cycle:              _NDArray_[_np_.uint16]
@@ -89,6 +92,8 @@ class Config_0_1:
         self.enable_second_can_interface = enable_second_can_interface if enable_second_can_interface is not None else False
 
         self.can_bitrate = can_bitrate if can_bitrate is not None else 0  # type: ignore
+
+        self.disable_leds = disable_leds if disable_leds is not None else False
 
         self.flyback_period_ns = flyback_period_ns if flyback_period_ns is not None else 0  # type: ignore
 
@@ -224,6 +229,18 @@ class Config_0_1:
             raise ValueError(f'can_bitrate: value {x} is not in [0, 4294967295]')
 
     @property
+    def disable_leds(self) -> bool:
+        """
+        bool disable_leds
+        The setter raises ValueError if the supplied value exceeds the valid range or otherwise inapplicable.
+        """
+        return self._disable_leds
+
+    @disable_leds.setter
+    def disable_leds(self, x: bool) -> None:
+        self._disable_leds = bool(x)  # Cast to bool implements saturation
+
+    @property
     def flyback_period_ns(self) -> int:
         """
         saturated int32 flyback_period_ns
@@ -345,7 +362,8 @@ class Config_0_1:
         _ser_.skip_bits(20)
         _ser_.add_unaligned_bit(self.enable_second_can_interface)
         _ser_.add_aligned_u32(max(min(self.can_bitrate, 4294967295), 0))
-        _ser_.skip_bits(64)
+        _ser_.add_unaligned_bit(self.disable_leds)
+        _ser_.skip_bits(63)
         _ser_.skip_bits(64)
         _ser_.skip_bits(64)
         _ser_.skip_bits(64)
@@ -377,38 +395,41 @@ class Config_0_1:
         _f3_ = _des_.fetch_unaligned_bit()
         # Temporary _f4_ holds the value of "can_bitrate"
         _f4_ = _des_.fetch_aligned_u32()
-        # Temporary _f5_ holds the value of ""
-        _des_.skip_bits(64)
+        # Temporary _f5_ holds the value of "disable_leds"
+        _f5_ = _des_.fetch_unaligned_bit()
         # Temporary _f6_ holds the value of ""
-        _des_.skip_bits(64)
+        _des_.skip_bits(63)
         # Temporary _f7_ holds the value of ""
         _des_.skip_bits(64)
         # Temporary _f8_ holds the value of ""
         _des_.skip_bits(64)
-        # Temporary _f9_ holds the value of "flyback_period_ns"
-        _f9_ = _des_.fetch_aligned_i32()
-        # Temporary _f10_ holds the value of "target_duty_cycle"
-        _f10_ = _des_.fetch_aligned_array_of_standard_bit_length_primitives(_np_.uint16, 9)
-        assert len(_f10_) == 9, 'saturated uint16[9]'
-        # Temporary _f11_ holds the value of "min_duty_cycle"
+        # Temporary _f9_ holds the value of ""
+        _des_.skip_bits(64)
+        # Temporary _f10_ holds the value of "flyback_period_ns"
+        _f10_ = _des_.fetch_aligned_i32()
+        # Temporary _f11_ holds the value of "target_duty_cycle"
         _f11_ = _des_.fetch_aligned_array_of_standard_bit_length_primitives(_np_.uint16, 9)
         assert len(_f11_) == 9, 'saturated uint16[9]'
-        # Temporary _f12_ holds the value of "ramp_cap_voltage"
+        # Temporary _f12_ holds the value of "min_duty_cycle"
         _f12_ = _des_.fetch_aligned_array_of_standard_bit_length_primitives(_np_.uint16, 9)
         assert len(_f12_) == 9, 'saturated uint16[9]'
-        # Temporary _f13_ holds the value of "ds"
-        _f13_ = _des_.fetch_aligned_array_of_standard_bit_length_primitives(_np_.int8, 64)
-        assert len(_f13_) == 64, 'saturated int8[64]'
+        # Temporary _f13_ holds the value of "ramp_cap_voltage"
+        _f13_ = _des_.fetch_aligned_array_of_standard_bit_length_primitives(_np_.uint16, 9)
+        assert len(_f13_) == 9, 'saturated uint16[9]'
+        # Temporary _f14_ holds the value of "ds"
+        _f14_ = _des_.fetch_aligned_array_of_standard_bit_length_primitives(_np_.int8, 64)
+        assert len(_f14_) == 64, 'saturated int8[64]'
         self = Config_0_1(
             version=_f0_,
             prio_feedback=_f1_,
             enable_second_can_interface=_f3_,
             can_bitrate=_f4_,
-            flyback_period_ns=_f9_,
-            target_duty_cycle=_f10_,
-            min_duty_cycle=_f11_,
-            ramp_cap_voltage=_f12_,
-            ds=_f13_)
+            disable_leds=_f5_,
+            flyback_period_ns=_f10_,
+            target_duty_cycle=_f11_,
+            min_duty_cycle=_f12_,
+            ramp_cap_voltage=_f13_,
+            ds=_f14_)
         _des_.pad_to_alignment(8)
         assert 1296 <= (_des_.consumed_bit_length - _base_offset_) <= 1296, \
             'Bad deserialization of zubax.fluxgrip.Config.0.1'
@@ -422,6 +443,7 @@ class Config_0_1:
             'prio_feedback=%s' % self.prio_feedback,
             'enable_second_can_interface=%s' % self.enable_second_can_interface,
             'can_bitrate=%s' % self.can_bitrate,
+            'disable_leds=%s' % self.disable_leds,
             'flyback_period_ns=%s' % self.flyback_period_ns,
             'target_duty_cycle=%s' % _np_.array2string(self.target_duty_cycle, separator=',', edgeitems=10, threshold=100, max_line_width=1000000),
             'min_duty_cycle=%s' % _np_.array2string(self.min_duty_cycle, separator=',', edgeitems=10, threshold=100, max_line_width=1000000),
@@ -437,28 +459,28 @@ class Config_0_1:
     # Eventually we should replace this with ad-hoc constants such that no blob is needed and the generated code
     # is not dependent on PyDSDL.
     _MODEL_: _pydsdl_.DelimitedType = _restore_constant_(
-        'ABzY8000000{`t;O>7)R79Kk>nZz+TI0-)yn?egANMr`YN_!%5ViPty8OL&hkqA+xrn_cd<DTxOs@m~Hif|4fB9(-tG?x{}J+Jn-'
-        'M>ufcj&_ki+T9CRxFB)lz3Q29_oTfDY2g4^vZtor`(D5I>eYK+dwc%}%L_I4V^1anU;AN$YpDVe2Dd~flnw61{Up|bk(r%amSNDx'
-        'rGIsh$n0MB?49g(cG^C`gD8?JgPNVYVpQsxRLQc+439(~O&q(GcEnbr8>U-56(o(NIO+zy%+~p)R62+wGIC&jxW1RQYOSevvpboc'
-        '<-!;hbW$UAb{#G5;qF)~vojY08Tz|E9OAw(f*W#dFL<ITz+e+K7G8~X(2JyhF*33zRXLzp-U$p3Wz;i}wd!cx6WZ{8?8^)uv&UCQ'
-        'h6vVJLRp(c6wy1`T4s-OZA9b?<rfXTmv-QgJuu3J-Ov5l%WN&f{bTu);ZZm-T>Y-K4^G1G;i<b0Hiyo~yep;O5#B}yr|h5GQftwZ'
-        'j3g>B0~U9g0m(*6%*09HHQ1&2rc`WGgsIdF#HM5r^Z>U;zy^7+U=Obf-w&c*IkWJneY`rIn{nXd;jZIHF@5OyQH?IcGjIx?DaH1f'
-        'ojo7Np%hUm--wth#(F|V^aOmI7e_wkKEfI_Qgwxg`JXhpn=qCe$@4r*FwDLZhCsHl68D2hglxD+*%D#Mmd>rPv31R^p}489yOcD?'
-        '&-lYAvc*zlKZ8Osc}K47S+bMSAL)hzssWzhk;OibH05A^^|dz3ci6RP80Gj0_QW2yPAM_KqP`GpN&k|o<#V)EzB6-NhO#dsli$I@'
-        'vCNMhvj_1o6X9XaWvzpF0Xm`1?5WXXckc>%U?#t3_VD?@<j=o?Ux!b&`*@sWmhELk5Bi-r4Dg~Yv}HfWpbXx=%a{dWVpZ&O9t2qT'
-        '5ZQ;<WFk#atvAg#(09<N_s~ijhC&S{mC%;EZQ1+T>DK&??qKBmIaXiR+M$KmqQwE~Cuu0iYHNyAYdfua{+VLSkz0v~T&Gw`J7j~7'
-        ')d<y-hWn`*aBtv+uC!me>UJ6JGPldRv0_qqz&fcuvl)km8bv4dHl%ruX-|aGXPp6iLB3e70k|<-d6fqUT@1YkZ|1eyhh(UuAsw!^'
-        'TyAdV3b%I?0B^T;U>kq$RD}!g?8f*YCTb$Uv+W=X`f2|c65+fO{e*4;ANox(zOt0x3=C@&%}s35(zSF`IN(4tMS){{g&a`a?ArSE'
-        'J%fF19BjQ9?BWjvyEqYSeHd)JHVxbK2g4mjtBX-i`>y9ay&SVBHrQ*i$FejEacVK)Zw5L)pw}H|$R|)883RpDQ<y%5Q>qs`+}!%h'
-        'YgaB_Ug7KKE?r!9V*zg4Cq``mZ;!$!;q@ua{rZ}_{vsSttK0TqR|$`Hu@}`Z4A(Twr-`1dWfYIJ3k8nCJA<6^kY7*3ad-|+!%Of-'
-        'I1gvxb+`)e!W-}xcn|&tAHv7*clZ=ONs(3f5}opJ`1sjf`ylU9L*+@V497{jVvlegr^=Hk!0DF=<P7!zeS|?Lvj<m^sco&&?!C-H'
-        '6XL#Xs+7oC^Jc6znpi#?ST_C{%D|aqaQ}u*JFe$Q-E>rqlOSI<N35-xv$n?bjTagu&K#pz;2<=*q^QB;c-RbZ6yL?;{on%PUO^o5'
-        'C2ca#!Bge(++bI+dLwzWyiGNn5Dn6p3M%u+Re6LYDlcy=0)?W+A%ZUr62Q6b*bK`0B4HX&BI=Ru$S&H^68*#EhDd1aygQ(r;6~_l'
-        '&MRkJta!|$Xt7rhS*o;;xRi4fa}~$N;dSCD#~1eU|2f?*tJPNz=gN?X-8XztTGTs+u2VHdl_QOYElo5$GK#%`{JO&0x49$V{igYA'
-        '(41`O_==X~HHW?2jj}q9vO4v4*V0RXeF%`6lx9(BcC7Sff2vj+!po8p{OA~d5|vI?!po8pd}<75sKhGaWl0In#_&Z{TC9YZB_;Uc'
-        '7`}~4+m-OLWDod9sPs`Kyez4Pw`)^0e5a}m+$Y<^#3HFJR-2fVRj06hgVb(Ro0ycrTRG+%+W)2+Gbw|e9J5VSV|%(1Gbw|==9u|?'
-        'xQ~CTFq1O)#}G3^`!f@mdRisRSq{v?VVH*_bkU9@33wh!z*$&^KfxtfMI!J9l7J790DL0hvmZki;GcKlUn}rAd;wp&QSomaw(uYL'
-        '?+;Be`0A&cR`|jqw{X~)tX-?y<49)m{}(9^Quz2W`QAq_q))b{ocoTnRgSx2tD3B`(zJVIO+-EUzh2EA;2ZAcii*FQw6<z=HC$gC'
-        'G4q_Wjyp=5RY(ck_#Vf;fMHJ)000'
+        'ABzY8000000{`t;O>Er86<*0!ytb@Vu52f%(Rzv|jtj)Q2@;?{fjE+-ICa)53$m*MF^ut$oZZKWOA?&nN}K*bff2Vx2dx1!Jr_Cl'
+        'T=W>^mO~D?2W^1_NP6iZm!1j)eQ&tCB5A5Yf%FnYfV8vo-uL+4n|bej)ZXE@zgTM6A9FSydCCh~T*<^2f&YeZ0@>njG>9YRYnhpa'
+        'H5vE=TzWS~vCJN1KYTO$Wp>^?!u>FmNd^tGa9t;<tJ6f5Rpxjo2592c8>u69TfHFN?I(WRT8+Y<-_J~w4`rhKC?q3Cw#MrRS*OvN'
+        'xtqP2nRza>PJAcTQf0T$;sNeXwK6kz*_VO0@53?f2`#uL#}0zW2?gj6QDf<+q4N8o^sa<j_GMBIXr4R1=79|R8nR9kjk`i=K8QS-'
+        '!4u~6#>5c8TB|7Ql87RDE8EP>Nv^aAJ&|}tL%&HKIA)Gaa$yd0FLE=}$Z-Eu{$zL@&Wu;z>l}i!@B?`Ao`o%-^AYb!={dsP&fuJR'
+        'wJVhpeaT3Y_<F>m9@8M%M2YDr_T3h{8tur04MmVj#Xt-t1HTWrH37EBgC%o(LwKGa_RE=t$IW-@(>aWM4-a<>KZ@x?&rd3J8J>o7'
+        '@N_A*C(Qh%C<>$qOZi5`Ofl9oGNdQq<J>6pF!v$eK`oP>a54W?qx%VCxsg22^8~}}Cqfg*wAQ16ABupD_b6K;2-xb%I-6Qo>?Vra'
+        '>Q<|KC_k=u^tk6M>uDf8MGskA%Qvj$t1qu9GSi-#d0~>Emr4n$QCR+p6^dtY;`)I%zna7oy<kLFiN|>Ik;lV4%8j3OS-!(=hSg-5'
+        'GY1rJl86!3#$|t3dRJ{ptk71u^cJ`b<UocxFXh7NE>0aYNAXU?!o{nbb&g^kIf2T|xyfVqOAbBI)$f@(e#zJQ^RMIA@srIV9>tkq'
+        '2N_YLffEHj*6UJN4k8RnV-a7&EC?MX#dhg}kL3f}e0x*IQv3CKvwRzUhY{+1YdsADk&LQJXv-FD_WSI7XYsyrF!IA3FLBnnPYbb2'
+        'izC#Q(m;^a&J3wG?suB`XNsLm?#3dt4QD-d$Oav&7D-=f?xlLf-H{vE3VHE{-DR}P>@Mp?36sJF=A`PvFbXvF8z*(QrGADfSKz&8'
+        '&WJrHpRW{5Z@ltr4-f(jeE@NOR}~D$IwSb`c=aoro4s7&&VB;mt<HV8i@(3F3m1O7ALFB#s7inryME{o(!tjx!o@@kVyXl__M2jS'
+        'Wi_u13~Lh24)%I!Cxb2=u&-D`fn$7y98lcs=GLtPgS|Bkwpk2z`OAV`t_0g02itAT!d?1<;ZCAe#VBX<&id3^#KK5pW5rg@(lEf`'
+        '$AmZZRenIPS?ZAwvL+G_8o;_R#0sa>EOxkst(P~iU%9r<w^puRS+mmx?wIdR+5lEhf=|NoDba`KrY(OFOo!ebbF`NTmv*riH7}3X'
+        '#0h4J<!ojYk2FgKs>7X8&YZ}vr{FX^1LxsI_z_%!i|`XzgWK>L7;xZ^@H_Z3yaVsUU*JRdAVq@WNp#G`Ip$^e%%i+VO_j${qB#!b'
+        'b#sENC{0|60vu1VK>A^h&`01qnK`<Fq;GeFb{}L0+7Jz7J4uP>wRfUqyNy?98?TOcfwFKR9zDFFQpffksoIwHaT4Uq_Jjboa{}0U'
+        'w)I?##F-^WOB{qkmlA67I3k8VPW5|u#BX0l+$)G<o}^9YT6mh+T({T_yuqQ|DR0v~j)_qzOa)!_(BAYA`B;9%@ggKBY8@l^>L>=J'
+        '0G1e`Y#?H$@HE0c=}zpT9VO8}Om2YO$Sm4J%DHlgPUjSL&c=#IJ&6|k^_cKV^O#LJ*AY*mNL##$EqnRcT>FaCZL?ZmemGmkobI6k'
+        'gwmqkDRiA~Q&>CJXyDRR!y}{E3&?-fSo?SG$QR#eexq5`thRrAFO2isiJjjLz9tU7CQSl607`&E2#|`D=22;Ws`UCVW*Ut#yeuif'
+        'Pfp=yQR!?gyeuifXQpt5N~{)MmXzRZ3SUO0<yv@Ia=_D9P-&$WUY3;LFHPZlsI*rLFH1`B<th9<RC=!#UY69uyNwx|^fPq^9+Dkk'
+        'Vwu#I>rGT;^(WB1O=`F6O;lyDlVd)o{m<($RT=yt$LtZW*_*A!RAum|9J6=`_wi31rYeJX$Cx?VpQ~V+X`L*mR4@<6VG&MHot{R<'
+        '@hmcqi^w)!g>~43E#w>y@{M<pYkVN#qyLqgz+dmd-`3&p@G*R1C)1}m+u<|#$CnLF_~-v?IO02!+{M|Zvu>klP9t~9|I?Llkix@{'
+        '>Z>Nb1Ao6WW8Jqrv39x^`(5>}m4@qMn<DJX|MoWc2;a8vb5sKLJh{`L0<q0;@-mRq<Y`;#vKlFYTmJz8HsDbS6aWA'
     )
     assert isinstance(_MODEL_, _pydsdl_.DelimitedType)
